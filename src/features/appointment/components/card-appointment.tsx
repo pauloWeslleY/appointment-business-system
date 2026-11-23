@@ -1,6 +1,7 @@
 import {
   Badge,
   Box,
+  Button,
   Card,
   Flex,
   HStack,
@@ -11,15 +12,15 @@ import {
 } from '@chakra-ui/react'
 import { getRouteApi } from '@tanstack/react-router'
 import dayjs from 'dayjs'
-import { CalendarIcon, ClockIcon, UserCircle2 } from 'lucide-react'
-import { useMemo } from 'react'
+import { CalendarIcon, ClockIcon, HourglassIcon } from 'lucide-react'
 
 import { cardCss } from '@/theme/styles/global-styles'
 
 import { getBadgeAppointmentColor } from '../constants/get-badge-appointment-color'
-import { appointmentLocalDate } from '../helpers/appointment-date'
+import { useCardAppointment } from '../hooks/use-card-appointment'
 import { appointmentStatusLabel } from '../types/appointment-status.type'
 import type { GetAppointmentByEstablishmentModel } from '../types/get-appointment-by-establishment.model'
+import AppointmentCustomerInfo from './appointment-customer-info'
 import MenuCardAppointment from './menu-card-appointment'
 
 dayjs.locale('pt-br')
@@ -32,25 +33,15 @@ const establishmentPage = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
 const CardAppointment = ({ appointment }: CardAppointmentProps) => {
   const { establishment } = establishmentPage.useLoaderData()
-  const formatAppointmentDate = useMemo(() => {
-    const appointmentDate = appointmentLocalDate(
-      appointment.startsAt,
-      establishment.timezone,
-    )
-    const formattedDateLocalePtBR = appointmentDate.locale('pt-br')
-    const formattedAppointmentDate =
-      formattedDateLocalePtBR.format('ddd, DD/MM/YYYY')
-    const formattedAppointmentTime = formattedDateLocalePtBR.format('HH:mm')
-
-    // const formattedDate = formattedDateLocalePtBR.format(
-    //   'ddd, DD [de] MMMM [de] YYYY [às] HH:mm',
-    // )
-    const firstLetterAppointment = formattedAppointmentDate.at(0)?.toUpperCase()
-    return {
-      date: `${firstLetterAppointment}${formattedAppointmentDate.slice(1)}`,
-      time: formattedAppointmentTime,
-    }
-  }, [appointment.startsAt, establishment.timezone])
+  const {
+    appointmentSummary,
+    appointmentDuration,
+    appointmentStatusColor,
+    appointmentStatusAction,
+    formatAppointmentDate,
+    isUpdatingAppointmentStatus,
+    applyAppointmentStatusAction,
+  } = useCardAppointment(appointment, establishment)
 
   return (
     <Card.Root
@@ -62,12 +53,12 @@ const CardAppointment = ({ appointment }: CardAppointmentProps) => {
       css={cardCss}
       borderLeftWidth="4px"
       borderLeftColor={{
-        _light: `${getBadgeAppointmentColor[appointment.status]}.500`,
-        _dark: `${getBadgeAppointmentColor[appointment.status]}.600`,
+        _light: `${appointmentStatusColor}.500`,
+        _dark: `${appointmentStatusColor}.600`,
       }}
-      outlineWidth="1px"
+      outlineWidth="2px"
       outlineStyle="solid"
-      outlineColor={{ _light: 'gray.200', _dark: 'secondary.500/20' }}
+      outlineColor={{ _light: 'gray.200', _dark: 'secondary.500/30' }}
     >
       <Card.Header
         w="full"
@@ -79,8 +70,7 @@ const CardAppointment = ({ appointment }: CardAppointmentProps) => {
         mb="2"
         css={{
           '& h3': {
-            color: 'primary.500',
-            _dark: { color: 'primary.200' },
+            color: { _light: 'sea.500', _dark: 'sea.300' },
             letterSpacing: 'wider',
             fontWeight: 'medium',
             minW: '0',
@@ -89,46 +79,46 @@ const CardAppointment = ({ appointment }: CardAppointmentProps) => {
         }}
       >
         <h3>{appointment.serviceName}</h3>
-
         <MenuCardAppointment appointment={appointment} />
       </Card.Header>
       <Card.Body p="0" w="full" display="flex" flexDir="column" flex="1">
         <Box spaceY="2" w="full" flex="1">
           <Stack direction="row" gap="2">
-            <HStack align="center">
-              <Icon
-                as={CalendarIcon}
-                boxSize="4"
-                color={{ _light: 'gray.600', _dark: 'gray.400' }}
-              />
-
-              <Text
-                fontSize="sm"
-                letterSpacing="wide"
-                lineHeight="shorter"
-                color={{ _light: 'gray.600', _dark: 'gray.400' }}
-              >
+            <HStack color={{ _light: 'gray.600', _dark: 'gray.400' }}>
+              <Icon as={CalendarIcon} boxSize="4" />
+              <Text fontSize="sm" letterSpacing="wide" lineHeight="shorter">
                 {formatAppointmentDate.date}
               </Text>
             </HStack>
 
-            <HStack>
-              <Icon
-                as={ClockIcon}
-                boxSize="4"
-                color={{ _light: 'gray.600', _dark: 'gray.400' }}
-              />
-
-              <Text
-                fontSize="sm"
-                letterSpacing="wide"
-                lineHeight="shorter"
-                color={{ _light: 'gray.600', _dark: 'gray.400' }}
-              >
+            <HStack color={{ _light: 'gray.600', _dark: 'gray.400' }}>
+              <Icon as={ClockIcon} boxSize="4" />
+              <Text fontSize="sm" letterSpacing="wide" lineHeight="shorter">
                 {formatAppointmentDate.time}
               </Text>
             </HStack>
           </Stack>
+
+          <HStack color={{ _light: 'gray.600', _dark: 'gray.400' }}>
+            <Text fontSize="sm" letterSpacing="wide" lineHeight="shorter">
+              {appointmentSummary.service.price}
+            </Text>
+
+            <Flex gap="1" align="center">
+              <Icon>
+                <HourglassIcon size={14} aria-hidden="true" />
+              </Icon>
+              <Text fontSize="sm" letterSpacing="wide" lineHeight="shorter">
+                {appointmentDuration}
+              </Text>
+            </Flex>
+          </HStack>
+
+          <AppointmentCustomerInfo
+            name={appointment.customerName}
+            phoneNumber={appointmentSummary.customer.phoneNumber}
+            orientation="horizontal"
+          />
         </Box>
 
         <Separator
@@ -138,20 +128,6 @@ const CardAppointment = ({ appointment }: CardAppointmentProps) => {
         />
 
         <HStack align="center" justify="space-between" w="full" flexWrap="wrap">
-          <Flex
-            align="center"
-            gap="2"
-            color={{ _light: 'tertiary.700', _dark: 'tertiary.500/80' }}
-          >
-            <Icon boxSize="4">
-              <UserCircle2 />
-            </Icon>
-
-            <Text letterSpacing="wider" fontWeight="normal" fontSize="sm">
-              {appointment.customerName}
-            </Text>
-          </Flex>
-
           <Badge
             rounded="lg"
             variant="outline"
@@ -160,6 +136,20 @@ const CardAppointment = ({ appointment }: CardAppointmentProps) => {
           >
             {appointmentStatusLabel[appointment.status]}
           </Badge>
+
+          {appointmentStatusAction && (
+            <Button
+              colorPalette={appointmentStatusAction.color}
+              size="2xs"
+              variant="surface"
+              rounded="lg"
+              minW="28"
+              loading={isUpdatingAppointmentStatus}
+              onClick={applyAppointmentStatusAction}
+            >
+              {appointmentStatusAction.label}
+            </Button>
+          )}
         </HStack>
       </Card.Body>
     </Card.Root>

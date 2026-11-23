@@ -22,7 +22,7 @@ import Planns from '../components/plans'
 import SessionDetails from '../components/session-details'
 import SessionInfo from '../components/session-info'
 import SessionSummary from '../components/session-summary'
-import { questions } from '../constants/data-landing-page'
+import { questionsLandingPage } from '../constants/data-landing-page'
 import { featuresLandingPage } from '../constants/features'
 
 export function LandingPage() {
@@ -145,7 +145,7 @@ export function LandingPage() {
             display="grid"
             gap="3"
           >
-            <For each={questions}>
+            <For each={questionsLandingPage}>
               {(question, index) => (
                 <Accordion.Item
                   key={question.title}

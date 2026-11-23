@@ -1,4 +1,5 @@
 import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { useTransition } from 'react'
 
 import {
   AppointmentViewMode,
@@ -6,21 +7,25 @@ import {
 } from '../types/appointment-view-mode.type'
 
 export function useAppointmentViewMode() {
+  const [isPendingAppointmentViewMode, startTransition] = useTransition()
   const [appointmentViewMode, setAppointmentViewModeSearch] = useQueryState(
     'view',
     parseAsStringEnum(Object.values(AppointmentViewMode))
       .withDefault(AppointmentViewMode.LIST)
-      .withOptions({ shallow: true }),
+      .withOptions({ shallow: false }),
   )
 
   const changeAppointmentViewMode = (
     selectedViewMode: AppointmentViewModeType,
-  ): void => {
-    setAppointmentViewModeSearch(selectedViewMode)
+  ) => {
+    startTransition(() => {
+      setAppointmentViewModeSearch(selectedViewMode)
+    })
   }
 
   return {
     appointmentViewMode,
     changeAppointmentViewMode,
+    isPendingAppointmentViewMode,
   }
 }

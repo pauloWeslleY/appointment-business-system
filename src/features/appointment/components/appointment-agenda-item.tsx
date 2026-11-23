@@ -1,7 +1,6 @@
 import {
   Badge,
   Button,
-  For,
   // Flex,
   Grid,
   HStack,
@@ -10,11 +9,12 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react'
-import { Check, SmartphoneIcon, UserCircle2Icon } from 'lucide-react'
+import { Check } from 'lucide-react'
 
 import { useAppointmentAgendaItem } from '../hooks/use-appointment-agenda-item'
 import { appointmentStatusLabel } from '../types/appointment-status.type'
 import type { GetAppointmentByEstablishmentModel } from '../types/get-appointment-by-establishment.model'
+import AppointmentCustomerInfo from './appointment-customer-info'
 import MenuCardAppointment from './menu-card-appointment'
 
 interface AppointmentAgendaItemProps {
@@ -27,9 +27,7 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
     appointmentStatusColor,
     appointmentStartTime,
     appointmentDuration,
-    detailedCustomer,
-    detailedProfessional,
-    detailedServiceAppointment,
+    appointmentSummary,
     isUpdatingAppointmentStatus,
     applyAppointmentStatusAction,
   } = useAppointmentAgendaItem(appointment)
@@ -63,7 +61,7 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
 
       <SimpleGrid
         flex="1"
-        columns={{ base: 1, md: detailedProfessional ? 4 : 3 }}
+        columns={{ base: 1, md: 4 }}
         alignItems="center"
         gap="0"
       >
@@ -73,74 +71,40 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
             fontWeight="semibold"
             color={{ _light: 'sea.700', _dark: 'sea.200' }}
           >
-            {detailedServiceAppointment?.name ?? appointment.serviceName}
+            {appointmentSummary.service.name}
           </Text>
           <Badge size="sm" rounded="md" variant="outline" colorPalette="gray">
-            {detailedServiceAppointment?.price}
+            {appointmentSummary.service.price}
           </Badge>
         </div>
 
-        <div>
-          <For
-            each={[
-              {
-                icon: UserCircle2Icon,
-                name: detailedCustomer?.name ?? appointment.customerName,
-                field: 'name',
-              },
-              {
-                icon: SmartphoneIcon,
-                name: detailedCustomer?.phoneNumber ?? 'N/A',
-                field: 'phoneNumber',
-              },
-            ]}
-          >
-            {(customer) => (
-              <HStack gap="2">
-                <Icon
-                  as={customer.icon}
-                  boxSize="4"
-                  color={{ _light: 'primary.700', _dark: 'primary.300' }}
-                />
-                <Text
-                  fontWeight="medium"
-                  truncate
-                  color={
-                    customer.field === 'name'
-                      ? { _light: 'sea.700', _dark: 'sea.200' }
-                      : { _light: 'gray.400', _dark: 'gray.500/70' }
-                  }
-                >
-                  {customer.name}
-                </Text>
-              </HStack>
-            )}
-          </For>
-        </div>
+        <AppointmentCustomerInfo
+          name={appointmentSummary.customer.name}
+          phoneNumber={appointmentSummary.customer.phoneNumber}
+          orientation="vertical"
+        />
 
-        {detailedProfessional && (
+        <Text
+          css={{
+            '& strong': {
+              letterSpacing: 'wider',
+              fontWeight: 'medium',
+              color: { _light: 'sea.700', _dark: 'sea.200' },
+            },
+          }}
+        >
+          <strong>Profissional(a)</strong>
           <Text
-            css={{
-              '& strong': {
-                letterSpacing: 'wider',
-                fontWeight: 'medium',
-                color: { _light: 'sea.700', _dark: 'sea.200' },
-              },
-            }}
+            as="span"
+            display="block"
+            fontSize="xs"
+            fontWeight="semibold"
+            letterSpacing="wider"
+            color={{ _light: 'navy.700', _dark: 'navy.200' }}
           >
-            <strong>Profissional(a)</strong>
-            <Text
-              as="span"
-              display="block"
-              fontSize="xs"
-              fontWeight="semibold"
-              letterSpacing="wider"
-              color={{ _light: 'navy.700', _dark: 'navy.200' }}
-            >
-              {detailedProfessional.name ?? 'N/A'}
-            </Text>
+            {appointmentSummary.professionalName}
           </Text>
-        )}
+        </Text>
 
         <HStack
           justify="flex-end"

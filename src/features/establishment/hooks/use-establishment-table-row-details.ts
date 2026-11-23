@@ -1,8 +1,9 @@
 import { type LucideIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react'
 
+import { toaster } from '@/components/ui/toaster'
 import { useStorageImage } from '@/shared/hooks/use-get-storage-image'
 import { weekDaysLabels } from '@/shared/utils/create-list-weekdays'
-import { formattedPhone, formattedZipCode } from '@/shared/utils/formatted-mask'
+import { formattedPhone } from '@/shared/utils/formatted-mask'
 
 import { openingHoursEstablishmentMapper } from '../helpers/opening-hours-establishment-mapper'
 import { mapStatusEstablishment } from '../types/establishment-status.type'
@@ -70,14 +71,26 @@ export function useEstablishmentTableRowDetails(
     ? weekDaysLabels[establishmentCurrentDate.day()]
     : null
 
-  const establishmentCityAndState = [
+  const listEstablishmentCityAndState = [
     establishment.address.city,
     establishment.address.state,
   ]
-    .filter(Boolean)
-    .join(' - ')
 
-  const establishmentContacts: EstablishmentContact[] = [
+  const establishmentCityAndState =
+    listEstablishmentCityAndState.filter(Boolean)
+
+  const verifyEstablishmentPhone = () => {
+    if (establishment.phones.length === 0) {
+      return { unique: 'N/A', list: 'N/A' }
+    }
+
+    return {
+      unique: formattedPhone(establishment.phones[0]),
+      list: establishment.phones.map(formattedPhone).join(' - '),
+    }
+  }
+
+  const listEstablishmentContacts: EstablishmentContact[] = [
     {
       label: 'E-mail',
       icon: MailIcon,
@@ -86,53 +99,31 @@ export function useEstablishmentTableRowDetails(
     {
       label: 'Telefone',
       icon: PhoneIcon,
-      value:
-        establishment.phones.length > 0
-          ? formattedPhone(establishment.phones[0])
-          : 'N/A',
+      value: verifyEstablishmentPhone().unique,
     },
     {
       label: 'Cidade',
       icon: MapPinIcon,
-      value: establishmentCityAndState,
-    },
-  ].filter((establishmentContact) => Boolean(establishmentContact.value))
-
-  const establishmentStats = [
-    { label: 'Serviços', value: establishment.totalServices },
-    { label: 'Colaboradores', value: establishment.totalCollaborators },
-    { label: 'Avaliações', value: establishment.totalReviews },
-  ]
-
-  const establishmentGeneralDetails = [
-    {
-      label: 'Fuso horário',
-      value: establishment.timezone,
-    },
-    {
-      label: 'CEP',
-      value: formattedZipCode(establishment.address.zipCode),
-    },
-    {
-      label: 'Endereço',
-      value: establishmentAddress,
-    },
-    {
-      label: 'Contatos',
-      value: establishment.phones.map(formattedPhone).join(' - '),
+      value: establishmentCityAndState.join(' - '),
     },
   ]
 
-  const establishmentAppointments = [
-    {
-      label: 'Hoje',
-      value: `${establishment.todayAppointmentsTotal} agendamentos`,
-    },
-    {
-      label: 'Próximo',
-      value: establishmentNextAppointment,
-    },
-  ]
+  const establishmentContacts = listEstablishmentContacts.filter(
+    (establishmentContact) => Boolean(establishmentContact.value),
+  )
+
+  const handleCopyCustomerAreaUrlEstablishment = () => {
+    if (establishmentWebsiteUrl) {
+      navigator.clipboard.writeText(establishmentWebsiteUrl)
+      toaster.success({
+        title: 'URL copiada com sucesso',
+        description:
+          'O link do site do estabelecimento foi copiado para a área de transferência.',
+      })
+    } else {
+      toaster.error({ title: 'URL indisponível' })
+    }
+  }
 
   return {
     establishmentImageUrl,
@@ -140,9 +131,10 @@ export function useEstablishmentTableRowDetails(
     establishmentOpeningHoursByDay,
     establishmentTodayLabel,
     establishmentContacts,
-    establishmentStats,
-    establishmentGeneralDetails,
-    establishmentAppointments,
+    establishmentNextAppointment,
     establishmentWebsiteUrl,
+    establishmentAddress,
+    verifyEstablishmentPhone,
+    handleCopyCustomerAreaUrlEstablishment,
   }
 }

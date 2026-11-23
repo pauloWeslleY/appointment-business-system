@@ -10,7 +10,7 @@ import {
 import { ChevronRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 
-import { steps } from '../constants/data-landing-page'
+import { stepsSessionInfo } from '../constants/data-landing-page'
 import Eyebrow from './evebrow'
 
 const SessionInfo = () => {
@@ -37,7 +37,7 @@ const SessionInfo = () => {
         gap="7"
         mt="7"
       >
-        <For each={steps}>
+        <For each={stepsSessionInfo}>
           {({ icon: Icon, title, text }, index) => (
             <Box key={title} textAlign="center" position="relative">
               <Flex
@@ -62,7 +62,7 @@ const SessionInfo = () => {
                   <Icon size={30} />
                 </motion.div>
               </Flex>
-              {index < steps.length - 1 && (
+              {index < stepsSessionInfo.length - 1 && (
                 <Box
                   position="absolute"
                   right="-20px"

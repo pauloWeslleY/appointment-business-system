@@ -1,16 +1,10 @@
 import { type DatePicker, parseDate } from '@chakra-ui/react'
 import { getRouteApi } from '@tanstack/react-router'
 import dayjs from 'dayjs'
-import isoWeek from 'dayjs/plugin/isoWeek'
-import timezone from 'dayjs/plugin/timezone'
-import utc from 'dayjs/plugin/utc'
-import { useQueryStates } from 'nuqs'
-import { parseAsInteger, parseAsString } from 'nuqs'
+import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 import { useEffect, useMemo, useState } from 'react'
 
-dayjs.extend(utc)
-dayjs.extend(timezone)
-dayjs.extend(isoWeek)
+import { periodRangeFilter } from '@/features/appointment/helpers/appointment-period-range'
 
 type DateRangeValueType = DatePicker.ValueChangeDetails['value']
 
@@ -20,11 +14,6 @@ interface DateFilterPickerParams {
 }
 
 const RouteDashboardLayout = getRouteApi('/_app/_authenticated/dashboard/$slug')
-
-const formattedDateRange = (from: dayjs.Dayjs, to: dayjs.Dayjs) => ({
-  from: from.format('YYYY-MM-DD'),
-  to: to.format('YYYY-MM-DD'),
-})
 
 export function useFilterDatePicker(
   initialFrom?: string,
@@ -51,10 +40,15 @@ export function useFilterDatePicker(
 
   const [dateValue, setDateValue] = useState<DateRangeValueType>(queryDateValue)
   const { establishment } = RouteDashboardLayout.useLoaderData()
-  const today = dayjs().tz(establishment.timezone).utc(true).locale('pt-br')
-  const thisMonday = today.startOf('isoWeek')
-  const nextMonday = thisMonday.add(1, 'week')
-  const nextMonthStart = today.add(1, 'month').startOf('month')
+  const {
+    filterDateCurrentMonth,
+    filterDateThisWeek,
+    filterDateNextWeek,
+    filterDateNextSevenDays,
+    filterDateNextThirtyDays,
+    filterDateNextMonth,
+    dateResetFilterPicker,
+  } = periodRangeFilter(establishment.timezone)
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -75,32 +69,6 @@ export function useFilterDatePicker(
 
     return 'Selecione um período'
   }, [from, to])
-
-  const dateResetFilterPicker = formattedDateRange(today, today.add(1, 'month'))
-  const filterDateCurrentMonth = formattedDateRange(
-    today.startOf('month'),
-    today.endOf('month'),
-  )
-  const filterDateThisWeek = formattedDateRange(
-    thisMonday,
-    thisMonday.add(6, 'days'),
-  )
-  const filterDateNextWeek = formattedDateRange(
-    nextMonday,
-    nextMonday.add(6, 'days'),
-  )
-  const filterDateNextSevenDays = formattedDateRange(
-    today,
-    today.add(6, 'days'),
-  )
-  const filterDateNextThirtyDays = formattedDateRange(
-    today,
-    today.add(29, 'days'),
-  )
-  const filterDateNextMonth = formattedDateRange(
-    nextMonthStart,
-    nextMonthStart.endOf('month'),
-  )
 
   function handleSelectDateFilter(dateFilter: DateFilterPickerParams) {
     setDateSearch({

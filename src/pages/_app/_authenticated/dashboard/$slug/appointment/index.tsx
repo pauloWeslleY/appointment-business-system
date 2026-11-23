@@ -11,25 +11,20 @@ import {
 } from '@chakra-ui/react'
 import { createFileRoute } from '@tanstack/react-router'
 import { CalendarIcon } from 'lucide-react'
-import type { ReactElement } from 'react'
 
 import Header from '@/components/layout/header'
+import Loader from '@/components/loader'
 import SearchPage from '@/components/search-page'
 import AppointmentPeriodFilter from '@/features/appointment/components/appointment-period-filter'
 import AppointmentStatusTabs from '@/features/appointment/components/appointment-status-tabs'
 import AppointmentViewModeToggle from '@/features/appointment/components/appointment-view-mode-toggle'
 import FilterAppointmentsService from '@/features/appointment/components/filter-appointments-service'
 import PendingAppointmentsAlert from '@/features/appointment/components/pending-appointments-alert'
+import RenderViewAppointment from '@/features/appointment/components/render-view-appointment'
 import SidebarCreateAppointment from '@/features/appointment/components/sidebar-create-appointment'
 import { useAppointmentPage } from '@/features/appointment/hooks/use-appointment-page'
 import { useAppointmentViewMode } from '@/features/appointment/hooks/use-appointment-view-mode'
-import CardsAppointmentsViewMode from '@/features/appointment/pages/card-appointments-view-mode'
-import ListAppointmentsViewMode from '@/features/appointment/pages/list-appointments-view-mode'
 import { AppointmentRouteSearchSchema } from '@/features/appointment/schemas/appointment-route-search.schema'
-import {
-  AppointmentViewMode,
-  type AppointmentViewModeType,
-} from '@/features/appointment/types/appointment-view-mode.type'
 import { validationAppointmentRouteHome } from '@/features/appointment/validations/validation-appointment.routes'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
 import { usePermissions } from '@/shared/hooks/use-permissions'
@@ -39,7 +34,6 @@ import { cardSectionCss, skeletonCss } from '@/theme/styles/global-styles'
 export const Route = createFileRoute(
   '/_app/_authenticated/dashboard/$slug/appointment/',
 )({
-  validateSearch: AppointmentRouteSearchSchema,
   beforeLoad: ({ context, search, params }) => {
     validateRoutePermission(context.member.memberContext, {
       resource: RESOURCES.APPOINTMENT,
@@ -47,6 +41,7 @@ export const Route = createFileRoute(
     })
     validationAppointmentRouteHome(search, params.slug)
   },
+  validateSearch: AppointmentRouteSearchSchema,
   component: AppointmentPage,
   head: () => ({
     meta: [
@@ -65,7 +60,7 @@ function AppointmentPage() {
   const {
     appointments,
     totalAppointments,
-    appointmentsSummary,
+    appointmentsSummaryStatus,
     appointmentsError,
     isLoadingAppointments,
     appointmentsScopeKey,
@@ -74,26 +69,11 @@ function AppointmentPage() {
     retryAppointments,
   } = useAppointmentPage()
 
-  const { appointmentViewMode, changeAppointmentViewMode } =
-    useAppointmentViewMode()
-
-  const RenderAppointmentViewMode: Record<
-    AppointmentViewModeType,
-    ReactElement
-  > = {
-    [AppointmentViewMode.LIST]: (
-      <ListAppointmentsViewMode
-        appointments={appointments}
-        totalAppointments={totalAppointments}
-      />
-    ),
-    [AppointmentViewMode.CARD]: (
-      <CardsAppointmentsViewMode
-        appointments={appointments}
-        total={totalAppointments}
-      />
-    ),
-  }
+  const {
+    appointmentViewMode,
+    isPendingAppointmentViewMode,
+    changeAppointmentViewMode,
+  } = useAppointmentViewMode()
 
   return (
     <Box key={appointmentsScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
@@ -103,14 +83,7 @@ function AppointmentPage() {
           <Header.Title>Agendamentos</Header.Title>
         </HStack>
 
-        <Flex gap="4" align="center">
-          {appointmentPermissions.canCreate && <SidebarCreateAppointment />}
-
-          <AppointmentViewModeToggle
-            appointmentViewMode={appointmentViewMode}
-            onAppointmentViewModeChange={changeAppointmentViewMode}
-          />
-        </Flex>
+        {appointmentPermissions.canCreate && <SidebarCreateAppointment />}
       </Header.Root>
 
       <Box spaceY="4">
@@ -128,9 +101,20 @@ function AppointmentPage() {
           </Stack>
         </Card.Root>
 
-        {appointmentsSummary && (
-          <AppointmentStatusTabs appointmentsSummary={appointmentsSummary} />
-        )}
+        <Flex gap="4" align="center" justify="space-between">
+          {appointmentsSummaryStatus ? (
+            <AppointmentStatusTabs
+              appointmentsSummary={appointmentsSummaryStatus}
+            />
+          ) : (
+            <Skeleton h="6" w="32" {...skeletonCss} />
+          )}
+
+          <AppointmentViewModeToggle
+            appointmentViewMode={appointmentViewMode}
+            onAppointmentViewModeChange={changeAppointmentViewMode}
+          />
+        </Flex>
 
         {appointmentsError && (
           <Alert.Root status="error" rounded="lg">
@@ -158,7 +142,18 @@ function AppointmentPage() {
               />
             )}
 
-            {RenderAppointmentViewMode[appointmentViewMode]}
+            {isPendingAppointmentViewMode ? (
+              <Loader
+                message="Carregando visualização..."
+                h={{ base: '20', lg: '32' }}
+              />
+            ) : (
+              <RenderViewAppointment
+                appointmentViewMode={appointmentViewMode}
+                appointments={appointments}
+                totalAppointments={totalAppointments}
+              />
+            )}
           </Box>
         )}
       </Box>

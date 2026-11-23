@@ -32,7 +32,6 @@ const AppointmentViewModeToggle = ({
   return (
     <SegmentGroup.Root
       size="sm"
-      colorPalette="brand"
       rounded="lg"
       bg="app.surface"
       borderWidth="1px"
