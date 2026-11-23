@@ -10,15 +10,19 @@ import { cardSectionCss } from '@/theme/styles/global-styles'
 export const Route = createFileRoute(
   '/_app/_authenticated/dashboard/$slug/services/_pages/new/',
 )({
-  head: () => ({
-    meta: [{ title: 'Novo serviço | Agendros' }],
-  }),
   beforeLoad: ({ context }) =>
     validateRoutePermission(context.member.memberContext, {
       resource: RESOURCES.SERVICE,
       action: PERMISSION_ACTIONS.CREATE,
     }),
   component: CreateServicePage,
+  head: () => ({
+    meta: [
+      {
+        title: 'Novo serviço | Agendros',
+      },
+    ],
+  }),
 })
 
 function CreateServicePage() {

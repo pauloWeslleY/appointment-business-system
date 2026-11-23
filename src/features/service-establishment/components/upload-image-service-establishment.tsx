@@ -1,6 +1,6 @@
 import { Box, FileUpload, Icon } from '@chakra-ui/react'
 import { Upload } from 'lucide-react'
-import { type Control, Controller, type FieldErrors } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import FileUploadCardItem from '@/components/file-upload-item'
 import { Field } from '@/components/ui/field'
@@ -14,29 +14,26 @@ import type {
   ServiceEstablishmentFormInput,
 } from '../types/form-service-establishment.type'
 
-interface UploadImageServiceEstablishmentProps {
-  control: Control<
+const UploadImageServiceEstablishment = () => {
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext<
     ServiceEstablishmentFormInput,
     unknown,
     ServiceEstablishmentFormData
-  >
-  errors: FieldErrors<ServiceEstablishmentFormInput>
-}
+  >()
 
-const UploadImageServiceEstablishment = ({
-  control,
-  errors,
-}: UploadImageServiceEstablishmentProps) => {
   return (
-    <Controller
-      name="image"
-      control={control}
-      render={({ field }) => (
-        <Field
-          flex="1"
-          invalid={Boolean(errors.image)}
-          errorText={errors.image?.message}
-        >
+    <Field
+      label="Imagem do serviço"
+      invalid={Boolean(errors.image)}
+      errorText={errors.image?.message}
+    >
+      <Controller
+        name="image"
+        control={control}
+        render={({ field }) => (
           <FileUpload.Root
             alignItems="stretch"
             maxFiles={1}
@@ -71,9 +68,9 @@ const UploadImageServiceEstablishment = ({
               </FileUpload.Context>
             </FileUpload.ItemGroup>
           </FileUpload.Root>
-        </Field>
-      )}
-    />
+        )}
+      />
+    </Field>
   )
 }
 

@@ -7,6 +7,7 @@ import { type DefaultValues, useForm } from 'react-hook-form'
 import { toaster } from '@/components/ui/toaster'
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
+import { convertDurationInMinutes } from '../helpers/service-duration-types'
 import { serviceEstablishmentMutationOptions } from '../queries/service-establishment.mutation-options'
 import { ServiceEstablishmentFormSchema } from '../schemas/service-establishment-form.schema'
 import type {
@@ -14,6 +15,8 @@ import type {
   ServiceEstablishmentFormInput,
 } from '../types/form-service-establishment.type'
 import type { ServiceEstablishmentDetailsModel } from '../types/service-establishment-details.model'
+import { ServiceDurationTypes } from '../types/services-duration.type'
+import { formatDurationService } from '../utils/formatted-duration-in-minutes-service'
 import { createServiceEstablishmentSlug } from '../utils/slug-service-establishment'
 
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
@@ -26,14 +29,16 @@ export function useFormUpdateServiceEstablishment(
     dashboardSlugRoute.useLoaderData()
   const navigate = dashboardSlugRoute.useNavigate()
   const router = useRouter()
-  const mutationOptions = serviceEstablishmentMutationOptions.update()
+  const updateServicemutationOptions =
+    serviceEstablishmentMutationOptions.update()
+
   const {
     mutate: updateServiceEstablishment,
-    isPending: isUpdatingServiceEstablishment,
+    isPending: isPendingServiceEstablishment,
   } = useMutation({
-    ...mutationOptions,
+    ...updateServicemutationOptions,
     onSuccess: async (...args) => {
-      await mutationOptions.onSuccess?.(...args)
+      await updateServicemutationOptions.onSuccess?.(...args)
       await router.invalidate()
       toaster.success({ title: 'Serviço atualizado com sucesso' })
       navigate({
@@ -49,6 +54,15 @@ export function useFormUpdateServiceEstablishment(
     },
   })
 
+  const { hours, minutes } = formatDurationService(
+    serviceEstablishment.durationInMinutes ?? 0,
+  )
+
+  const durationTypeService =
+    hours > 0
+      ? ServiceDurationTypes.MORE_THAN_ONE_HOUR
+      : ServiceDurationTypes.UP_TO_ONE_HOUR
+
   const formDefaultValues = useMemo<
     DefaultValues<ServiceEstablishmentFormInput>
   >(
@@ -57,19 +71,15 @@ export function useFormUpdateServiceEstablishment(
       description: serviceEstablishment?.description ?? '',
       servicePriceInCents:
         (serviceEstablishment.servicePriceInCents ?? 0) / 100,
-      durationInMinutes: serviceEstablishment.durationInMinutes ?? undefined,
+      durationType: durationTypeService,
+      durationInMinutes: minutes,
+      durationInHours: hours,
       image: null,
     }),
-    [serviceEstablishment],
+    [serviceEstablishment, minutes, hours, durationTypeService],
   )
 
-  const {
-    control,
-    reset,
-    register,
-    handleSubmit,
-    formState: { errors, isDirty },
-  } = useForm<
+  const formUpdateServiceEstablishment = useForm<
     ServiceEstablishmentFormInput,
     unknown,
     ServiceEstablishmentFormData
@@ -78,15 +88,16 @@ export function useFormUpdateServiceEstablishment(
     defaultValues: formDefaultValues,
   })
 
-  useEffect(() => reset(formDefaultValues), [formDefaultValues, reset])
+  useEffect(
+    () => formUpdateServiceEstablishment.reset(formDefaultValues),
+    [formDefaultValues, formUpdateServiceEstablishment],
+  )
+
+  const { isDirty } = formUpdateServiceEstablishment.formState
 
   const onSubmitUpdateServiceEstablishment = (
     data: ServiceEstablishmentFormData,
   ) => {
-    if (isUpdatingServiceEstablishment) {
-      return
-    }
-
     if (
       session?.session.activeOrganizationId !==
       organizationProfile.organizationId
@@ -94,7 +105,6 @@ export function useFormUpdateServiceEstablishment(
       toaster.error({
         title: 'A organização foi alterada. Reabra o formulário.',
       })
-
       return
     }
     if (!isDirty) {
@@ -102,31 +112,38 @@ export function useFormUpdateServiceEstablishment(
       return
     }
 
+    const slugUpdateServiceEstablishment =
+      serviceEstablishment.slug ?? createServiceEstablishmentSlug(data.name)
+
+    const calculatedDurationInMinutes = convertDurationInMinutes(
+      data.durationType,
+      data.durationInHours,
+      data.durationInMinutes,
+    )
+
     updateServiceEstablishment(
       {
-        ...data,
+        name: data.name,
+        image: data.image,
+        description: data.description,
         establishmentId: establishment.id,
         serviceEstablishmentId: serviceEstablishment.id,
         imageUrl: serviceEstablishment.imageUrl,
-        slug:
-          serviceEstablishment.slug ??
-          createServiceEstablishmentSlug(data.name),
+        slug: slugUpdateServiceEstablishment,
         servicePriceInCents: Math.round(data.servicePriceInCents * 100),
+        durationInMinutes: calculatedDurationInMinutes,
       },
       {
         onSuccess: () => {
-          reset({ ...data, image: null })
+          formUpdateServiceEstablishment.reset({ ...data, image: null })
         },
       },
     )
   }
 
   return {
-    errors,
-    control,
-    register,
-    handleSubmit,
-    isUpdatingServiceEstablishment,
+    formUpdateServiceEstablishment,
+    isPendingServiceEstablishment,
     onSubmitUpdateServiceEstablishment,
   }
 }

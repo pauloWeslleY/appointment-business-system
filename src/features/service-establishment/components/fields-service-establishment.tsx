@@ -1,65 +1,45 @@
-import { Grid, GridItem, InputGroup } from '@chakra-ui/react'
-import {
-  type Control,
-  Controller,
-  type FieldErrors,
-  type UseFormRegister,
-} from 'react-hook-form'
+import { For, Grid, GridItem, HStack, RadioCard } from '@chakra-ui/react'
+import { Controller } from 'react-hook-form'
 import { NumericFormat } from 'react-number-format'
 
 import InputField from '@/components/input-field'
 import { Field } from '@/components/ui/field'
 
-import type {
-  ServiceEstablishmentFormData,
-  ServiceEstablishmentFormInput,
-} from '../types/form-service-establishment.type'
-import { formattedDurationInMinutesService } from '../utils/formatted-duration-in-minutes-service'
+import {
+  serviceDurationTypeLabels,
+  serviceDurationTypeOptions,
+} from '../helpers/service-duration-types'
+import { useFormFieldsServiceEstablishment } from '../hooks/use-form-fields-service-establishment'
+import FieldsDurationServiceEstablishment from './fields-duration-service-establishment'
 
-interface FieldsServiceEstablishmentProps {
-  control: Control<
-    ServiceEstablishmentFormInput,
-    unknown,
-    ServiceEstablishmentFormData
-  >
-  register: UseFormRegister<ServiceEstablishmentFormInput>
-  errors: FieldErrors<ServiceEstablishmentFormInput>
-}
+const FieldsServiceEstablishment = () => {
+  const formFields = useFormFieldsServiceEstablishment()
 
-const FieldsServiceEstablishment = ({
-  control,
-  register,
-  errors,
-}: FieldsServiceEstablishmentProps) => {
   return (
-    <Grid
-      templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }}
-      gap="4"
-      gridColumn="1 / -1"
-    >
+    <Grid templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }} gap="4">
       <GridItem colSpan={1} asChild>
         <Field
           required
           label="Nome"
-          invalid={Boolean(errors.name)}
-          errorText={errors.name?.message}
+          invalid={Boolean(formFields.errors.name)}
+          errorText={formFields.errors.name?.message}
         >
           <InputField
-            {...register('name')}
+            {...formFields.register('name')}
             placeholder="Ex.: Corte de cabelo"
           />
         </Field>
       </GridItem>
 
       <Controller
-        control={control}
+        control={formFields.control}
         name="servicePriceInCents"
         render={({ field }) => (
           <Field
             required
             label="Preço"
-            invalid={Boolean(errors.servicePriceInCents)}
-            errorText={errors.servicePriceInCents?.message}
+            invalid={Boolean(formFields.errors.servicePriceInCents)}
+            errorText={formFields.errors.servicePriceInCents?.message}
           >
             <NumericFormat
               name={field.name}
@@ -80,54 +60,75 @@ const FieldsServiceEstablishment = ({
         )}
       />
 
-      <Controller
-        control={control}
-        name="durationInMinutes"
-        render={({ field }) => (
-          <Field
-            required
-            label="Duração"
-            helperText="Tempo do atendimento, usado para calcular a agenda."
-            invalid={Boolean(errors.durationInMinutes)}
-            errorText={errors.durationInMinutes?.message}
+      <GridItem gridColumn="1 / -1" spaceY="4">
+        <Field
+          required
+          label="Duração de atendimento"
+          invalid={Boolean(formFields.errors.durationType)}
+          errorText={formFields.errors.durationType?.message}
+        >
+          <RadioCard.Root
+            size="sm"
+            variant="subtle"
+            value={formFields.fieldDurationType.value}
+            w={{ base: 'full', lg: 'md' }}
+            onValueChange={({ value }) =>
+              formFields.onChangeDurationTypeServiceEstablishment(value)
+            }
           >
-            <InputGroup
-              endAddon={formattedDurationInMinutesService(field.value)}
-              endAddonProps={{
-                size: 'sm',
-                variant: 'subtle',
-                roundedTopRight: 'lg',
-                roundedBottomRight: 'lg',
-                bg: { _light: 'slate.200', _dark: 'slate.800' },
-              }}
-            >
-              <NumericFormat
-                name={field.name}
-                value={field.value ?? ''}
-                onBlur={field.onBlur}
-                onValueChange={(value) => field.onChange(value.floatValue)}
-                decimalScale={0}
-                allowNegative={false}
-                allowLeadingZeros={false}
-                customInput={InputField}
-                suffix=" min"
-                placeholder="Ex.: 30 min"
-                inputMode="numeric"
-              />
-            </InputGroup>
-          </Field>
-        )}
-      />
+            <HStack align="stretch">
+              <For each={serviceDurationTypeOptions}>
+                {(item) => (
+                  <RadioCard.Item
+                    key={item}
+                    value={item}
+                    rounded="lg"
+                    bg={{ _light: 'slate.100', _dark: 'slate.800' }}
+                    borderWidth="1px"
+                    borderColor={{ _light: 'slate.200', _dark: 'slate.700' }}
+                    _checked={{
+                      bg: { _light: 'sea.100', _dark: 'sea.800' },
+                      borderWidth: '1px',
+                      borderColor: { _light: 'sea.200', _dark: 'sea.700' },
+                    }}
+                  >
+                    <RadioCard.ItemHiddenInput />
+                    <RadioCard.ItemControl>
+                      <RadioCard.ItemText>
+                        {serviceDurationTypeLabels[item]}
+                      </RadioCard.ItemText>
+
+                      <RadioCard.ItemIndicator
+                        bg={{
+                          _light: 'sea.100',
+                          _dark: 'sea.800',
+                        }}
+                        borderWidth="1px"
+                        borderColor={{
+                          _light: 'sea.200',
+                          _dark: 'sea.700',
+                        }}
+                      />
+                    </RadioCard.ItemControl>
+                  </RadioCard.Item>
+                )}
+              </For>
+            </HStack>
+          </RadioCard.Root>
+        </Field>
+
+        <FieldsDurationServiceEstablishment {...formFields} />
+      </GridItem>
 
       <GridItem asChild gridColumn="1 / -1">
         <Field
           required
           label="Descrição"
-          invalid={Boolean(errors.description)}
-          errorText={errors.description?.message}
+          invalid={Boolean(formFields.errors.description)}
+          errorText={formFields.errors.description?.message}
         >
           <InputField
-            {...register('description')}
+            {...formFields.register('description')}
             placeholder="Ex.: Serviço de corte de cabelo"
           />
         </Field>

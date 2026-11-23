@@ -3,12 +3,10 @@ import {
   Button,
   chakra,
   GridItem,
-  HStack,
-  Separator,
   SimpleGrid,
   Spinner,
-  Text,
 } from '@chakra-ui/react'
+import { FormProvider } from 'react-hook-form'
 
 import FieldsServiceEstablishment from '../components/fields-service-establishment'
 import UploadImageServiceEstablishment from '../components/upload-image-service-establishment'
@@ -16,41 +14,24 @@ import { useFormCreateServiceEstablishment } from '../hooks/use-form-create-serv
 
 const FormCreateServiceEstablishment = () => {
   const {
-    control,
-    errors,
-    isCreatingServiceEstablishment,
-    register,
-    handleSubmit,
+    isPendingServiceEstablishment,
+    formCreateServiceEstablishment,
     onSubmitCreateServiceEstablishment,
   } = useFormCreateServiceEstablishment()
 
   return (
     <chakra.form
+      noValidate
       w="full"
-      onSubmit={handleSubmit(onSubmitCreateServiceEstablishment)}
+      onSubmit={formCreateServiceEstablishment.handleSubmit(
+        onSubmitCreateServiceEstablishment,
+      )}
     >
       <SimpleGrid columns={{ base: 1, md: 2 }} gap="4" w="full">
-        <FieldsServiceEstablishment
-          control={control}
-          register={register}
-          errors={errors}
-        />
-
-        <HStack gridColumn="1 / -1">
-          <Separator
-            flex="1"
-            borderColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
-          />
-          <Text flexShrink="0">Imagem do serviço</Text>
-          <Separator
-            flex="1"
-            borderColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
-          />
-        </HStack>
-
-        <GridItem gridColumn="1 / -1">
-          <UploadImageServiceEstablishment control={control} errors={errors} />
-        </GridItem>
+        <FormProvider {...formCreateServiceEstablishment}>
+          <FieldsServiceEstablishment />
+          <UploadImageServiceEstablishment />
+        </FormProvider>
 
         <GridItem
           colSpan={{ base: 1, md: 2 }}
@@ -62,15 +43,14 @@ const FormCreateServiceEstablishment = () => {
             size="sm"
             rounded="lg"
             colorPalette="brand"
-            loading={isCreatingServiceEstablishment}
-            loadingText="Cadastrando..."
+            loading={isPendingServiceEstablishment}
           >
             Cadastrar serviço
           </Button>
         </GridItem>
       </SimpleGrid>
 
-      {isCreatingServiceEstablishment && (
+      {isPendingServiceEstablishment && (
         <Alert.Root
           borderStartWidth="3px"
           borderStartColor="colorPalette.600"
