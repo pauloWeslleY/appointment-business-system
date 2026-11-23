@@ -51,12 +51,17 @@ export const ServiceEstablishmentFormSchema = z
   })
   .refine(
     (data) => {
-      const isMoreThanOneHour =
-        data.durationType === ServiceDurationTypes.MORE_THAN_ONE_HOUR
-      return isMoreThanOneHour && data.durationInHours > 0
+      if (data.durationType === ServiceDurationTypes.UP_TO_ONE_HOUR) {
+        return true
+      }
+
+      return (
+        data.durationType === ServiceDurationTypes.MORE_THAN_ONE_HOUR &&
+        data.durationInHours > 0
+      )
     },
     {
-      message: 'A duração em horas deve ser maior que 0',
+      message: 'As horas devem ser maiores que 0',
       path: ['durationInHours'],
     },
   )

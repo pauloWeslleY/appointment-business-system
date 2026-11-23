@@ -94,7 +94,6 @@ export function useFormUpdateServiceEstablishment(
   )
 
   const { isDirty } = formUpdateServiceEstablishment.formState
-
   const onSubmitUpdateServiceEstablishment = (
     data: ServiceEstablishmentFormData,
   ) => {
