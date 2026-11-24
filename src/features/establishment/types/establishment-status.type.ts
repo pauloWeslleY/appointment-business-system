@@ -10,7 +10,7 @@ export const EstablishmentStatus = {
   SUSPENDED: 'suspended',
 } as const
 
-export const STATUSES_APPOINTMENT = Object.values(EstablishmentStatus)
+export const STATUSES_ESTABLISHMENT = Object.values(EstablishmentStatus)
 
 export const EstablishmentStatusSchema = z.enum(EstablishmentStatus)
 

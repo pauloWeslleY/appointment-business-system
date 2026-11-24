@@ -12,7 +12,7 @@ export function normalizeDashboardQuery(
   )
 
   if (!hasRequiredFilters || !from.isValid() || !to.isValid()) {
-    return undefined
+    return
   }
 
   return {

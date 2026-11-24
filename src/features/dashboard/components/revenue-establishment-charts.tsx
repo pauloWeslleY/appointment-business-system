@@ -1,6 +1,5 @@
 import { Chart } from '@chakra-ui/charts'
-import { Text } from '@chakra-ui/react'
-import dayjs from 'dayjs'
+import { For, Text } from '@chakra-ui/react'
 import {
   Bar,
   BarChart,
@@ -24,8 +23,14 @@ interface RevenueEstablishmentChartsProps {
 const RevenueEstablishmentCharts = ({
   revenue,
 }: RevenueEstablishmentChartsProps) => {
-  const { chartRevenue, revenueIfExists, verifyNumber } =
-    useRevenueEstablishmentCharts(revenue)
+  const {
+    chartRevenue,
+    revenueIfExists,
+    verifyNumber,
+    chartTooltipFormatter,
+    formattedLabelList,
+    formatterLabelChartTooltip,
+  } = useRevenueEstablishmentCharts(revenue)
 
   if (!revenueIfExists) {
     return (
@@ -74,79 +79,70 @@ const RevenueEstablishmentCharts = ({
         />
 
         <Tooltip
-          cursor={{ fill: chartRevenue.color('bg.muted') }}
+          cursor={{
+            fill: chartRevenue.color('bg.muted'),
+          }}
           animationDuration={100}
           content={
             <Chart.Tooltip
-              formatter={(value, name) => {
-                if (name === 'Receita') {
-                  const revenue =
-                    typeof value === 'number' ? value : Number(value ?? 0)
-
-                  return formatCurrencyInCents(revenue)
-                }
-
-                return String(value)
-              }}
-              labelFormatter={(label, payload) => {
-                const full = payload?.[0]?.payload?.fullDate
-                return full ? dayjs(full).format('DD/MM/YYYY') : label
-              }}
+              formatter={(value, name) => chartTooltipFormatter(value, name)}
+              labelFormatter={(label, payload) =>
+                formatterLabelChartTooltip(label, payload)
+              }
             />
           }
         />
         <Legend content={<Chart.Legend />} />
 
-        {chartRevenue.series.map((item) => (
-          <Bar
-            isAnimationActive={false}
-            key={item.name}
-            dataKey={chartRevenue.key(item.name)}
-            fill={chartRevenue.color(item.color)}
-            stroke={chartRevenue.color(item.color)}
-            yAxisId={item.name === 'revenue' ? 'right' : 'left'}
-          >
-            <LabelList
+        <For each={chartRevenue.series}>
+          {(item) => (
+            <Bar
+              key={item.name}
+              isAnimationActive={false}
               dataKey={chartRevenue.key(item.name)}
-              position="top"
-              formatter={(label) => {
-                const revenue =
-                  typeof label === 'number' ? label : Number(label ?? 0)
+              fill={chartRevenue.color(item.color)}
+              stroke={chartRevenue.color(item.color)}
+              yAxisId={item.name === 'revenue' ? 'right' : 'left'}
+            >
+              <LabelList
+                position="top"
+                dataKey={chartRevenue.key(item.name)}
+                formatter={(label) => formattedLabelList(label, item.name)}
+                style={{
+                  fontWeight: 600,
+                  fill: chartRevenue.color('fg'),
+                }}
+                content={({ x = 0, y = 0, width = 0, value, textAnchor }) => {
+                  const n = verifyNumber(value ?? 0)
+                  if (!Number.isFinite(n) || Math.abs(n) < 0.01) return null
 
-                return item.name === 'revenue'
-                  ? formatCurrencyInCents(revenue)
-                  : String(revenue)
-              }}
-              style={{ fontWeight: 600, fill: chartRevenue.color('fg') }}
-              content={({ x = 0, y = 0, width = 0, value, textAnchor }) => {
-                const n = verifyNumber(value ?? 0)
+                  const shift = item.name === 'revenue' ? +8 : -8
+                  const text =
+                    item.name === 'revenue'
+                      ? formatCurrencyInCents(n)
+                      : String(n)
+                  const verifyWidth = verifyNumber(width)
+                  const positionY = verifyNumber(y)
+                  const positionX = verifyNumber(x)
+                  const posY = positionY - 6
+                  const posX = positionX + verifyWidth / 2 + shift
 
-                if (!Number.isFinite(n) || Math.abs(n) < 0.01) return null
-
-                const shift = item.name === 'revenue' ? +8 : -8
-                const text =
-                  item.name === 'revenue' ? formatCurrencyInCents(n) : String(n)
-                const verifyWidth = verifyNumber(width)
-                const positionY = verifyNumber(y)
-                const positionX = verifyNumber(x)
-                const posY = positionY - 6
-                const posX = positionX + verifyWidth / 2 + shift
-
-                return (
-                  <text
-                    x={posX}
-                    y={posY}
-                    textAnchor={textAnchor ?? 'middle'}
-                    fontWeight={600}
-                    fill={chartRevenue.color('fg')}
-                  >
-                    {text}
-                  </text>
-                )
-              }}
-            />
-          </Bar>
-        ))}
+                  return (
+                    <text
+                      x={posX}
+                      y={posY}
+                      textAnchor={textAnchor ?? 'middle'}
+                      fontWeight={600}
+                      fill={chartRevenue.color('fg')}
+                    >
+                      {text}
+                    </text>
+                  )
+                }}
+              />
+            </Bar>
+          )}
+        </For>
       </BarChart>
     </Chart.Root>
   )

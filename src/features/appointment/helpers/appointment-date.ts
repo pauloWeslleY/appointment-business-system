@@ -48,3 +48,10 @@ export function appointmentDurationInMinutes(
 ): number {
   return dayjs(endsAt).diff(dayjs(startsAt), 'minute')
 }
+
+export const appointmentColumnDate = (appointmentDate: string) => {
+  const formattedDate = dayjs(appointmentDate)
+  const format = formattedDate.format('ddd, DD/MM/YYYY [às] HH:mm')
+  const capitalizedFormatFirstLetter = format.charAt(0).toUpperCase()
+  return `${capitalizedFormatFirstLetter}${format.slice(1)}`
+}

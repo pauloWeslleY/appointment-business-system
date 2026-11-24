@@ -7,21 +7,21 @@ import {
   Card,
   Flex,
   For,
+  HStack,
   Icon,
   Progress,
   Skeleton,
-  Stack,
   Text,
   VStack,
 } from '@chakra-ui/react'
-import { Link } from '@tanstack/react-router'
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { User2Icon, UsersRound } from 'lucide-react'
 
 import { colorDefaultTheme } from '@/shared/constants/color-default-theme'
-import { cardSectionCss } from '@/theme/styles/global-styles'
+import { cardSectionCss, skeletonCss } from '@/theme/styles/global-styles'
 
-import { useGetTopClientsAppointmentsEstablishmentDashboard } from '../hooks/use-get-top-clients-appointments-establishment-dashboard'
+import { useDashboardOverview } from '../hooks/use-dashboard-overview'
+import CardHeaderDashboard from './card-header-dashboard'
 
 interface TopClientsBookingsEstablishmentDashboardProps {
   from: string
@@ -30,38 +30,35 @@ interface TopClientsBookingsEstablishmentDashboardProps {
 
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
-const TopClientsBookingsEstablishmentDashboard = ({
-  from,
-  to,
-}: TopClientsBookingsEstablishmentDashboardProps) => {
+const TopClientsBookingsEstablishmentDashboard = (
+  searchParams: TopClientsBookingsEstablishmentDashboardProps,
+) => {
   const { establishment } = dashboardSlugRoute.useLoaderData()
-  const establishmentId = establishment.id
-
   const {
     data: topClientsBookingsEstablishmentDashboard,
     error: errorTopClientsBookingsEstablishmentDashboard,
     isLoading: isLoadingTopClientsBookingsEstablishmentDashboard,
-  } = useGetTopClientsAppointmentsEstablishmentDashboard({
-    establishmentId,
-    from,
-    to,
-  })
-
-  const maxBookings = Math.max(
-    ...(topClientsBookingsEstablishmentDashboard ?? []).map(
-      (i) => i.totalAppointments,
-    ),
+  } = useDashboardOverview(
+    {
+      establishmentId: establishment.id,
+      from: searchParams.from,
+      to: searchParams.to,
+    },
+    (overview) => overview.topClients,
   )
 
-  if (isLoadingTopClientsBookingsEstablishmentDashboard) {
-    return (
-      <Skeleton
-        height="200px"
-        rounded="xl"
-        w="full"
-        bg={{ _light: 'gray.300', _dark: 'gray.700/50' }}
-      />
+  const progressBarTopClients = (totalAppointments: number) => {
+    const maxAppointments = Math.max(
+      ...(topClientsBookingsEstablishmentDashboard ?? []).map(
+        (i) => i.totalAppointments,
+      ),
     )
+
+    return (totalAppointments / maxAppointments) * 100
+  }
+
+  if (isLoadingTopClientsBookingsEstablishmentDashboard) {
+    return <Skeleton h="200px" w="full" css={skeletonCss} />
   }
 
   if (errorTopClientsBookingsEstablishmentDashboard) {
@@ -80,36 +77,7 @@ const TopClientsBookingsEstablishmentDashboard = ({
 
   return (
     <Card.Root variant="outline" css={cardSectionCss} p="0">
-      <Card.Header
-        display="flex"
-        flexDirection="row"
-        alignItems="center"
-        justifyContent="space-between"
-        gap="2"
-      >
-        <Flex align="center" gap="3">
-          <Flex
-            bg={{
-              _light: `${colorDefaultTheme}.600/20`,
-              _dark: `${colorDefaultTheme}.400/20`,
-            }}
-            boxSize="8"
-            align="center"
-            justify="center"
-            rounded="full"
-          >
-            <Icon
-              as={UsersRound}
-              boxSize="4"
-              color={{
-                _light: `${colorDefaultTheme}.600`,
-                _dark: `${colorDefaultTheme}.400`,
-              }}
-            />
-          </Flex>
-          <Card.Title fontSize="md">Clientes</Card.Title>
-        </Flex>
-
+      <CardHeaderDashboard title="Clientes" icon={UsersRound}>
         <Button
           asChild
           size="xs"
@@ -124,7 +92,8 @@ const TopClientsBookingsEstablishmentDashboard = ({
             Ver todos
           </Link>
         </Button>
-      </Card.Header>
+      </CardHeaderDashboard>
+
       <Card.Body>
         <Box spaceY="6">
           {topClientsBookingsEstablishmentDashboard?.length === 0 && (
@@ -135,24 +104,23 @@ const TopClientsBookingsEstablishmentDashboard = ({
 
           <For each={topClientsBookingsEstablishmentDashboard ?? []}>
             {(topClients, index) => {
-              const progressValue =
-                (topClients.totalAppointments / maxBookings) * 100
+              const progressValue = progressBarTopClients(
+                topClients.totalAppointments,
+              )
 
               return (
-                <Stack
-                  key={topClients.name + index}
-                  direction="row"
-                  align="center"
-                  gap="4"
-                >
+                <HStack key={`${topClients.name}-${index}`} gap="4">
                   <Flex
-                    rounded="lg"
-                    boxSize="10"
+                    boxSize="7"
                     align="center"
                     justify="center"
-                    bg="blue.600/10"
+                    rounded="lg"
+                    bg="slate.800/40"
+                    outlineOffset="2px"
+                    outline="2px solid"
+                    outlineColor="slate.500/30"
                   >
-                    <Icon as={User2Icon} boxSize="5" />
+                    <Icon as={User2Icon} boxSize="4" />
                   </Flex>
 
                   <VStack align="center" w="full" minW="0">
@@ -191,7 +159,7 @@ const TopClientsBookingsEstablishmentDashboard = ({
                       <Progress.ValueText />
                     </Progress.Root>
                   </VStack>
-                </Stack>
+                </HStack>
               )
             }}
           </For>

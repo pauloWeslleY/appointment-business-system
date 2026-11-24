@@ -15,8 +15,7 @@ export function dashboardOverviewQueryOptions(
 
   return queryOptions({
     queryKey: [
-      ...dashboardQueryKeys.all,
-      'overview',
+      ...dashboardQueryKeys.overview(),
       userId,
       organizationId,
       includeRevenue,

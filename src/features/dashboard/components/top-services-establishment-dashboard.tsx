@@ -9,7 +9,6 @@ import {
   Flex,
   For,
   HStack,
-  Icon,
   Skeleton,
   Text,
 } from '@chakra-ui/react'
@@ -17,45 +16,37 @@ import { getRouteApi, Link } from '@tanstack/react-router'
 import { BriefcaseBusiness } from 'lucide-react'
 
 import { colorDefaultTheme } from '@/shared/constants/color-default-theme'
-import { cardSectionCss } from '@/theme/styles/global-styles'
+import { cardSectionCss, skeletonCss } from '@/theme/styles/global-styles'
 
-import { useGetTopServicesEstablishmentDashboard } from '../hooks/use-get-top-services-establishment-dashboard'
+import { useDashboardOverview } from '../hooks/use-dashboard-overview'
+import CardHeaderDashboard from './card-header-dashboard'
 
 interface TopServicesEstablishmentDashboardProps {
   from: string
   to: string
 }
 
-const servicosImageFallback = (name: string) => {
-  if (!name) return 'Serviços'
-  const nameDoctor = name.split(' ').map((n) => n[0])
-  return nameDoctor.join('').slice(0, 2)
-}
-
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
-const TopServicesEstablishmentDashboard = ({
-  from,
-  to,
-}: TopServicesEstablishmentDashboardProps) => {
+const TopServicesEstablishmentDashboard = (
+  searchParams: TopServicesEstablishmentDashboardProps,
+) => {
   const { establishment } = dashboardSlugRoute.useLoaderData()
-  const establishmentId = establishment.id
-
   const {
     data: topServicesEstablishmentDashboard,
     error: errorTopServicesEstablishmentDashboard,
     isLoading: isLoadingTopServicesEstablishmentDashboard,
-  } = useGetTopServicesEstablishmentDashboard({ establishmentId, from, to })
+  } = useDashboardOverview(
+    {
+      establishmentId: establishment.id,
+      from: searchParams.from,
+      to: searchParams.to,
+    },
+    (overview) => overview.topServices,
+  )
 
   if (isLoadingTopServicesEstablishmentDashboard) {
-    return (
-      <Skeleton
-        w="full"
-        height="200px"
-        rounded="xl"
-        bg={{ _light: 'gray.300', _dark: 'gray.700/50' }}
-      />
-    )
+    return <Skeleton w="full" h="200px" css={skeletonCss} />
   }
 
   if (errorTopServicesEstablishmentDashboard) {
@@ -74,41 +65,12 @@ const TopServicesEstablishmentDashboard = ({
 
   return (
     <Card.Root variant="outline" css={cardSectionCss} p="0">
-      <Card.Header
-        display="flex"
-        flexDirection="row"
-        alignItems="center"
-        justifyContent="space-between"
-        gap="2"
-      >
-        <Flex align="center" gap="3">
-          <Flex
-            bg={{
-              _light: `${colorDefaultTheme}.600/20`,
-              _dark: `${colorDefaultTheme}.400/20`,
-            }}
-            boxSize="8"
-            align="center"
-            justify="center"
-            rounded="full"
-          >
-            <Icon
-              as={BriefcaseBusiness}
-              boxSize="4"
-              color={{
-                _light: `${colorDefaultTheme}.600`,
-                _dark: `${colorDefaultTheme}.400`,
-              }}
-            />
-          </Flex>
-          <Card.Title fontSize="md">Serviços</Card.Title>
-        </Flex>
-
+      <CardHeaderDashboard title="Serviços" icon={BriefcaseBusiness}>
         <Button
           asChild
           size="xs"
-          variant="surface"
           rounded="lg"
+          variant="surface"
           colorPalette={colorDefaultTheme}
         >
           <Link
@@ -118,7 +80,7 @@ const TopServicesEstablishmentDashboard = ({
             Ver todos
           </Link>
         </Button>
-      </Card.Header>
+      </CardHeaderDashboard>
 
       <Card.Body>
         <Box spaceY="6">
@@ -132,20 +94,23 @@ const TopServicesEstablishmentDashboard = ({
             {(service) => (
               <Flex
                 key={service.id}
+                gap="3"
                 align="center"
                 justify="space-between"
-                gap="3"
                 flexWrap="wrap"
               >
                 <HStack align="center" gap="4" minW="0" flex="1">
-                  <Avatar.Root size="md">
-                    <Avatar.Image
-                      src={service.imageUrl || undefined}
-                      alt={service.name}
-                    />
-                    <Avatar.Fallback
-                      name={servicosImageFallback(service.name)}
-                    />
+                  <Avatar.Root
+                    size="md"
+                    shape="rounded"
+                    outlineOffset="2px"
+                    outline="2px solid"
+                    outlineColor="slate.500/30"
+                  >
+                    {service.imageUrl && (
+                      <Avatar.Image src={service.imageUrl} alt={service.name} />
+                    )}
+                    <Avatar.Fallback name={service.name} />
                   </Avatar.Root>
 
                   <Box minW="0">
@@ -154,15 +119,20 @@ const TopServicesEstablishmentDashboard = ({
                     </Text>
                     <Text
                       fontSize="sm"
-                      color="gray.500"
+                      color={{ _light: 'gray.500', _dark: 'gray.400' }}
                       overflowWrap="anywhere"
+                      truncate
                     >
                       {service.description}
                     </Text>
                   </Box>
                 </HStack>
                 <Box textAlign="right">
-                  <Text fontSize="sm" fontWeight="medium" color="gray.600">
+                  <Text
+                    fontSize="sm"
+                    fontWeight="medium"
+                    color={{ _light: 'gray.500', _dark: 'gray.400' }}
+                  >
                     {service.appointments} agend.
                   </Text>
                 </Box>

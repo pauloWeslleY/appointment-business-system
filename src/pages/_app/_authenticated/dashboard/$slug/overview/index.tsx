@@ -4,10 +4,10 @@ import { HomeIcon } from 'lucide-react'
 
 import FilterDatePicker from '@/components/layout/filter-date-picker/filter-date-picker'
 import Header from '@/components/layout/header'
-import DailyBookingsEstablishmentDashboard from '@/features/dashboard/components/daily-bookings-establishment-dashboard'
+import DailyAppointmentsEstablishmentDashboard from '@/features/dashboard/components/daily-appointmet-establishment-dashboard'
 import RevenueEstablishmentDashboard from '@/features/dashboard/components/revenue-establishment-dashboard'
 import StatsEstablishmentDashboard from '@/features/dashboard/components/stats-establishment-dashboard'
-import TopClientsBookingsEstablishmentDashboard from '@/features/dashboard/components/top-clients-bookings-establishment-dashboard'
+import TopClientsBookingsEstablishmentDashboard from '@/features/dashboard/components/top-clients-appointmets-establishment-dashboard'
 import TopServicesEstablishmentDashboard from '@/features/dashboard/components/top-services-establishment-dashboard'
 import { DashboardOverviewRouteSearchSchema } from '@/features/dashboard/schemas/dashboard-overview-route-search.schema'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
@@ -70,7 +70,7 @@ function OverviewPage() {
               to={overviewSearch.to}
             />
 
-            <DailyBookingsEstablishmentDashboard
+            <DailyAppointmentsEstablishmentDashboard
               from={overviewSearch.from}
               to={overviewSearch.to}
             />

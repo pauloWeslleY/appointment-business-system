@@ -8,12 +8,11 @@ import {
 
 import {
   type EstablishmentStatusType,
-  STATUSES_APPOINTMENT,
+  STATUSES_ESTABLISHMENT,
 } from '../types/establishment-status.type'
 
 export function useFilterTableEstablishment(
   startTransition: React.TransitionStartFunction,
-  // search: Pick<FilterSearchEstablishmentType, 'opening' | 'status'>,
 ) {
   const [
     filterSearchParamsTableEstablishment,
@@ -22,7 +21,7 @@ export function useFilterTableEstablishment(
     {
       opening: parseAsString.withDefault(''),
       status: parseAsArrayOf(
-        parseAsStringLiteral(STATUSES_APPOINTMENT),
+        parseAsStringLiteral(STATUSES_ESTABLISHMENT),
       ).withDefault([]),
     },
     {

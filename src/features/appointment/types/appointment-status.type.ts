@@ -12,10 +12,10 @@ export const AppointmentStatusSchema = z.enum(AppointmentStatus)
 export type AppointmentStatusType = z.infer<typeof AppointmentStatusSchema>
 
 export const appointmentStatusLabel: Record<AppointmentStatusType, string> = {
-  pending: 'Pendente',
-  confirmed: 'Confirmado',
-  cancelled: 'Cancelado',
-  concluded: 'Concluído',
+  [AppointmentStatus.PENDING]: 'Pendente',
+  [AppointmentStatus.CONFIRMED]: 'Confirmado',
+  [AppointmentStatus.CANCELLED]: 'Cancelado',
+  [AppointmentStatus.CONCLUDED]: 'Concluído',
 }
 
 export const appointmentStatusUpdateErrorTitle: Record<

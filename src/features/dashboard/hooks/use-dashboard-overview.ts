@@ -15,12 +15,12 @@ export function useDashboardOverview<T>(
 ) {
   const { data: session } = useAppSession()
   const memberContext = useMemberContext()
-  const includeRevenue =
-    memberContext?.permissions.some(
-      (permission) =>
-        permission.resource === RESOURCES.DASHBOARD_REVENUE &&
-        permission.action === PERMISSION_ACTIONS.READ,
-    ) ?? false
+  const permissions = memberContext?.permissions.some(
+    (permission) =>
+      permission.resource === RESOURCES.DASHBOARD_REVENUE &&
+      permission.action === PERMISSION_ACTIONS.READ,
+  )
+  const includeRevenue = permissions ?? false
 
   return useQuery({
     ...dashboardOverviewQueryOptions(
