@@ -6,8 +6,15 @@ import {
   User,
   Users,
 } from 'lucide-react'
+import { SiGooglecalendar } from 'react-icons/si'
 
 export const planBenefits = [
+  {
+    icon: SiGooglecalendar,
+    title: 'Integração com o Google Calendar',
+    description: 'Sincronize os agendamentos com a agenda do Google.',
+    isHighlighted: true,
+  },
   {
     icon: BuildingComplex,
     title: '1 organização',

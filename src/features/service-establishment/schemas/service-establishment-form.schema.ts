@@ -12,6 +12,7 @@ export const ServiceEstablishmentFormSchema = z
   .object({
     name: z.string().trim().min(1, 'O nome é obrigatório'),
     description: z.string().trim().min(1, 'A descrição é obrigatória'),
+    categoryId: z.uuid('Selecione a categoria do serviço'),
     servicePriceInCents: z
       .number()
       .min(0, 'O preço não pode ser negativo')

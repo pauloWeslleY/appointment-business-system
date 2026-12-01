@@ -3,6 +3,7 @@ import { type PropsWithChildren, type ReactElement } from 'react'
 
 import type { EstablishmentSlugApiResponse } from '@/features/establishment/types/get-establishment-api.response.type'
 
+import MenuNotifications from '../menu-notifications'
 import MenuProfile from '../menu-profile'
 import MenuSettings from '../menu-settings'
 import MenuTheme from '../menu-theme'
@@ -55,6 +56,7 @@ const SidebarHeader = ({
 
         <MenuTheme />
         <MenuSettings />
+        <MenuNotifications establishment={establishment} />
         <MenuProfile />
       </Flex>
     </Flex>

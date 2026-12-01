@@ -1,5 +1,6 @@
 import z from 'zod'
 
+import { EstablishmentStaffingModeSchema } from '../types/establishment-staffing-mode.type'
 import { EstablishmentStatusSchema } from '../types/establishment-status.type'
 import { EstablishmentSettingsSchema } from './establishment-settings.schema'
 
@@ -15,6 +16,7 @@ export const EstablishmentSchema = z.object({
   phones: z.array(z.string()),
   timezone: z.string(),
   status: EstablishmentStatusSchema,
+  staffingMode: EstablishmentStaffingModeSchema,
   imageUrl: z.string().nullable(),
   createdAt: z.iso.datetime({ offset: true }),
   updatedAt: z.iso.datetime({ offset: true }).nullable(),

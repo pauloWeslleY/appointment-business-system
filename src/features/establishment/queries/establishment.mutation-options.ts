@@ -1,10 +1,12 @@
 import { mutationOptions } from '@tanstack/react-query'
 
 import { memberQueryKey } from '@/features/members/queries/member.query-key'
+import { professionalsQueryKeys } from '@/features/professionals/queries/professionals.query-key'
 
 import {
   createEstablishmentService,
   updateEstablishmentService,
+  updateEstablishmentStaffingModeService,
   uploadEstablishmentImage,
 } from '../services/establishment.service'
 import { establishmentQueryKeys } from './establishment.query-key'
@@ -37,6 +39,25 @@ export const establishmentMutationOptions = {
           }),
           context.client.invalidateQueries({
             queryKey: memberQueryKey.context(),
+          }),
+        ])
+      },
+    }),
+
+  updateStaffingMode: () =>
+    mutationOptions({
+      mutationKey: ['update-establishment-staffing-mode'],
+      mutationFn: updateEstablishmentStaffingModeService,
+      onSuccess: async (_data, _variables, _result, context) => {
+        await Promise.all([
+          context.client.invalidateQueries({
+            queryKey: establishmentQueryKeys.all,
+          }),
+          context.client.invalidateQueries({
+            queryKey: memberQueryKey.context(),
+          }),
+          context.client.invalidateQueries({
+            queryKey: professionalsQueryKeys.all,
           }),
         ])
       },

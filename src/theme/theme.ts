@@ -91,6 +91,12 @@ const themeConfig = defineConfig({
     },
   },
   theme: {
+    keyframes: {
+      'toast-progress': {
+        from: { transform: 'scaleX(1)' },
+        to: { transform: 'scaleX(0)' },
+      },
+    },
     tokens: {
       colors: tokens,
       fonts: typography.fonts,

@@ -14,6 +14,7 @@ export function useServicePage(establishmentId: string) {
     page_size: parseAsInteger.withDefault(12),
     q: parseAsString.withDefault(''),
     status: parseAsString.withDefault(''),
+    category: parseAsString,
   })
   const { data: session } = useAppSession()
   const debouncedServicesSearch = useDebouncedSearch(search.q)
@@ -37,6 +38,7 @@ export function useServicePage(establishmentId: string) {
         pageSize: search.page_size,
         q: debouncedServicesSearch,
         active: isActiveServicesFilter,
+        categoryId: search.category ?? undefined,
       },
       session?.user.id,
       session?.session.activeOrganizationId,

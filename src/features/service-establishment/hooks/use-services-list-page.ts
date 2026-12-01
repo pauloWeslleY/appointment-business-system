@@ -3,14 +3,14 @@ import { getRouteApi } from '@tanstack/react-router'
 import { parseAsInteger, useQueryStates } from 'nuqs'
 import { useTransition } from 'react'
 
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 
 const servicesRoute = getRouteApi(
   '/_app/_authenticated/dashboard/$slug/services/',
 )
 
 export function useServicesListPage(
-  services: ListServicesEstablishmentModel[],
+  services: ServicePageItemModel[],
   totalServices: number,
 ) {
   const [isChangingServicesPage, startServicesPageTransition] = useTransition()

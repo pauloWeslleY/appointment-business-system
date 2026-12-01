@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { EstablishmentStaffingMode } from '../types/establishment-staffing-mode.type'
 import { EstablishmentStatus } from '../types/establishment-status.type'
 import { EstablishmentWebsitePathFormSchema } from './establishment-website-url.schema'
 
@@ -25,7 +26,12 @@ export const EstablishmentFormDataSchema = z.object({
   timezone: z.string().trim().min(1, 'O fuso horário é obrigatório'),
 })
 
-export const CreateEstablishmentFormDataSchema = EstablishmentFormDataSchema
+export const CreateEstablishmentFormDataSchema =
+  EstablishmentFormDataSchema.extend({
+    staffingMode: z.enum(EstablishmentStaffingMode, {
+      error: 'Escolha o modo operacional do estabelecimento',
+    }),
+  })
 
 export const UpdateEstablishmentFormDataSchema = z.object({
   ...EstablishmentFormDataSchema.shape,

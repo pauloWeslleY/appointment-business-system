@@ -8,6 +8,7 @@ import {
   PencilIcon,
   Settings2,
   UploadCloud,
+  UsersRoundIcon,
 } from 'lucide-react'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import z from 'zod'
@@ -21,6 +22,7 @@ import {
 } from '@/features/establishment/constants/menu-tab-establishment-update'
 import EstablishmentColorsSettingsPage from '@/features/establishment/pages/establishment-colors-settings.page'
 import EstablishmentLinksSettingsPage from '@/features/establishment/pages/establishment-links-settings.page'
+import EstablishmentStaffingModeSettingsPage from '@/features/establishment/pages/establishment-staffing-mode-settings.page'
 import FormUpdateEstablishmentPage from '@/features/establishment/pages/form-update-establishment.page'
 import FormUpdateEstablishmentAddressPage from '@/features/establishment/pages/form-update-establishment-address.page'
 import UploadImageEstablishment from '@/features/establishment/pages/upload-image-establishment.page'
@@ -123,6 +125,11 @@ function EstablishmentSettingsPage() {
                 value: MenuSettingsEstablishment.ADDRESS,
                 icon: MapPin,
               },
+              {
+                label: 'Operação',
+                value: MenuSettingsEstablishment.STAFFING_MODE,
+                icon: UsersRoundIcon,
+              },
             ]}
           >
             {(item) => (
@@ -191,6 +198,10 @@ function EstablishmentSettingsPage() {
                   member={member.memberContext}
                 />
               ),
+            },
+            {
+              key: MenuSettingsEstablishment.STAFFING_MODE,
+              content: <EstablishmentStaffingModeSettingsPage />,
             },
           ]}
         >

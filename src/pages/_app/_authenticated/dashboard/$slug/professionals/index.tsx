@@ -18,6 +18,7 @@ import PaginationTable from '@/components/layout/pagination-table'
 import SearchPage from '@/components/search-page'
 import ProfessionalEditor from '@/features/professionals/components/professional-editor'
 import ProfessionalTable from '@/features/professionals/components/professional-table'
+import SoloStaffingModeAlert from '@/features/professionals/components/solo-staffing-mode-alert'
 import StatInfoProfessionals from '@/features/professionals/components/stat-info-professionals'
 import { useProfessionalsPage } from '@/features/professionals/hooks/use-professionals-page'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
@@ -94,6 +95,8 @@ function ProfessionalsPage() {
         <Flex align="center" gap="2" flexWrap="wrap">
           <SearchPage resetPagination />
         </Flex>
+
+        <SoloStaffingModeAlert />
 
         {professionalsError && (
           <Alert.Root status="error" rounded="lg">

@@ -35,7 +35,7 @@ const FormCreateServiceEstablishment = () => {
 
         <GridItem
           colSpan={{ base: 1, md: 2 }}
-          placeSelf={{ base: 'center', md: 'end' }}
+          placeSelf={{ base: 'center', md: 'flex-end' }}
         >
           <Button
             type="submit"

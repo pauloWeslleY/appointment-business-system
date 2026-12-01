@@ -15,10 +15,10 @@ import Loader from '@/components/loader'
 import CardServiceEstablishment from '../components/card-service-establishment'
 import TableServicesEstablishment from '../components/table-services-establishment'
 import { useServicesListPage } from '../hooks/use-services-list-page'
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 
 interface ServicesListPageProps {
-  services: ListServicesEstablishmentModel[]
+  services: ServicePageItemModel[]
   totalServices: number
   isServicesTableViewMode: boolean
 }

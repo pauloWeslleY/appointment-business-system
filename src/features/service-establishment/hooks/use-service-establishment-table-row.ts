@@ -1,11 +1,9 @@
 import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
 
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 import { formattedDurationInMinutesService } from '../utils/formatted-duration-in-minutes-service'
 
-export function useServiceEstablishmentTableRow(
-  service: ListServicesEstablishmentModel,
-) {
+export function useServiceEstablishmentTableRow(service: ServicePageItemModel) {
   const servicePriceLabel = formatCurrencyInCents(service.servicePriceInCents)
   const serviceDurationLabel = formattedDurationInMinutesService(
     service.durationInMinutes ?? 0,

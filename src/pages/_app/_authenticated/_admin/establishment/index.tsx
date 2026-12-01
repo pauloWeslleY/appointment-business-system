@@ -9,6 +9,7 @@ import { useGetEstablishmentsByOrganization } from '@/features/establishment/hoo
 import TableEstablishmentsPage from '@/features/establishment/pages/table-establishments.page'
 import { filterSearchEstablishmentSchema } from '@/features/establishment/schemas/filter-search-establishment.schema'
 import { validateEstablishmentExistsRoute } from '@/features/establishment/validations/validation-establishment-exists.route'
+import OnboardingPendingAlert from '@/features/onboarding/components/onboarding-pending-alert'
 
 export const Route = createFileRoute(
   '/_app/_authenticated/_admin/establishment/',
@@ -61,6 +62,8 @@ function EstablishmentPage() {
           </Link>
         </Button>
       </Header.Root>
+
+      <OnboardingPendingAlert />
 
       {errorGetEstablishments && (
         <Alert.Root variant="surface" status="error" rounded="xl">

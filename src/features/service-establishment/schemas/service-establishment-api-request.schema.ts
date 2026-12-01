@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 export const CreateServiceEstablishmentApiRequestSchema = z.object({
   establishmentId: z.uuid(),
+  categoryId: z.uuid(),
   name: z.string().min(1),
   description: z.string().min(1),
   imageUrl: z.union([z.url(), z.null()]),

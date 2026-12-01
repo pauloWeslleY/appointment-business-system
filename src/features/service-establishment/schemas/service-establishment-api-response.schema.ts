@@ -22,6 +22,7 @@ export const ServiceEstablishmentListItemApiResponseSchema =
   })
 export const ServiceEstablishmentDetailsApiResponseSchema =
   ServiceEstablishmentApiResponseSchema.omit({ establishmentId: true }).extend({
+    categoryId: z.uuid(),
     appointments: z.array(
       z.object({
         id: z.uuid(),

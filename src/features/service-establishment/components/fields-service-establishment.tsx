@@ -10,13 +10,14 @@ import {
   serviceDurationTypeOptions,
 } from '../helpers/service-duration-types'
 import { useFormFieldsServiceEstablishment } from '../hooks/use-form-fields-service-establishment'
+import FieldServiceCategory from './field-service-category'
 import FieldsDurationServiceEstablishment from './fields-duration-service-establishment'
 
 const FieldsServiceEstablishment = () => {
   const formFields = useFormFieldsServiceEstablishment()
 
   return (
-    <Grid templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }} gap="4">
+    <Grid templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }} gap="4">
       <GridItem colSpan={1} asChild>
         <Field
           required
@@ -59,6 +60,8 @@ const FieldsServiceEstablishment = () => {
           </Field>
         )}
       />
+
+      <FieldServiceCategory />
 
       <GridItem gridColumn="1 / -1" spaceY="4">
         <Field

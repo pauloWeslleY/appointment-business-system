@@ -15,6 +15,8 @@ import { BriefcaseBusiness, Plus } from 'lucide-react'
 
 import Header from '@/components/layout/header'
 import SearchPage from '@/components/search-page'
+import FilterServiceCategoryTag from '@/features/service-establishment/components/filter-service-category-tag'
+import FilterServicesCategory from '@/features/service-establishment/components/filter-services-category'
 import FilterServicesEstablishmentStatus from '@/features/service-establishment/components/filter-services-status'
 import ServiceEstablishmentViewModeToggle from '@/features/service-establishment/components/service-establishment-view-mode-toggle'
 import StatInfoServiceEstablishment from '@/features/service-establishment/components/stat-info-service-establishment'
@@ -92,6 +94,8 @@ function ServicesPage() {
           <Flex align="center" gap="2" flexWrap="wrap">
             <SearchPage resetPagination />
             <FilterServicesEstablishmentStatus />
+            <FilterServicesCategory establishmentId={establishment.id} />
+            <FilterServiceCategoryTag establishmentId={establishment.id} />
           </Flex>
 
           <ServiceEstablishmentViewModeToggle

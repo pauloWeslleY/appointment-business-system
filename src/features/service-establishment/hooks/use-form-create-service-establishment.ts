@@ -49,6 +49,7 @@ export function useFormCreateServiceEstablishment() {
     defaultValues: {
       name: '',
       description: '',
+      categoryId: '',
       servicePriceInCents: 0,
       durationType: ServiceDurationTypes.UP_TO_ONE_HOUR,
       durationInHours: undefined,
@@ -80,6 +81,7 @@ export function useFormCreateServiceEstablishment() {
       {
         name: data.name,
         description: data.description,
+        categoryId: data.categoryId,
         image: data.image,
         durationInMinutes: calculatedDurationInMinutes,
         establishmentId: establishment.id,

@@ -69,6 +69,7 @@ export function useFormUpdateServiceEstablishment(
     () => ({
       name: serviceEstablishment?.name ?? '',
       description: serviceEstablishment?.description ?? '',
+      categoryId: serviceEstablishment.categoryId,
       servicePriceInCents:
         (serviceEstablishment.servicePriceInCents ?? 0) / 100,
       durationType: durationTypeService,
@@ -125,6 +126,7 @@ export function useFormUpdateServiceEstablishment(
         name: data.name,
         image: data.image,
         description: data.description,
+        categoryId: data.categoryId,
         establishmentId: establishment.id,
         serviceEstablishmentId: serviceEstablishment.id,
         imageUrl: serviceEstablishment.imageUrl,

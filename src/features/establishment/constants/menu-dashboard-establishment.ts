@@ -8,8 +8,10 @@ import {
   MapPinHouseIcon,
   Settings2,
   StarIcon,
+  TagsIcon,
   UserCog,
   UsersRound,
+  WalletIcon,
 } from 'lucide-react'
 
 import type { MenuNavigationItemProps } from '@/shared/types/menu-item.type'
@@ -26,9 +28,19 @@ export const loadMenuDashboardEstablishment: MenuNavigationItemProps[] = [
     path: '/dashboard/$slug/overview',
   },
   {
+    icon: WalletIcon,
+    label: 'Financeiro',
+    path: '/dashboard/$slug/financial',
+  },
+  {
     icon: BriefcaseBusiness,
     label: 'Serviços',
     path: '/dashboard/$slug/services',
+  },
+  {
+    icon: TagsIcon,
+    label: 'Categorias',
+    path: '/dashboard/$slug/categories',
   },
   {
     icon: CalendarIcon,

@@ -35,6 +35,8 @@ import { Route as AppSubscriptionSubscriptionReturnRouteImport } from './pages/_
 import { Route as AppAuthenticatedAdminAccountIndexRouteImport } from './pages/_app/_authenticated/_admin/account/index'
 import { Route as AppAuthenticatedAdminEstablishmentIndexRouteImport } from './pages/_app/_authenticated/_admin/establishment/index'
 import { Route as AppAuthenticatedAdminHelpIndexRouteImport } from './pages/_app/_authenticated/_admin/help/index'
+import { Route as AppAuthenticatedAdminNotificationsIndexRouteImport } from './pages/_app/_authenticated/_admin/notifications/index'
+import { Route as AppAuthenticatedAdminOnboardingIndexRouteImport } from './pages/_app/_authenticated/_admin/onboarding/index'
 import { Route as AppAuthenticatedAdminOrganizationIndexRouteImport } from './pages/_app/_authenticated/_admin/organization/index'
 import { Route as AppAuthenticatedAdminSettingsIndexRouteImport } from './pages/_app/_authenticated/_admin/settings/index'
 import { Route as AppAuthenticatedAdminTeamManagementIndexRouteImport } from './pages/_app/_authenticated/_admin/team-management/index'
@@ -43,8 +45,11 @@ import { Route as AppAuthenticatedAdminTeamManagementInvitationsIndexRouteImport
 import { Route as AppAuthenticatedAdminTeamManagementMembersIndexRouteImport } from './pages/_app/_authenticated/_admin/team-management/members/index'
 import { Route as AppAuthenticatedDashboardSlugAddressIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/address/index'
 import { Route as AppAuthenticatedDashboardSlugAppointmentIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/appointment/index'
+import { Route as AppAuthenticatedDashboardSlugCategoriesIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/categories/index'
 import { Route as AppAuthenticatedDashboardSlugConfigIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/config/index'
 import { Route as AppAuthenticatedDashboardSlugCustomersIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/customers/index'
+import { Route as AppAuthenticatedDashboardSlugFinancialIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/financial/index'
+import { Route as AppAuthenticatedDashboardSlugNotificationsIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/notifications/index'
 import { Route as AppAuthenticatedDashboardSlugOpeningHoursIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/opening-hours/index'
 import { Route as AppAuthenticatedDashboardSlugOverviewIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/overview/index'
 import { Route as AppAuthenticatedDashboardSlugProfessionalsIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/professionals/index'
@@ -196,6 +201,18 @@ const AppAuthenticatedAdminHelpIndexRoute =
     path: '/help/',
     getParentRoute: () => AppAuthenticatedAdminLayoutRoute,
   } as any)
+const AppAuthenticatedAdminNotificationsIndexRoute =
+  AppAuthenticatedAdminNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
+    getParentRoute: () => AppAuthenticatedAdminLayoutRoute,
+  } as any)
+const AppAuthenticatedAdminOnboardingIndexRoute =
+  AppAuthenticatedAdminOnboardingIndexRouteImport.update({
+    id: '/onboarding/',
+    path: '/onboarding/',
+    getParentRoute: () => AppAuthenticatedAdminLayoutRoute,
+  } as any)
 const AppAuthenticatedAdminOrganizationIndexRoute =
   AppAuthenticatedAdminOrganizationIndexRouteImport.update({
     id: '/organization/',
@@ -244,6 +261,12 @@ const AppAuthenticatedDashboardSlugAppointmentIndexRoute =
     path: '/appointment/',
     getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
   } as any)
+const AppAuthenticatedDashboardSlugCategoriesIndexRoute =
+  AppAuthenticatedDashboardSlugCategoriesIndexRouteImport.update({
+    id: '/categories/',
+    path: '/categories/',
+    getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
+  } as any)
 const AppAuthenticatedDashboardSlugConfigIndexRoute =
   AppAuthenticatedDashboardSlugConfigIndexRouteImport.update({
     id: '/config/',
@@ -254,6 +277,18 @@ const AppAuthenticatedDashboardSlugCustomersIndexRoute =
   AppAuthenticatedDashboardSlugCustomersIndexRouteImport.update({
     id: '/customers/',
     path: '/customers/',
+    getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
+  } as any)
+const AppAuthenticatedDashboardSlugFinancialIndexRoute =
+  AppAuthenticatedDashboardSlugFinancialIndexRouteImport.update({
+    id: '/financial/',
+    path: '/financial/',
+    getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
+  } as any)
+const AppAuthenticatedDashboardSlugNotificationsIndexRoute =
+  AppAuthenticatedDashboardSlugNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
     getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
   } as any)
 const AppAuthenticatedDashboardSlugOpeningHoursIndexRoute =
@@ -361,6 +396,8 @@ export interface FileRoutesByFullPath {
   '/account/': typeof AppAuthenticatedAdminAccountIndexRoute
   '/establishment/': typeof AppAuthenticatedAdminEstablishmentIndexRoute
   '/help/': typeof AppAuthenticatedAdminHelpIndexRoute
+  '/notifications/': typeof AppAuthenticatedAdminNotificationsIndexRoute
+  '/onboarding/': typeof AppAuthenticatedAdminOnboardingIndexRoute
   '/organization/': typeof AppAuthenticatedAdminOrganizationIndexRoute
   '/settings/': typeof AppAuthenticatedAdminSettingsIndexRoute
   '/team-management/': typeof AppAuthenticatedAdminTeamManagementIndexRoute
@@ -369,8 +406,11 @@ export interface FileRoutesByFullPath {
   '/team-management/members/': typeof AppAuthenticatedAdminTeamManagementMembersIndexRoute
   '/dashboard/$slug/address/': typeof AppAuthenticatedDashboardSlugAddressIndexRoute
   '/dashboard/$slug/appointment/': typeof AppAuthenticatedDashboardSlugAppointmentIndexRoute
+  '/dashboard/$slug/categories/': typeof AppAuthenticatedDashboardSlugCategoriesIndexRoute
   '/dashboard/$slug/config/': typeof AppAuthenticatedDashboardSlugConfigIndexRoute
   '/dashboard/$slug/customers/': typeof AppAuthenticatedDashboardSlugCustomersIndexRoute
+  '/dashboard/$slug/financial/': typeof AppAuthenticatedDashboardSlugFinancialIndexRoute
+  '/dashboard/$slug/notifications/': typeof AppAuthenticatedDashboardSlugNotificationsIndexRoute
   '/dashboard/$slug/opening-hours/': typeof AppAuthenticatedDashboardSlugOpeningHoursIndexRoute
   '/dashboard/$slug/overview/': typeof AppAuthenticatedDashboardSlugOverviewIndexRoute
   '/dashboard/$slug/professionals/': typeof AppAuthenticatedDashboardSlugProfessionalsIndexRoute
@@ -405,6 +445,8 @@ export interface FileRoutesByTo {
   '/account': typeof AppAuthenticatedAdminAccountIndexRoute
   '/establishment': typeof AppAuthenticatedAdminEstablishmentIndexRoute
   '/help': typeof AppAuthenticatedAdminHelpIndexRoute
+  '/notifications': typeof AppAuthenticatedAdminNotificationsIndexRoute
+  '/onboarding': typeof AppAuthenticatedAdminOnboardingIndexRoute
   '/organization': typeof AppAuthenticatedAdminOrganizationIndexRoute
   '/settings': typeof AppAuthenticatedAdminSettingsIndexRoute
   '/team-management': typeof AppAuthenticatedAdminTeamManagementIndexRoute
@@ -413,8 +455,11 @@ export interface FileRoutesByTo {
   '/team-management/members': typeof AppAuthenticatedAdminTeamManagementMembersIndexRoute
   '/dashboard/$slug/address': typeof AppAuthenticatedDashboardSlugAddressIndexRoute
   '/dashboard/$slug/appointment': typeof AppAuthenticatedDashboardSlugAppointmentIndexRoute
+  '/dashboard/$slug/categories': typeof AppAuthenticatedDashboardSlugCategoriesIndexRoute
   '/dashboard/$slug/config': typeof AppAuthenticatedDashboardSlugConfigIndexRoute
   '/dashboard/$slug/customers': typeof AppAuthenticatedDashboardSlugCustomersIndexRoute
+  '/dashboard/$slug/financial': typeof AppAuthenticatedDashboardSlugFinancialIndexRoute
+  '/dashboard/$slug/notifications': typeof AppAuthenticatedDashboardSlugNotificationsIndexRoute
   '/dashboard/$slug/opening-hours': typeof AppAuthenticatedDashboardSlugOpeningHoursIndexRoute
   '/dashboard/$slug/overview': typeof AppAuthenticatedDashboardSlugOverviewIndexRoute
   '/dashboard/$slug/professionals': typeof AppAuthenticatedDashboardSlugProfessionalsIndexRoute
@@ -456,6 +501,8 @@ export interface FileRoutesById {
   '/_app/_authenticated/_admin/account/': typeof AppAuthenticatedAdminAccountIndexRoute
   '/_app/_authenticated/_admin/establishment/': typeof AppAuthenticatedAdminEstablishmentIndexRoute
   '/_app/_authenticated/_admin/help/': typeof AppAuthenticatedAdminHelpIndexRoute
+  '/_app/_authenticated/_admin/notifications/': typeof AppAuthenticatedAdminNotificationsIndexRoute
+  '/_app/_authenticated/_admin/onboarding/': typeof AppAuthenticatedAdminOnboardingIndexRoute
   '/_app/_authenticated/_admin/organization/': typeof AppAuthenticatedAdminOrganizationIndexRoute
   '/_app/_authenticated/_admin/settings/': typeof AppAuthenticatedAdminSettingsIndexRoute
   '/_app/_authenticated/_admin/team-management/': typeof AppAuthenticatedAdminTeamManagementIndexRoute
@@ -464,8 +511,11 @@ export interface FileRoutesById {
   '/_app/_authenticated/_admin/team-management/members/': typeof AppAuthenticatedAdminTeamManagementMembersIndexRoute
   '/_app/_authenticated/dashboard/$slug/address/': typeof AppAuthenticatedDashboardSlugAddressIndexRoute
   '/_app/_authenticated/dashboard/$slug/appointment/': typeof AppAuthenticatedDashboardSlugAppointmentIndexRoute
+  '/_app/_authenticated/dashboard/$slug/categories/': typeof AppAuthenticatedDashboardSlugCategoriesIndexRoute
   '/_app/_authenticated/dashboard/$slug/config/': typeof AppAuthenticatedDashboardSlugConfigIndexRoute
   '/_app/_authenticated/dashboard/$slug/customers/': typeof AppAuthenticatedDashboardSlugCustomersIndexRoute
+  '/_app/_authenticated/dashboard/$slug/financial/': typeof AppAuthenticatedDashboardSlugFinancialIndexRoute
+  '/_app/_authenticated/dashboard/$slug/notifications/': typeof AppAuthenticatedDashboardSlugNotificationsIndexRoute
   '/_app/_authenticated/dashboard/$slug/opening-hours/': typeof AppAuthenticatedDashboardSlugOpeningHoursIndexRoute
   '/_app/_authenticated/dashboard/$slug/overview/': typeof AppAuthenticatedDashboardSlugOverviewIndexRoute
   '/_app/_authenticated/dashboard/$slug/professionals/': typeof AppAuthenticatedDashboardSlugProfessionalsIndexRoute
@@ -503,6 +553,8 @@ export interface FileRouteTypes {
     | '/account/'
     | '/establishment/'
     | '/help/'
+    | '/notifications/'
+    | '/onboarding/'
     | '/organization/'
     | '/settings/'
     | '/team-management/'
@@ -511,8 +563,11 @@ export interface FileRouteTypes {
     | '/team-management/members/'
     | '/dashboard/$slug/address/'
     | '/dashboard/$slug/appointment/'
+    | '/dashboard/$slug/categories/'
     | '/dashboard/$slug/config/'
     | '/dashboard/$slug/customers/'
+    | '/dashboard/$slug/financial/'
+    | '/dashboard/$slug/notifications/'
     | '/dashboard/$slug/opening-hours/'
     | '/dashboard/$slug/overview/'
     | '/dashboard/$slug/professionals/'
@@ -547,6 +602,8 @@ export interface FileRouteTypes {
     | '/account'
     | '/establishment'
     | '/help'
+    | '/notifications'
+    | '/onboarding'
     | '/organization'
     | '/settings'
     | '/team-management'
@@ -555,8 +612,11 @@ export interface FileRouteTypes {
     | '/team-management/members'
     | '/dashboard/$slug/address'
     | '/dashboard/$slug/appointment'
+    | '/dashboard/$slug/categories'
     | '/dashboard/$slug/config'
     | '/dashboard/$slug/customers'
+    | '/dashboard/$slug/financial'
+    | '/dashboard/$slug/notifications'
     | '/dashboard/$slug/opening-hours'
     | '/dashboard/$slug/overview'
     | '/dashboard/$slug/professionals'
@@ -597,6 +657,8 @@ export interface FileRouteTypes {
     | '/_app/_authenticated/_admin/account/'
     | '/_app/_authenticated/_admin/establishment/'
     | '/_app/_authenticated/_admin/help/'
+    | '/_app/_authenticated/_admin/notifications/'
+    | '/_app/_authenticated/_admin/onboarding/'
     | '/_app/_authenticated/_admin/organization/'
     | '/_app/_authenticated/_admin/settings/'
     | '/_app/_authenticated/_admin/team-management/'
@@ -605,8 +667,11 @@ export interface FileRouteTypes {
     | '/_app/_authenticated/_admin/team-management/members/'
     | '/_app/_authenticated/dashboard/$slug/address/'
     | '/_app/_authenticated/dashboard/$slug/appointment/'
+    | '/_app/_authenticated/dashboard/$slug/categories/'
     | '/_app/_authenticated/dashboard/$slug/config/'
     | '/_app/_authenticated/dashboard/$slug/customers/'
+    | '/_app/_authenticated/dashboard/$slug/financial/'
+    | '/_app/_authenticated/dashboard/$slug/notifications/'
     | '/_app/_authenticated/dashboard/$slug/opening-hours/'
     | '/_app/_authenticated/dashboard/$slug/overview/'
     | '/_app/_authenticated/dashboard/$slug/professionals/'
@@ -816,6 +881,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAuthenticatedAdminHelpIndexRouteImport
       parentRoute: typeof AppAuthenticatedAdminLayoutRoute
     }
+    '/_app/_authenticated/_admin/notifications/': {
+      id: '/_app/_authenticated/_admin/notifications/'
+      path: '/notifications'
+      fullPath: '/notifications/'
+      preLoaderRoute: typeof AppAuthenticatedAdminNotificationsIndexRouteImport
+      parentRoute: typeof AppAuthenticatedAdminLayoutRoute
+    }
+    '/_app/_authenticated/_admin/onboarding/': {
+      id: '/_app/_authenticated/_admin/onboarding/'
+      path: '/onboarding'
+      fullPath: '/onboarding/'
+      preLoaderRoute: typeof AppAuthenticatedAdminOnboardingIndexRouteImport
+      parentRoute: typeof AppAuthenticatedAdminLayoutRoute
+    }
     '/_app/_authenticated/_admin/organization/': {
       id: '/_app/_authenticated/_admin/organization/'
       path: '/organization'
@@ -872,6 +951,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAuthenticatedDashboardSlugAppointmentIndexRouteImport
       parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
     }
+    '/_app/_authenticated/dashboard/$slug/categories/': {
+      id: '/_app/_authenticated/dashboard/$slug/categories/'
+      path: '/categories'
+      fullPath: '/dashboard/$slug/categories/'
+      preLoaderRoute: typeof AppAuthenticatedDashboardSlugCategoriesIndexRouteImport
+      parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
+    }
     '/_app/_authenticated/dashboard/$slug/config/': {
       id: '/_app/_authenticated/dashboard/$slug/config/'
       path: '/config'
@@ -884,6 +970,20 @@ declare module '@tanstack/react-router' {
       path: '/customers'
       fullPath: '/dashboard/$slug/customers/'
       preLoaderRoute: typeof AppAuthenticatedDashboardSlugCustomersIndexRouteImport
+      parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
+    }
+    '/_app/_authenticated/dashboard/$slug/financial/': {
+      id: '/_app/_authenticated/dashboard/$slug/financial/'
+      path: '/financial'
+      fullPath: '/dashboard/$slug/financial/'
+      preLoaderRoute: typeof AppAuthenticatedDashboardSlugFinancialIndexRouteImport
+      parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
+    }
+    '/_app/_authenticated/dashboard/$slug/notifications/': {
+      id: '/_app/_authenticated/dashboard/$slug/notifications/'
+      path: '/notifications'
+      fullPath: '/dashboard/$slug/notifications/'
+      preLoaderRoute: typeof AppAuthenticatedDashboardSlugNotificationsIndexRouteImport
       parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
     }
     '/_app/_authenticated/dashboard/$slug/opening-hours/': {
@@ -999,6 +1099,8 @@ interface AppAuthenticatedAdminLayoutRouteChildren {
   AppAuthenticatedAdminAccountIndexRoute: typeof AppAuthenticatedAdminAccountIndexRoute
   AppAuthenticatedAdminEstablishmentIndexRoute: typeof AppAuthenticatedAdminEstablishmentIndexRoute
   AppAuthenticatedAdminHelpIndexRoute: typeof AppAuthenticatedAdminHelpIndexRoute
+  AppAuthenticatedAdminNotificationsIndexRoute: typeof AppAuthenticatedAdminNotificationsIndexRoute
+  AppAuthenticatedAdminOnboardingIndexRoute: typeof AppAuthenticatedAdminOnboardingIndexRoute
   AppAuthenticatedAdminOrganizationIndexRoute: typeof AppAuthenticatedAdminOrganizationIndexRoute
   AppAuthenticatedAdminSettingsIndexRoute: typeof AppAuthenticatedAdminSettingsIndexRoute
   AppAuthenticatedAdminOrganizationNewIndexRoute: typeof AppAuthenticatedAdminOrganizationNewIndexRoute
@@ -1015,6 +1117,10 @@ const AppAuthenticatedAdminLayoutRouteChildren: AppAuthenticatedAdminLayoutRoute
     AppAuthenticatedAdminEstablishmentIndexRoute:
       AppAuthenticatedAdminEstablishmentIndexRoute,
     AppAuthenticatedAdminHelpIndexRoute: AppAuthenticatedAdminHelpIndexRoute,
+    AppAuthenticatedAdminNotificationsIndexRoute:
+      AppAuthenticatedAdminNotificationsIndexRoute,
+    AppAuthenticatedAdminOnboardingIndexRoute:
+      AppAuthenticatedAdminOnboardingIndexRoute,
     AppAuthenticatedAdminOrganizationIndexRoute:
       AppAuthenticatedAdminOrganizationIndexRoute,
     AppAuthenticatedAdminSettingsIndexRoute:
@@ -1053,8 +1159,11 @@ const AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRout
 interface AppAuthenticatedDashboardSlugLayoutRouteChildren {
   AppAuthenticatedDashboardSlugAddressIndexRoute: typeof AppAuthenticatedDashboardSlugAddressIndexRoute
   AppAuthenticatedDashboardSlugAppointmentIndexRoute: typeof AppAuthenticatedDashboardSlugAppointmentIndexRoute
+  AppAuthenticatedDashboardSlugCategoriesIndexRoute: typeof AppAuthenticatedDashboardSlugCategoriesIndexRoute
   AppAuthenticatedDashboardSlugConfigIndexRoute: typeof AppAuthenticatedDashboardSlugConfigIndexRoute
   AppAuthenticatedDashboardSlugCustomersIndexRoute: typeof AppAuthenticatedDashboardSlugCustomersIndexRoute
+  AppAuthenticatedDashboardSlugFinancialIndexRoute: typeof AppAuthenticatedDashboardSlugFinancialIndexRoute
+  AppAuthenticatedDashboardSlugNotificationsIndexRoute: typeof AppAuthenticatedDashboardSlugNotificationsIndexRoute
   AppAuthenticatedDashboardSlugOpeningHoursIndexRoute: typeof AppAuthenticatedDashboardSlugOpeningHoursIndexRoute
   AppAuthenticatedDashboardSlugOverviewIndexRoute: typeof AppAuthenticatedDashboardSlugOverviewIndexRoute
   AppAuthenticatedDashboardSlugProfessionalsIndexRoute: typeof AppAuthenticatedDashboardSlugProfessionalsIndexRoute
@@ -1071,10 +1180,16 @@ const AppAuthenticatedDashboardSlugLayoutRouteChildren: AppAuthenticatedDashboar
       AppAuthenticatedDashboardSlugAddressIndexRoute,
     AppAuthenticatedDashboardSlugAppointmentIndexRoute:
       AppAuthenticatedDashboardSlugAppointmentIndexRoute,
+    AppAuthenticatedDashboardSlugCategoriesIndexRoute:
+      AppAuthenticatedDashboardSlugCategoriesIndexRoute,
     AppAuthenticatedDashboardSlugConfigIndexRoute:
       AppAuthenticatedDashboardSlugConfigIndexRoute,
     AppAuthenticatedDashboardSlugCustomersIndexRoute:
       AppAuthenticatedDashboardSlugCustomersIndexRoute,
+    AppAuthenticatedDashboardSlugFinancialIndexRoute:
+      AppAuthenticatedDashboardSlugFinancialIndexRoute,
+    AppAuthenticatedDashboardSlugNotificationsIndexRoute:
+      AppAuthenticatedDashboardSlugNotificationsIndexRoute,
     AppAuthenticatedDashboardSlugOpeningHoursIndexRoute:
       AppAuthenticatedDashboardSlugOpeningHoursIndexRoute,
     AppAuthenticatedDashboardSlugOverviewIndexRoute:

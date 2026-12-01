@@ -12,6 +12,7 @@ import InputField from '@/components/input-field'
 import { Field } from '@/components/ui/field'
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
+import EstablishmentStaffingModeField from '../components/establishment-staffing-mode-field'
 import FormTelephoneEstablishment from '../components/form-telephone-establishment'
 import {
   ESTABLISHMENT_WEBSITE_BASE,
@@ -36,6 +37,8 @@ const FormCreateEstablishmentPage = () => {
           )}
         >
           <SimpleGrid columns={{ base: 1, md: 3 }} gap="4" w="full">
+            <EstablishmentStaffingModeField />
+
             <Field
               label="Nome do estabelecimento"
               optionalText="*"

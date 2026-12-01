@@ -17,13 +17,14 @@ import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
 import { cardCss } from '@/theme/styles/global-styles'
 
 import { mapColorStatusServiceEstablishment } from '../helpers/status-service-establishement'
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 import { formattedDurationInMinutesService } from '../utils/formatted-duration-in-minutes-service'
 import MenuActionServicesTable from './menu-action-services-table'
+import ServiceCategoryBadge from './service-category-badge'
 import StatusServiceEstablishment from './status-service-establishment'
 
 interface CardServiceEstablishmentProps {
-  service: ListServicesEstablishmentModel
+  service: ServicePageItemModel
 }
 
 const CardServiceEstablishment = ({
@@ -101,6 +102,7 @@ const CardServiceEstablishment = ({
         </Box>
 
         <VStack align="start" gap="1" minW="0" overflowWrap="anywhere">
+          <ServiceCategoryBadge serviceCategory={service.category} />
           <Tooltip content={service.description}>
             <Text
               fontSize="sm"
