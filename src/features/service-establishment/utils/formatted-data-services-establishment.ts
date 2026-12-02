@@ -1,7 +1,7 @@
 import { formattedDateAndHours } from '@/shared/utils/formatted-date'
 import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
 
-import type { ServiceEstablishmentDetailsModel } from '../types/service-establishment-details.model'
+import type { ServiceEstablishmentDetailsApiResponse } from '../types/service-establishment-details-api-response'
 import { formattedDurationInMinutesService } from './formatted-duration-in-minutes-service'
 
 interface FormattedServiceEstablishmentInfoProps {
@@ -13,7 +13,7 @@ interface FormattedServiceEstablishmentInfoProps {
 const WITHOUT_DATA = 'N/A' as const
 
 export const formattedDataServiceEstablishmentDetails = (
-  service?: ServiceEstablishmentDetailsModel,
+  service?: ServiceEstablishmentDetailsApiResponse,
 ): FormattedServiceEstablishmentInfoProps[] => [
   {
     label: 'Nome',
@@ -26,6 +26,10 @@ export const formattedDataServiceEstablishmentDetails = (
   {
     label: 'Preço de serviço',
     content: formatCurrencyInCents(service?.servicePriceInCents ?? 0),
+  },
+  {
+    label: 'Categoria',
+    content: service?.category?.name ?? WITHOUT_DATA,
   },
   {
     label: 'Descrição',

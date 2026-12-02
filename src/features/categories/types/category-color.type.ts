@@ -34,8 +34,6 @@ export const categoryColorLabel: Record<CategoryColorValue, string> = {
   [CategoryColor.PINK]: 'Rosa',
 }
 
-export function resolveCategoryColorPalette(
+export const resolveCategoryColorPalette = (
   categoryColor: CategoryColorValue | null,
-): CategoryColorValue {
-  return categoryColor ?? DEFAULT_CATEGORY_COLOR
-}
+): CategoryColorValue => categoryColor ?? DEFAULT_CATEGORY_COLOR

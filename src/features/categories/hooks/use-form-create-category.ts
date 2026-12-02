@@ -46,7 +46,6 @@ export function useFormCreateCategory(
 
         toaster.success({ title: 'Categoria criada com sucesso' })
         reset()
-        onDialogCreateCategoryOpenChange(false)
       },
       onError: (createCategoryError) => {
         toaster.error({
@@ -63,7 +62,6 @@ export function useFormCreateCategory(
 
     if (isActiveOrganizationChanged) {
       notifyActiveOrganizationChanged()
-
       return
     }
 

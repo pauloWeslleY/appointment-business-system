@@ -29,7 +29,7 @@ export function useCategoryTableRowDetails(categoryId: string) {
     {
       label: 'Total de serviços',
       value: categoryServiceCount?.totalServices ?? 0,
-      colorPalette: 'secondary',
+      colorPalette: 'slate',
     },
     {
       label: 'Serviços ativos',

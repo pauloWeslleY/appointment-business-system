@@ -14,12 +14,11 @@ export const Route = createFileRoute(
       action: PERMISSION_ACTIONS.READ,
     }),
   loader: async ({ context, params }) => {
-    const session = context.session
-    return context.queryClient.query(
+    return await context.queryClient.query(
       serviceEstablishmentDetailQueryOptions(
         params.serviceEstablishmentId,
-        session?.session.activeOrganizationId ?? undefined,
-        session?.user.id,
+        context.session?.session.activeOrganizationId ?? undefined,
+        context.session?.user.id,
       ),
     )
   },

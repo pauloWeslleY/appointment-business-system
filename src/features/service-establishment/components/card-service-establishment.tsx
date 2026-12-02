@@ -17,7 +17,7 @@ import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
 import { cardCss } from '@/theme/styles/global-styles'
 
 import { mapColorStatusServiceEstablishment } from '../helpers/status-service-establishement'
-import type { ServicePageItemModel } from '../types/service-page-api.type'
+import { type ServicePageItemModel } from '../types/service-page-api.type'
 import { formattedDurationInMinutesService } from '../utils/formatted-duration-in-minutes-service'
 import MenuActionServicesTable from './menu-action-services-table'
 import ServiceCategoryBadge from './service-category-badge'

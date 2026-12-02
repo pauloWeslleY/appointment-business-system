@@ -14,7 +14,6 @@ import {
 } from '@chakra-ui/react'
 import { ArrowRight, Layers, PencilLine, Trash2 } from 'lucide-react'
 
-import { colorDefaultTheme } from '@/shared/constants/color-default-theme'
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
 import { useCategoryActions } from '../hooks/use-category-actions'
@@ -51,10 +50,10 @@ const CardCategory = ({ category }: CardCategoryProps) => {
       <Card.Root
         variant="outline"
         css={cardSectionCss}
-        shadow={{ _light: 'xs', _dark: 'sm' }}
         gap="4"
         h="full"
         p={{ base: '4', md: '5' }}
+        bg={{ _light: 'sea.100/30', _dark: 'sea.900/10' }}
       >
         <Stack gap="4" opacity={isCategoryActive ? 1 : 0.55}>
           <Flex justify="space-between" align="start" gap="3">
@@ -90,22 +89,22 @@ const CardCategory = ({ category }: CardCategoryProps) => {
               </Stack>
             </HStack>
 
-            <HStack gap="1" flexShrink="0">
-              <IconButton
-                size="sm"
-                variant="subtle"
-                rounded="lg"
-                colorPalette={colorDefaultTheme}
-                aria-label={`Editar categoria ${category.name}`}
-                onClick={openDialogUpdateCategory}
-              >
-                <Icon as={PencilLine} boxSize="4" />
-              </IconButton>
-
-              {isCategoryActive && (
+            {isCategoryActive && (
+              <HStack gap="1" flexShrink="0">
                 <IconButton
                   size="sm"
-                  variant="subtle"
+                  variant="ghost"
+                  rounded="lg"
+                  colorPalette="primary"
+                  aria-label={`Editar categoria ${category.name}`}
+                  onClick={openDialogUpdateCategory}
+                >
+                  <Icon as={PencilLine} boxSize="4" />
+                </IconButton>
+
+                <IconButton
+                  size="sm"
+                  variant="ghost"
                   rounded="lg"
                   colorPalette="red"
                   aria-label={`Desativar categoria ${category.name}`}
@@ -113,8 +112,8 @@ const CardCategory = ({ category }: CardCategoryProps) => {
                 >
                   <Icon as={Trash2} boxSize="4" />
                 </IconButton>
-              )}
-            </HStack>
+              </HStack>
+            )}
           </Flex>
 
           <Text

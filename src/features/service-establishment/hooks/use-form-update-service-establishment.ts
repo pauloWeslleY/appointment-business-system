@@ -14,7 +14,7 @@ import type {
   ServiceEstablishmentFormData,
   ServiceEstablishmentFormInput,
 } from '../types/form-service-establishment.type'
-import type { ServiceEstablishmentDetailsModel } from '../types/service-establishment-details.model'
+import type { ServiceEstablishmentDetailsApiResponse } from '../types/service-establishment-details-api-response'
 import { ServiceDurationTypes } from '../types/services-duration.type'
 import { formatDurationService } from '../utils/formatted-duration-in-minutes-service'
 import { createServiceEstablishmentSlug } from '../utils/slug-service-establishment'
@@ -22,7 +22,7 @@ import { createServiceEstablishmentSlug } from '../utils/slug-service-establishm
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
 export function useFormUpdateServiceEstablishment(
-  serviceEstablishment: ServiceEstablishmentDetailsModel,
+  serviceEstablishment: ServiceEstablishmentDetailsApiResponse,
 ) {
   const { data: session } = useAppSession()
   const { establishment, organizationProfile } =

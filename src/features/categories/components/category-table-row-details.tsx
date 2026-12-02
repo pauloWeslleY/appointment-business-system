@@ -82,7 +82,7 @@ export default function CategoryTableRowDetails({
             fontWeight="medium"
             color={{ _light: 'sea.600', _dark: 'sea.400' }}
           >
-            Serviços da categoria
+            Informações da categoria
           </Text>
           <Text fontSize="sm" color={{ _light: 'gray.600', _dark: 'gray.400' }}>
             {category.description ?? 'Sem descrição cadastrada.'}
@@ -95,6 +95,7 @@ export default function CategoryTableRowDetails({
               <Stat.Root
                 key={categoryServiceCountItem.label}
                 colorPalette={categoryServiceCountItem.colorPalette}
+                bg={{ _light: 'gray.50', _dark: 'slate.900' }}
                 borderWidth="1px"
                 borderColor={{ _light: 'gray.200', _dark: 'slate.800' }}
                 rounded="lg"

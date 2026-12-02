@@ -1,7 +1,7 @@
 import type { StatusProps } from '@/components/ui/status'
 import { AppointmentStatus } from '@/features/appointment/types/appointment-status.type'
 
-import type { ServiceEstablishmentDetailsModel } from '../types/service-establishment-details.model'
+import type { ServiceEstablishmentDetailsApiResponse } from '../types/service-establishment-details-api-response'
 
 interface ServiceAppointmentsSummary {
   all: number
@@ -17,7 +17,7 @@ export interface ServiceAppointmentsSummaryItem {
 }
 
 export function summarizeServiceAppointments(
-  serviceAppointments: ServiceEstablishmentDetailsModel['appointments'],
+  serviceAppointments: ServiceEstablishmentDetailsApiResponse['appointments'],
 ): ServiceAppointmentsSummary {
   const currentDate = new Date()
 
@@ -48,7 +48,7 @@ export function summarizeServiceAppointments(
 }
 
 export function buildServiceAppointmentsSummaryItems(
-  serviceAppointments: ServiceEstablishmentDetailsModel['appointments'],
+  serviceAppointments: ServiceEstablishmentDetailsApiResponse['appointments'],
 ): ServiceAppointmentsSummaryItem[] {
   const serviceAppointmentsSummary =
     summarizeServiceAppointments(serviceAppointments)

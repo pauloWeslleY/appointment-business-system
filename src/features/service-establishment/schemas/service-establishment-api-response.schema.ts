@@ -1,6 +1,13 @@
 import { z } from 'zod'
 
 import { AppointmentStatusSchema } from '@/features/appointment/types/appointment-status.type'
+import { CategoryColorSchema } from '@/features/categories/types/category-color.type'
+
+export const CategoryServiceEstablishmentApiResponse = z.object({
+  id: z.uuid(),
+  name: z.string().min(1),
+  color: CategoryColorSchema.nullable(),
+})
 
 export const ServiceEstablishmentApiResponseSchema = z.object({
   id: z.uuid(),
@@ -20,9 +27,10 @@ export const ServiceEstablishmentListItemApiResponseSchema =
   ServiceEstablishmentApiResponseSchema.omit({ establishmentId: true }).extend({
     totalAppointments: z.number().int().nonnegative(),
   })
+
 export const ServiceEstablishmentDetailsApiResponseSchema =
   ServiceEstablishmentApiResponseSchema.omit({ establishmentId: true }).extend({
-    categoryId: z.uuid(),
+    category: CategoryServiceEstablishmentApiResponse,
     appointments: z.array(
       z.object({
         id: z.uuid(),

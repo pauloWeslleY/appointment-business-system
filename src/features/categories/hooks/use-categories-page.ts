@@ -1,9 +1,14 @@
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
-import { parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
-import { useState } from 'react'
+import { getRouteApi } from '@tanstack/react-router'
+import {
+  parseAsBoolean,
+  parseAsStringEnum,
+  useQueryState,
+  useQueryStates,
+} from 'nuqs'
+import { useMemo } from 'react'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
-import { useDebouncedSearch } from '@/shared/hooks/use-debounced-search'
 
 import { categoriesListQueryOptions } from '../queries/category.query-options'
 import {
@@ -15,10 +20,13 @@ import {
 import { CategoryViewMode } from '../types/category-view-mode.type'
 import { useCategoryViewMode } from './use-category-view-mode'
 
+const categoriesRoute = getRouteApi(
+  '/_app/_authenticated/dashboard/$slug/categories/',
+)
+
 export function useCategoriesPage(establishmentId: string) {
   const [categoriesSearch, setCategoriesSearch] = useQueryStates(
     {
-      q: parseAsString.withDefault(''),
       status: parseAsStringEnum(CATEGORY_STATUS_FILTERS).withDefault(
         CategoryStatusFilter.ALL,
       ),
@@ -26,22 +34,32 @@ export function useCategoriesPage(establishmentId: string) {
     { shallow: true },
   )
   const [isOpenDialogCreateCategory, setIsOpenDialogCreateCategory] =
-    useState(false)
+    useQueryState(
+      'isOpenDialogCreateCategory',
+      parseAsBoolean.withDefault(false).withOptions({ shallow: true }),
+    )
+  const { q: categoriesSearchTerm = '' } = categoriesRoute.useSearch()
+  const { queryClient } = categoriesRoute.useRouteContext()
   const { data: session } = useAppSession()
-  const debouncedCategoriesSearch = useDebouncedSearch(categoriesSearch.q)
   const { categoryViewMode, changeCategoryViewMode } = useCategoryViewMode()
 
-  const categoriesScope = {
-    userId: session?.user.id,
-    organizationId: session?.session.activeOrganizationId,
-    establishmentId,
-  }
-  const trimmedCategoriesSearch = debouncedCategoriesSearch.trim()
-  const hasCategoriesSearch = trimmedCategoriesSearch.length > 0
-  const categoriesListFilters = {
-    name: hasCategoriesSearch ? trimmedCategoriesSearch : undefined,
-    status: resolveCategoryStatusFilter(categoriesSearch.status),
-  }
+  const categoryStatusFilter = categoriesSearch.status
+  const trimmedCategoriesSearch = categoriesSearchTerm.trim()
+
+  const categoriesListOptions = categoriesListQueryOptions(
+    {
+      userId: session?.user.id,
+      organizationId: session?.session.activeOrganizationId,
+      establishmentId,
+    },
+    {
+      name:
+        trimmedCategoriesSearch.length > 0
+          ? trimmedCategoriesSearch
+          : undefined,
+      status: resolveCategoryStatusFilter(categoryStatusFilter),
+    },
+  )
 
   const {
     data: categoriesPagesData,
@@ -52,16 +70,26 @@ export function useCategoriesPage(establishmentId: string) {
     fetchNextPage: fetchNextCategoriesPage,
     refetch: refetchCategories,
   } = useInfiniteQuery({
-    ...categoriesListQueryOptions(categoriesScope, categoriesListFilters),
-    enabled: debouncedCategoriesSearch === categoriesSearch.q,
+    ...categoriesListOptions,
     placeholderData: keepPreviousData,
   })
 
-  const categories =
-    categoriesPagesData?.pages.flatMap(
-      (categoriesPage) => categoriesPage.categories,
-    ) ?? []
-  const totalCategories = categoriesPagesData?.pages[0]?.total ?? 0
+  const { categories, totalCategories } = useMemo(() => {
+    if (!categoriesPagesData) {
+      return {
+        categories: [],
+        totalCategories: 0,
+      }
+    }
+
+    return {
+      categories: categoriesPagesData.pages.flatMap(
+        (categoriesPage) => categoriesPage.categories,
+      ),
+      totalCategories: categoriesPagesData.pages[0]?.total ?? 0,
+    }
+  }, [categoriesPagesData])
+
   const isCategoriesTableViewMode = categoryViewMode === CategoryViewMode.TABLE
   const categoriesScopeKey = `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishmentId}`
 
@@ -79,6 +107,22 @@ export function useCategoriesPage(establishmentId: string) {
     void refetchCategories()
   }
 
+  const handleResetCategories = () => {
+    queryClient.setQueryData(
+      categoriesListOptions.queryKey,
+      (categoriesPage) => {
+        if (!categoriesPage) {
+          return categoriesPage
+        }
+
+        return {
+          pages: categoriesPage.pages.slice(0, 1),
+          pageParams: categoriesPage.pageParams.slice(0, 1),
+        }
+      },
+    )
+  }
+
   const openDialogCreateCategory = () => {
     setIsOpenDialogCreateCategory(true)
   }
@@ -91,7 +135,7 @@ export function useCategoriesPage(establishmentId: string) {
     hasMoreCategories,
     isLoadingMoreCategories,
     categoriesScopeKey,
-    categoryStatusFilter: categoriesSearch.status,
+    categoryStatusFilter,
     categoryViewMode,
     isCategoriesTableViewMode,
     isOpenDialogCreateCategory,
@@ -99,6 +143,7 @@ export function useCategoriesPage(establishmentId: string) {
     changeCategoryViewMode,
     loadMoreCategories,
     retryCategories,
+    handleResetCategories,
     openDialogCreateCategory,
     setIsOpenDialogCreateCategory,
   }

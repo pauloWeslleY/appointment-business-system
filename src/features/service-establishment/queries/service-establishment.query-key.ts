@@ -1,6 +1,20 @@
+import type { ServicePageApiRequest } from '../types/service-page-api.type'
+
 export const serviceEstablishmentQueryKeys = {
   all: ['service-establishment'] as const,
   lists: () => ['service-establishment', 'list'] as const,
+  page: (
+    servicePageRequest: ServicePageApiRequest,
+    userId?: string,
+    organizationId?: string | null,
+  ) =>
+    [
+      ...serviceEstablishmentQueryKeys.lists(),
+      'page',
+      userId ?? null,
+      organizationId ?? null,
+      servicePageRequest,
+    ] as const,
   detail: (
     establishmentId?: string,
     organizationId?: string,

@@ -44,7 +44,13 @@ const FormUpdateServiceEstablishment = () => {
         <FormProvider {...formUpdateServiceEstablishment}>
           <FieldsServiceEstablishment />
 
-          <Grid gap="2" templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }}>
+          <Grid
+            gap="2"
+            templateColumns={{
+              base: '1fr',
+              md: serviceEstablishment.imageUrl ? 'repeat(2, 1fr)' : '1fr',
+            }}
+          >
             {serviceEstablishment.imageUrl && (
               <AspectRatio
                 order="1"
@@ -52,10 +58,7 @@ const FormUpdateServiceEstablishment = () => {
                 ratio={4 / 3}
                 rounded="xl"
                 borderWidth="2px"
-                borderColor={{
-                  _light: 'gray.300',
-                  _dark: 'secondary.400/20',
-                }}
+                borderColor={{ _light: 'gray.300', _dark: 'secondary.400/20' }}
               >
                 <Image
                   src={serviceEstablishment.imageUrl}

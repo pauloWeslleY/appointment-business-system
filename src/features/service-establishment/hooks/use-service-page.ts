@@ -1,23 +1,26 @@
 import { useQuery } from '@tanstack/react-query'
+import { getRouteApi } from '@tanstack/react-router'
 import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
-import { useDebouncedSearch } from '@/shared/hooks/use-debounced-search'
 
-import { servicePageQueryOptions } from '../queries/service-page.query-options'
+import { servicePageQueryOptions } from '../queries/service-establishment.query-options'
 import { ServiceEstablishmentViewMode } from '../types/service-establishment-view-mode.type'
 import { useServiceEstablishmentViewMode } from './use-service-establishment-view-mode'
 
+const servicesRoute = getRouteApi(
+  '/_app/_authenticated/dashboard/$slug/services/',
+)
+
 export function useServicePage(establishmentId: string) {
+  const { q: servicesSearchTerm = '' } = servicesRoute.useSearch()
   const [search] = useQueryStates({
     page: parseAsInteger.withDefault(1),
     page_size: parseAsInteger.withDefault(12),
-    q: parseAsString.withDefault(''),
     status: parseAsString.withDefault(''),
     category: parseAsString,
   })
   const { data: session } = useAppSession()
-  const debouncedServicesSearch = useDebouncedSearch(search.q)
   const isActiveServicesFilter =
     search.status === 'active'
       ? true
@@ -36,14 +39,13 @@ export function useServicePage(establishmentId: string) {
         establishmentId,
         page: search.page,
         pageSize: search.page_size,
-        q: debouncedServicesSearch,
+        q: servicesSearchTerm,
         active: isActiveServicesFilter,
         categoryId: search.category ?? undefined,
       },
       session?.user.id,
       session?.session.activeOrganizationId,
     ),
-    enabled: debouncedServicesSearch === search.q,
   })
 
   const services = servicesPageData?.services ?? []

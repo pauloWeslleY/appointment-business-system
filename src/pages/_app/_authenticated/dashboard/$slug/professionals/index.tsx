@@ -21,6 +21,7 @@ import ProfessionalTable from '@/features/professionals/components/professional-
 import SoloStaffingModeAlert from '@/features/professionals/components/solo-staffing-mode-alert'
 import StatInfoProfessionals from '@/features/professionals/components/stat-info-professionals'
 import { useProfessionalsPage } from '@/features/professionals/hooks/use-professionals-page'
+import { ProfessionalRouteSearchSchema } from '@/features/professionals/schemas/professional-route-search.schema'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
 import { validateRoutePermission } from '@/shared/validations/validate-route-permission'
 import { cardSectionCss } from '@/theme/styles/global-styles'
@@ -33,6 +34,7 @@ export const Route = createFileRoute(
       resource: RESOURCES.PROFESSIONAL,
       action: PERMISSION_ACTIONS.READ,
     }),
+  validateSearch: ProfessionalRouteSearchSchema,
   component: ProfessionalsPage,
   head: () => ({
     meta: [

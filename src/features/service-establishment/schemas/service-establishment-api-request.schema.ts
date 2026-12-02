@@ -16,7 +16,10 @@ export const CreateServiceEstablishmentApiRequestSchema = z.object({
 export const UpdateServiceEstablishmentApiRequestSchema =
   CreateServiceEstablishmentApiRequestSchema.omit({
     establishmentId: true,
-  }).extend({ id: z.uuid() })
+  }).extend({
+    id: z.uuid(),
+  })
+
 export const StatusServiceEstablishmentApiRequestSchema = z.object({
   id: z.uuid(),
   status: z.boolean(),

@@ -1,14 +1,16 @@
 import {
-  Alert,
   Box,
   Button,
+  EmptyState,
   Flex,
   For,
   Icon,
   SimpleGrid,
   Text,
+  VStack,
 } from '@chakra-ui/react'
-import { ChevronDown, Plus } from 'lucide-react'
+import { useQueryClient } from '@tanstack/react-query'
+import { ChevronDown, SearchXIcon } from 'lucide-react'
 
 import CardCategory from '../components/card-category'
 import CardCreateCategory from '../components/card-create-category'
@@ -38,25 +40,19 @@ const CategoriesListPage = ({
 
   if (!hasCategories) {
     return (
-      <Alert.Root status="info" rounded="xl">
-        <Alert.Indicator />
-        <Alert.Content>
-          <Alert.Title>Nenhuma categoria encontrada</Alert.Title>
-          <Alert.Description>
-            Crie uma categoria ou ajuste os filtros para ver os resultados.
-          </Alert.Description>
-        </Alert.Content>
-        <Button
-          size="sm"
-          rounded="lg"
-          colorPalette="brand"
-          alignSelf="center"
-          onClick={onCreateCategory}
-        >
-          <Icon as={Plus} boxSize="4" />
-          Criar categoria
-        </Button>
-      </Alert.Root>
+      <EmptyState.Root>
+        <EmptyState.Content>
+          <EmptyState.Indicator>
+            <SearchXIcon />
+          </EmptyState.Indicator>
+          <VStack textAlign="center">
+            <EmptyState.Title>Ops, nada por aqui</EmptyState.Title>
+            <EmptyState.Description>
+              Nenhuma categoria encontrada no momento.
+            </EmptyState.Description>
+          </VStack>
+        </EmptyState.Content>
+      </EmptyState.Root>
     )
   }
 

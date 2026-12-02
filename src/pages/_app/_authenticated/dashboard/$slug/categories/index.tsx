@@ -7,6 +7,7 @@ import {
   For,
   HStack,
   Icon,
+  Separator,
   Skeleton,
   Stack,
 } from '@chakra-ui/react'
@@ -24,8 +25,6 @@ import { CategoryRouteSearchSchema } from '@/features/categories/schemas/categor
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
 import { validateRoutePermission } from '@/shared/validations/validate-route-permission'
 import { cardSectionCss } from '@/theme/styles/global-styles'
-
-const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
 export const Route = createFileRoute(
   '/_app/_authenticated/dashboard/$slug/categories/',
@@ -46,18 +45,20 @@ export const Route = createFileRoute(
   }),
 })
 
+const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
+
 function CategoriesPage() {
   const { establishment } = dashboardSlugRoute.useLoaderData()
   const {
     categories,
     totalCategories,
     categoriesError,
-    isLoadingCategories,
-    hasMoreCategories,
-    isLoadingMoreCategories,
     categoriesScopeKey,
     categoryStatusFilter,
     categoryViewMode,
+    hasMoreCategories,
+    isLoadingCategories,
+    isLoadingMoreCategories,
     isCategoriesTableViewMode,
     isOpenDialogCreateCategory,
     changeCategoryStatusFilter,
@@ -65,6 +66,7 @@ function CategoriesPage() {
     loadMoreCategories,
     retryCategories,
     openDialogCreateCategory,
+    handleResetCategories,
     setIsOpenDialogCreateCategory,
   } = useCategoriesPage(establishment.id)
 
@@ -95,6 +97,22 @@ function CategoriesPage() {
               categoryStatusFilter={categoryStatusFilter}
               onChangeCategoryStatusFilter={changeCategoryStatusFilter}
             />
+
+            <Separator
+              orientation="vertical"
+              h="6"
+              borderColor={{ _light: 'gray.200', _dark: 'gray.500' }}
+            />
+
+            <Button
+              size="xs"
+              rounded="lg"
+              colorPalette="emerald"
+              variant="surface"
+              onClick={handleResetCategories}
+            >
+              Resetar listagem
+            </Button>
           </Flex>
 
           <CategoryViewModeToggle
