@@ -5,8 +5,7 @@ export interface CustomerAppointmentTimelineItem {
   title: string
   description: string
   statusLabel: string
-  statusDotColor: string
-  statusTextColor: ColorPalette
+  statusColorPalette: ColorPalette
 }
 
 export interface CustomerAppointmentTimelineMonth {

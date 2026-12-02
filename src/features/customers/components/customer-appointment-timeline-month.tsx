@@ -1,4 +1,4 @@
-import { Badge, Box, Flex, For, Stack, Text } from '@chakra-ui/react'
+import { Badge, Flex, For, Stack, Text, Timeline } from '@chakra-ui/react'
 
 import type { CustomerAppointmentTimelineMonth as CustomerAppointmentTimelineMonthData } from '../types/customer-appointment-timeline.type'
 
@@ -21,52 +21,49 @@ const CustomerAppointmentTimelineMonth = ({
         {customerAppointmentMonth.monthLabel}
       </Text>
 
-      <Stack
-        as="ol"
-        gap="4"
-        ms="1.5"
-        ps="5"
-        borderStartWidth="1px"
-        borderColor={{ _light: 'gray.200', _dark: 'slate.800' }}
-      >
+      <Timeline.Root size="sm" variant="solid">
         <For each={customerAppointmentMonth.appointments}>
           {(customerAppointment) => (
-            <Flex
-              as="li"
-              key={customerAppointment.id}
-              position="relative"
-              justify="space-between"
-              align="flex-start"
-              gap="3"
-            >
-              <Box
-                position="absolute"
-                insetStart="-6"
-                top="1.5"
-                boxSize="2.5"
-                rounded="full"
-                bg={customerAppointment.statusDotColor}
-              />
+            <Timeline.Item key={customerAppointment.id}>
+              <Timeline.Connector>
+                <Timeline.Separator
+                  borderColor={{ _light: 'slate.200', _dark: 'slate.700' }}
+                />
+                <Timeline.Indicator
+                  colorPalette={customerAppointment.statusColorPalette}
+                  outlineColor={{
+                    _light: `${customerAppointment.statusColorPalette}.500/30`,
+                    _dark: `${customerAppointment.statusColorPalette}.400/40`,
+                  }}
+                />
+              </Timeline.Connector>
 
-              <Stack gap="0.5" minW="0">
-                <Text fontWeight="semibold">{customerAppointment.title}</Text>
-                <Text textStyle="sm" color="app.fgMuted">
-                  {customerAppointment.description}
-                </Text>
-              </Stack>
+              <Timeline.Content flex="1">
+                <Flex justify="space-between" align="flex-start" gap="3">
+                  <Stack gap="0.5" minW="0">
+                    <Timeline.Title textStyle="sm" fontWeight="semibold">
+                      {customerAppointment.title}
+                    </Timeline.Title>
+                    <Timeline.Description>
+                      {customerAppointment.description}
+                    </Timeline.Description>
+                  </Stack>
 
-              <Badge
-                size="sm"
-                rounded="lg"
-                variant="surface"
-                colorPalette={customerAppointment.statusTextColor}
-              >
-                {customerAppointment.statusLabel}
-              </Badge>
-            </Flex>
+                  <Badge
+                    size="sm"
+                    rounded="lg"
+                    variant="surface"
+                    flexShrink="0"
+                    colorPalette={customerAppointment.statusColorPalette}
+                  >
+                    {customerAppointment.statusLabel}
+                  </Badge>
+                </Flex>
+              </Timeline.Content>
+            </Timeline.Item>
           )}
         </For>
-      </Stack>
+      </Timeline.Root>
     </Stack>
   )
 }

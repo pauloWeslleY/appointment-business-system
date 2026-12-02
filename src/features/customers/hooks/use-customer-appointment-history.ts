@@ -1,4 +1,5 @@
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
 
 import { getBadgeAppointmentColor } from '@/features/appointment/constants/get-badge-appointment-color'
 import { appointmentStatusLabel } from '@/features/appointment/types/appointment-status.type'
@@ -42,70 +43,82 @@ export function useCustomerAppointmentHistory() {
     placeholderData: keepPreviousData,
   })
 
-  const customerAppointments = (
-    customerAppointmentHistoryPagesData?.pages ?? []
-  ).flatMap(
-    (customerAppointmentHistoryPage) => customerAppointmentHistoryPage.items,
-  )
-  const hasCustomerAppointments = customerAppointments.length > 0
-
-  const toCustomerAppointmentTimelineItem = (
-    customerAppointment: CustomerAppointmentHistoryItemApiResponse,
-  ): CustomerAppointmentTimelineItem => {
-    const customerAppointmentDurationInMinutes =
-      formatCustomerAppointmentDurationInMinutes(
-        customerAppointment.startsAt,
-        customerAppointment.endsAt,
-      )
-    const customerAppointmentStatusColorPalette =
-      getBadgeAppointmentColor[customerAppointment.status]
-
-    const customerAppointmentTitle = customerAppointment.professionalName
-      ? `${customerAppointment.serviceName} · ${customerAppointment.professionalName}`
-      : customerAppointment.serviceName
-
-    return {
-      id: customerAppointment.id,
-      title: customerAppointmentTitle,
-      description: `${formatCustomerAppointmentDayAndTime(customerAppointment.startsAt, establishmentTimezone)} · ${customerAppointmentDurationInMinutes} min`,
-      statusLabel: appointmentStatusLabel[customerAppointment.status],
-      statusDotColor: `${customerAppointmentStatusColorPalette}.400`,
-      statusTextColor: customerAppointmentStatusColorPalette,
-    }
-  }
-
-  const customerAppointmentMonths = customerAppointments.reduce<
-    CustomerAppointmentTimelineMonth[]
-  >((groupedCustomerAppointmentMonths, customerAppointment) => {
-    const customerAppointmentMonthKey = formatCustomerAppointmentMonthKey(
-      customerAppointment.startsAt,
-      establishmentTimezone,
+  const { customerAppointmentMonths, hasCustomerAppointments } = useMemo(() => {
+    const customerAppointments = (
+      customerAppointmentHistoryPagesData?.pages ?? []
+    ).flatMap(
+      (customerAppointmentHistoryPage) => customerAppointmentHistoryPage.items,
     )
-    const lastCustomerAppointmentMonth = groupedCustomerAppointmentMonths.at(-1)
-    const customerAppointmentTimelineItem =
-      toCustomerAppointmentTimelineItem(customerAppointment)
-    const isSameCustomerAppointmentMonth =
-      lastCustomerAppointmentMonth?.monthKey === customerAppointmentMonthKey
 
-    if (isSameCustomerAppointmentMonth) {
-      lastCustomerAppointmentMonth.appointments.push(
-        customerAppointmentTimelineItem,
-      )
+    const hasCustomerAppointments = customerAppointments.length > 0
 
-      return groupedCustomerAppointmentMonths
-    }
+    const toCustomerAppointmentTimelineItem = (
+      customerAppointment: CustomerAppointmentHistoryItemApiResponse,
+    ): CustomerAppointmentTimelineItem => {
+      const customerAppointmentDurationInMinutes =
+        formatCustomerAppointmentDurationInMinutes(
+          customerAppointment.startsAt,
+          customerAppointment.endsAt,
+        )
 
-    groupedCustomerAppointmentMonths.push({
-      monthKey: customerAppointmentMonthKey,
-      monthLabel: formatCustomerAppointmentMonthLabel(
+      const customerAppointmentDate = formatCustomerAppointmentDayAndTime(
         customerAppointment.startsAt,
         establishmentTimezone,
-      ),
-      appointments: [customerAppointmentTimelineItem],
-    })
+      )
 
-    return groupedCustomerAppointmentMonths
-  }, [])
+      const customerAppointmentTitle = customerAppointment.professionalName
+        ? `${customerAppointment.serviceName} · ${customerAppointment.professionalName}`
+        : customerAppointment.serviceName
+
+      return {
+        id: customerAppointment.id,
+        title: customerAppointmentTitle,
+        description: `${customerAppointmentDate} · ${customerAppointmentDurationInMinutes} min`,
+        statusLabel: appointmentStatusLabel[customerAppointment.status],
+        statusColorPalette:
+          getBadgeAppointmentColor[customerAppointment.status],
+      }
+    }
+
+    const customerAppointmentMonths = customerAppointments.reduce<
+      CustomerAppointmentTimelineMonth[]
+    >((groupedCustomerAppointmentMonths, customerAppointment) => {
+      const customerAppointmentMonthKey = formatCustomerAppointmentMonthKey(
+        customerAppointment.startsAt,
+        establishmentTimezone,
+      )
+      const lastCustomerAppointmentMonth =
+        groupedCustomerAppointmentMonths.at(-1)
+      const customerAppointmentTimelineItem =
+        toCustomerAppointmentTimelineItem(customerAppointment)
+      const isSameCustomerAppointmentMonth =
+        lastCustomerAppointmentMonth?.monthKey === customerAppointmentMonthKey
+
+      if (isSameCustomerAppointmentMonth) {
+        lastCustomerAppointmentMonth.appointments.push(
+          customerAppointmentTimelineItem,
+        )
+
+        return groupedCustomerAppointmentMonths
+      }
+
+      groupedCustomerAppointmentMonths.push({
+        monthKey: customerAppointmentMonthKey,
+        monthLabel: formatCustomerAppointmentMonthLabel(
+          customerAppointment.startsAt,
+          establishmentTimezone,
+        ),
+        appointments: [customerAppointmentTimelineItem],
+      })
+
+      return groupedCustomerAppointmentMonths
+    }, [])
+
+    return {
+      customerAppointmentMonths,
+      hasCustomerAppointments,
+    }
+  }, [customerAppointmentHistoryPagesData, establishmentTimezone])
 
   const customerAppointmentsEmptyTitle = isCustomerAppointmentHistoryView
     ? 'Nenhum agendamento no histórico'
