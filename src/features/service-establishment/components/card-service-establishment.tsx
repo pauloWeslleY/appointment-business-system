@@ -1,5 +1,4 @@
 import {
-  Badge,
   Box,
   Card,
   Flex,
@@ -125,9 +124,14 @@ const CardServiceEstablishment = ({
               {formattedDuration}
             </Text>
           </Flex>
-          <Badge size="sm" variant="surface" colorPalette="emerald">
+
+          <Text
+            fontSize="sm"
+            letterSpacing="wide"
+            color={{ _light: 'gray.700', _dark: 'gray.400' }}
+          >
             {formatCurrencyInCents(service.servicePriceInCents)}
-          </Badge>
+          </Text>
         </VStack>
       </Card.Body>
     </Card.Root>

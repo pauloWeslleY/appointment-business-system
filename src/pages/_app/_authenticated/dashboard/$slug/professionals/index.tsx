@@ -74,6 +74,12 @@ function ProfessionalsPage() {
       params: { slug },
     })
 
+  const navigateToProfessionalPortfolio = (professionalId: string) =>
+    navigateFromProfessionalsList({
+      to: '/dashboard/$slug/professionals/$professionalId',
+      params: { slug, professionalId },
+    })
+
   return (
     <Box key={professionalsScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
       <Header.Root justify="space-between" align="center">
@@ -145,6 +151,7 @@ function ProfessionalsPage() {
                 <ProfessionalTable
                   professionals={visibleProfessionals}
                   onEdit={openProfessionalEditor}
+                  onOpenPortfolio={navigateToProfessionalPortfolio}
                 />
               )}
             </Card.Root>

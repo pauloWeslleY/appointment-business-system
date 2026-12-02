@@ -15,7 +15,17 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
       bgGradient="to-tl"
       gradientFrom={{ _light: 'navy.300', _dark: 'brand.navy' }}
       gradientTo={{ _light: 'app.accent', _dark: 'app.primary' }}
+      pos="relative"
     >
+      <Box
+        pos="absolute"
+        top="2"
+        right="2"
+        display={{ base: 'none', xl: 'block' }}
+      >
+        <ColorModeButton size="2xs" rounded="full" variant="ghost" />
+      </Box>
+
       <Box
         zIndex="1"
         position="absolute"
@@ -33,7 +43,7 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
 
       <Grid
         zIndex="2"
-        templateColumns={{ base: '1fr', xl: '1fr 600px' }}
+        templateColumns={{ base: '1fr', lg: 'repeat(2, 1fr)', xl: '1fr 600px' }}
         gap="2"
         w="full"
         h="full"

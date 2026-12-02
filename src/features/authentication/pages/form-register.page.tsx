@@ -18,6 +18,7 @@ import Logotipo from '@/components/logotipo'
 import ProgressBarPassword from '@/components/progress-bar-password'
 import { Field } from '@/components/ui/field'
 import { PasswordInput } from '@/components/ui/password-input'
+import { getLandingHref } from '@/shared/config/site-domains'
 import { inputFieldCss } from '@/theme/styles/global-styles'
 
 import LegalDocumentsReference from '../components/legal-documents-reference'
@@ -72,6 +73,18 @@ const FormRegister = () => {
           <Text color={{ base: 'gray.500', _dark: 'gray.400' }}>
             Insira suas informações para criar sua conta.
           </Text>
+          <Button
+            asChild
+            variant="plain"
+            display={{ base: 'inline-flex', md: 'none' }}
+            size="xs"
+            px="0"
+            transition="colors"
+            color={{ _light: 'sea.700', _dark: 'sea.100' }}
+            _hover={{ color: { _light: 'sea.900', _dark: 'sea.500' } }}
+          >
+            <Link to={getLandingHref()}>Voltar para o site</Link>
+          </Button>
         </div>
       </Stack>
 

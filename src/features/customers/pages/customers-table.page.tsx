@@ -16,6 +16,7 @@ import { usePagination } from '@/shared/hooks/use-pagination'
 import { formattedDateAndHours } from '@/shared/utils/formatted-date'
 import { formattedPhone } from '@/shared/utils/formatted-mask'
 
+import CustomerDetailsLink from '../components/customer-details-link'
 import MenuActionsTableCustomers from '../components/menu-actions-table-customer'
 import type { CustomerApiResponse } from '../types/customer-response.api.type'
 
@@ -120,7 +121,11 @@ const CustomersTable = ({ customers, total }: CustomerTableProps) => {
                 )}
               </For>
 
-              <Flex justify={{ xl: 'flex-end' }}>
+              <Flex justify={{ xl: 'flex-end' }} gap="1">
+                <CustomerDetailsLink
+                  customerId={row.id}
+                  customerName={row.name}
+                />
                 <MenuActionsTableCustomers customer={row} />
               </Flex>
             </SimpleGrid>

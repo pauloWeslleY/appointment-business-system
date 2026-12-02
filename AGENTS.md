@@ -37,6 +37,15 @@ A segregação obrigatória é: **route page (`src/pages`) → `feature/pages` �
 - `feature/pages` contém blocos de tela (ex.: `customers-table.page.tsx`) que servem para ser chamados dentro do componente da rota; não são telas completas nem são registrados diretamente como `component` de rota.
 - `feature/components` contém os componentes visuais usados por `feature/pages` e pelo componente da rota.
 
+### Prop drilling
+
+- Evite ao máximo o prop drilling. Um componente ou bloco de tela recebe no máximo **3 props**. Ultrapassar esse limite é aceitável somente em raras exceções, justificadas na revisão; repassar dados, estados e callbacks entre as camadas da tela não é exceção.
+- Não receba por props valores que o componente pode obter sozinho. Filtros, abas, paginação e seções leem e alteram o estado da URL (nuqs e `route.useSearch()`) e os dados remotos (TanStack Query) pelos hooks da feature, como `FilterCustomerStatus`, que não recebe props.
+- Cada componente chama o hook do comportamento que consome. O hook da tela (`use<Feature>Page`) expõe somente o que o componente da rota usa diretamente; não concentre nele os dados de todos os filhos para repassá-los.
+- Prefira composição com `children` ou slots (`ReactNode`) a fazer um componente intermediário receber dados apenas para encaminhá-los.
+- Estado compartilhado que não pertence à URL nem ao cache do TanStack Query deve ser exposto por um hook de contexto da feature, como `use-subscription-workspace-context.ts`, em vez de ser repassado por vários níveis.
+- Não agrupe props em objetos apenas para contornar o limite.
+
 - `components`: componentes visuais da feature.
 - `pages`: blocos de tela chamados pelo componente da rota.
 - `hooks`: coordenação do comportamento da interface.

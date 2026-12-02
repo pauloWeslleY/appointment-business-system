@@ -117,7 +117,6 @@ const CardAppointment = ({ appointment }: CardAppointmentProps) => {
           <AppointmentCustomerInfo
             name={appointment.customerName}
             phoneNumber={appointmentSummary.customer.phoneNumber}
-            orientation="horizontal"
           />
         </Box>
 

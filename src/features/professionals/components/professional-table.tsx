@@ -1,5 +1,5 @@
-import { For, Icon, IconButton, Table } from '@chakra-ui/react'
-import { UserRoundCog } from 'lucide-react'
+import { For, HStack, Icon, IconButton, Table } from '@chakra-ui/react'
+import { BookUser, UserRoundCog } from 'lucide-react'
 
 import { Tooltip } from '@/components/ui/tooltip'
 import { tableColumnsCss, tableRowsCss } from '@/theme/styles/global-styles'
@@ -9,11 +9,13 @@ import type { ProfessionalListItemApiResponse } from '../types/professional-api.
 interface ProfessionalTableProps {
   professionals: ProfessionalListItemApiResponse[]
   onEdit: (professionalId: string) => void
+  onOpenPortfolio: (professionalId: string) => void
 }
 
 export default function ProfessionalTable({
   professionals,
   onEdit,
+  onOpenPortfolio,
 }: ProfessionalTableProps) {
   return (
     <Table.ScrollArea
@@ -45,17 +47,30 @@ export default function ProfessionalTable({
               <Table.Cell>{professional.specialty}</Table.Cell>
               <Table.Cell>{professional.bio ?? '—'}</Table.Cell>
               <Table.Cell textAlign="right">
-                <Tooltip content="Detalhes e edição" showArrow>
-                  <IconButton
-                    size="xs"
-                    variant="ghost"
-                    rounded="lg"
-                    aria-label={`Detalhes e edição de ${professional.displayName}`}
-                    onClick={() => onEdit(professional.id)}
-                  >
-                    <Icon as={UserRoundCog} />
-                  </IconButton>
-                </Tooltip>
+                <HStack gap="1" justify="flex-end">
+                  <Tooltip content="Carteira e histórico" showArrow>
+                    <IconButton
+                      size="xs"
+                      variant="ghost"
+                      rounded="lg"
+                      aria-label={`Carteira e histórico de ${professional.displayName}`}
+                      onClick={() => onOpenPortfolio(professional.id)}
+                    >
+                      <Icon as={BookUser} />
+                    </IconButton>
+                  </Tooltip>
+                  <Tooltip content="Detalhes e edição" showArrow>
+                    <IconButton
+                      size="xs"
+                      variant="ghost"
+                      rounded="lg"
+                      aria-label={`Detalhes e edição de ${professional.displayName}`}
+                      onClick={() => onEdit(professional.id)}
+                    >
+                      <Icon as={UserRoundCog} />
+                    </IconButton>
+                  </Tooltip>
+                </HStack>
               </Table.Cell>
             </Table.Row>
           ))}

@@ -39,16 +39,16 @@ const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
 
   return (
     <Flex
-      h="20"
       w="full"
       align="center"
       gap="4"
-      rounded="2xl"
       py="2"
       px="6"
+      rounded="2xl"
+      shadow="shape"
       borderWidth="1px"
       borderColor={{ base: 'slate.500/20', _dark: 'slate.200/10' }}
-      bg={{ base: 'whiteAlpha.300', _dark: 'blackAlpha.300' }}
+      bg={{ base: 'whiteAlpha.300', _dark: 'slate.700/60' }}
     >
       <Flex
         align="center"
@@ -68,7 +68,7 @@ const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
           fontWeight="semibold"
           fontSize="lg"
           lineHeight="short"
-          color={{ base: 'slate.950', _dark: 'navy.800' }}
+          color={{ base: 'slate.950', _dark: 'sea.200' }}
         >
           {item.title}
         </Text>

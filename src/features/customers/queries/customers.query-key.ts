@@ -1,3 +1,8 @@
+import type {
+  CustomerAppointmentHistoryFilters,
+  CustomerDetailsQueryScope,
+} from '../types/customer-appointment-history-api.type'
+
 export const customersQueryKeys = {
   all: () => ['customers'] as const,
   lists: () => [...customersQueryKeys.all(), 'list'] as const,
@@ -19,5 +24,28 @@ export const customersQueryKeys = {
       userId ?? null,
       organizationId ?? null,
       establishmentId ?? null,
+    ] as const,
+  appointmentHistory: (customerDetailsScope: CustomerDetailsQueryScope) =>
+    [
+      ...customersQueryKeys.all(),
+      'appointment-history',
+      customerDetailsScope.userId ?? null,
+      customerDetailsScope.organizationId ?? null,
+      customerDetailsScope.establishmentId,
+      customerDetailsScope.customerId,
+    ] as const,
+  appointmentSummary: (customerDetailsScope: CustomerDetailsQueryScope) =>
+    [
+      ...customersQueryKeys.appointmentHistory(customerDetailsScope),
+      'summary',
+    ] as const,
+  appointmentHistoryList: (
+    customerDetailsScope: CustomerDetailsQueryScope,
+    customerAppointmentHistoryFilters: CustomerAppointmentHistoryFilters,
+  ) =>
+    [
+      ...customersQueryKeys.appointmentHistory(customerDetailsScope),
+      'list',
+      customerAppointmentHistoryFilters,
     ] as const,
 }

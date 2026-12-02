@@ -58,6 +58,8 @@ import { Route as AppAuthenticatedDashboardSlugServicesIndexRouteImport } from '
 import { Route as AppAuthenticatedAdminEstablishmentRoutesEstablishmentSlugIndexRouteImport } from './pages/_app/_authenticated/_admin/establishment/_routes/$establishmentSlug/index'
 import { Route as AppAuthenticatedAdminEstablishmentRoutesNewIndexRouteImport } from './pages/_app/_authenticated/_admin/establishment/_routes/new/index'
 import { Route as AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRouteImport } from './pages/_app/_authenticated/dashboard/$slug/services/_pages/$serviceEstablishmentId/layout'
+import { Route as AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/customers/_pages/$customerId/index'
+import { Route as AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/professionals/_pages/$professionalId/index'
 import { Route as AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/professionals/_pages/new/index'
 import { Route as AppAuthenticatedDashboardSlugServicesPagesNewIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/services/_pages/new/index'
 import { Route as AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdEditIndexRouteImport } from './pages/_app/_authenticated/dashboard/$slug/services/_pages/$serviceEstablishmentId/edit/index'
@@ -343,6 +345,20 @@ const AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRout
       getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
     } as any,
   )
+const AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute =
+  AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRouteImport.update({
+    id: '/customers/_pages/$customerId/',
+    path: '/customers/$customerId/',
+    getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
+  } as any)
+const AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute =
+  AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRouteImport.update(
+    {
+      id: '/professionals/_pages/$professionalId/',
+      path: '/professionals/$professionalId/',
+      getParentRoute: () => AppAuthenticatedDashboardSlugLayoutRoute,
+    } as any,
+  )
 const AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute =
   AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRouteImport.update({
     id: '/professionals/_pages/new/',
@@ -419,6 +435,8 @@ export interface FileRoutesByFullPath {
   '/dashboard/$slug/services/$serviceEstablishmentId': typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRouteWithChildren
   '/establishment/$establishmentSlug/': typeof AppAuthenticatedAdminEstablishmentRoutesEstablishmentSlugIndexRoute
   '/establishment/new/': typeof AppAuthenticatedAdminEstablishmentRoutesNewIndexRoute
+  '/dashboard/$slug/customers/$customerId/': typeof AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute
+  '/dashboard/$slug/professionals/$professionalId/': typeof AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute
   '/dashboard/$slug/professionals/new/': typeof AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute
   '/dashboard/$slug/services/new/': typeof AppAuthenticatedDashboardSlugServicesPagesNewIndexRoute
   '/dashboard/$slug/services/$serviceEstablishmentId/edit/': typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdEditIndexRoute
@@ -468,6 +486,8 @@ export interface FileRoutesByTo {
   '/dashboard/$slug/services/$serviceEstablishmentId': typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRouteWithChildren
   '/establishment/$establishmentSlug': typeof AppAuthenticatedAdminEstablishmentRoutesEstablishmentSlugIndexRoute
   '/establishment/new': typeof AppAuthenticatedAdminEstablishmentRoutesNewIndexRoute
+  '/dashboard/$slug/customers/$customerId': typeof AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute
+  '/dashboard/$slug/professionals/$professionalId': typeof AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute
   '/dashboard/$slug/professionals/new': typeof AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute
   '/dashboard/$slug/services/new': typeof AppAuthenticatedDashboardSlugServicesPagesNewIndexRoute
   '/dashboard/$slug/services/$serviceEstablishmentId/edit': typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdEditIndexRoute
@@ -524,6 +544,8 @@ export interface FileRoutesById {
   '/_app/_authenticated/dashboard/$slug/services/_pages/$serviceEstablishmentId': typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRouteWithChildren
   '/_app/_authenticated/_admin/establishment/_routes/$establishmentSlug/': typeof AppAuthenticatedAdminEstablishmentRoutesEstablishmentSlugIndexRoute
   '/_app/_authenticated/_admin/establishment/_routes/new/': typeof AppAuthenticatedAdminEstablishmentRoutesNewIndexRoute
+  '/_app/_authenticated/dashboard/$slug/customers/_pages/$customerId/': typeof AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute
+  '/_app/_authenticated/dashboard/$slug/professionals/_pages/$professionalId/': typeof AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute
   '/_app/_authenticated/dashboard/$slug/professionals/_pages/new/': typeof AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute
   '/_app/_authenticated/dashboard/$slug/services/_pages/new/': typeof AppAuthenticatedDashboardSlugServicesPagesNewIndexRoute
   '/_app/_authenticated/dashboard/$slug/services/_pages/$serviceEstablishmentId/edit/': typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdEditIndexRoute
@@ -576,6 +598,8 @@ export interface FileRouteTypes {
     | '/dashboard/$slug/services/$serviceEstablishmentId'
     | '/establishment/$establishmentSlug/'
     | '/establishment/new/'
+    | '/dashboard/$slug/customers/$customerId/'
+    | '/dashboard/$slug/professionals/$professionalId/'
     | '/dashboard/$slug/professionals/new/'
     | '/dashboard/$slug/services/new/'
     | '/dashboard/$slug/services/$serviceEstablishmentId/edit/'
@@ -625,6 +649,8 @@ export interface FileRouteTypes {
     | '/dashboard/$slug/services/$serviceEstablishmentId'
     | '/establishment/$establishmentSlug'
     | '/establishment/new'
+    | '/dashboard/$slug/customers/$customerId'
+    | '/dashboard/$slug/professionals/$professionalId'
     | '/dashboard/$slug/professionals/new'
     | '/dashboard/$slug/services/new'
     | '/dashboard/$slug/services/$serviceEstablishmentId/edit'
@@ -680,6 +706,8 @@ export interface FileRouteTypes {
     | '/_app/_authenticated/dashboard/$slug/services/_pages/$serviceEstablishmentId'
     | '/_app/_authenticated/_admin/establishment/_routes/$establishmentSlug/'
     | '/_app/_authenticated/_admin/establishment/_routes/new/'
+    | '/_app/_authenticated/dashboard/$slug/customers/_pages/$customerId/'
+    | '/_app/_authenticated/dashboard/$slug/professionals/_pages/$professionalId/'
     | '/_app/_authenticated/dashboard/$slug/professionals/_pages/new/'
     | '/_app/_authenticated/dashboard/$slug/services/_pages/new/'
     | '/_app/_authenticated/dashboard/$slug/services/_pages/$serviceEstablishmentId/edit/'
@@ -1042,6 +1070,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRouteImport
       parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
     }
+    '/_app/_authenticated/dashboard/$slug/customers/_pages/$customerId/': {
+      id: '/_app/_authenticated/dashboard/$slug/customers/_pages/$customerId/'
+      path: '/customers/$customerId'
+      fullPath: '/dashboard/$slug/customers/$customerId/'
+      preLoaderRoute: typeof AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRouteImport
+      parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
+    }
+    '/_app/_authenticated/dashboard/$slug/professionals/_pages/$professionalId/': {
+      id: '/_app/_authenticated/dashboard/$slug/professionals/_pages/$professionalId/'
+      path: '/professionals/$professionalId'
+      fullPath: '/dashboard/$slug/professionals/$professionalId/'
+      preLoaderRoute: typeof AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRouteImport
+      parentRoute: typeof AppAuthenticatedDashboardSlugLayoutRoute
+    }
     '/_app/_authenticated/dashboard/$slug/professionals/_pages/new/': {
       id: '/_app/_authenticated/dashboard/$slug/professionals/_pages/new/'
       path: '/professionals/new'
@@ -1170,6 +1212,8 @@ interface AppAuthenticatedDashboardSlugLayoutRouteChildren {
   AppAuthenticatedDashboardSlugReviewsIndexRoute: typeof AppAuthenticatedDashboardSlugReviewsIndexRoute
   AppAuthenticatedDashboardSlugServicesIndexRoute: typeof AppAuthenticatedDashboardSlugServicesIndexRoute
   AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRoute: typeof AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRouteWithChildren
+  AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute: typeof AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute
+  AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute: typeof AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute
   AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute: typeof AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute
   AppAuthenticatedDashboardSlugServicesPagesNewIndexRoute: typeof AppAuthenticatedDashboardSlugServicesPagesNewIndexRoute
 }
@@ -1202,6 +1246,10 @@ const AppAuthenticatedDashboardSlugLayoutRouteChildren: AppAuthenticatedDashboar
       AppAuthenticatedDashboardSlugServicesIndexRoute,
     AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRoute:
       AppAuthenticatedDashboardSlugServicesPagesServiceEstablishmentIdLayoutRouteWithChildren,
+    AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute:
+      AppAuthenticatedDashboardSlugCustomersPagesCustomerIdIndexRoute,
+    AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute:
+      AppAuthenticatedDashboardSlugProfessionalsPagesProfessionalIdIndexRoute,
     AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute:
       AppAuthenticatedDashboardSlugProfessionalsPagesNewIndexRoute,
     AppAuthenticatedDashboardSlugServicesPagesNewIndexRoute:

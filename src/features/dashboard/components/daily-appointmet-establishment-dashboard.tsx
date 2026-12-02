@@ -54,9 +54,11 @@ const DailyAppointmentsEstablishmentDashboard = (
       {!errorDailyAppointmentsEstablishmentDashboard && (
         <Card.Root variant="outline" css={cardSectionCss} p="0">
           <CardHeaderDashboard icon={CalendarIcon} title="Agendamentos do dia">
-            <FilterDailyAppointmentDashboard
-              startTransition={startTransition}
-            />
+            {filteredDailyAppointmentsEstablishmentDashboard.length > 0 && (
+              <FilterDailyAppointmentDashboard
+                startTransition={startTransition}
+              />
+            )}
           </CardHeaderDashboard>
 
           <Card.Body>

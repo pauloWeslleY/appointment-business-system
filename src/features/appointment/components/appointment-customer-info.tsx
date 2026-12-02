@@ -1,4 +1,5 @@
 import {
+  Avatar,
   chakra,
   Flex,
   HStack,
@@ -7,15 +8,15 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react'
-import { SmartphoneIcon, UserCircle2 } from 'lucide-react'
+import { SmartphoneIcon } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { linkWhatsAppClient } from '@/shared/helpers/link-whatsapp'
 
 interface AppointmentCustomerInfoProps {
   name: string
   phoneNumber?: string
-  orientation: 'horizontal' | 'vertical'
 }
 
 const ButtonWhatsapp = chakra('button', {
@@ -27,7 +28,7 @@ const ButtonWhatsapp = chakra('button', {
     cursor: 'pointer',
     gap: '2',
     w: 'fit',
-    fontSize: 'sm',
+    fontSize: 'xs',
     letterSpacing: 'wider',
     rounded: 'md',
     color: { _light: 'green.500', _dark: 'green.400' },
@@ -41,10 +42,7 @@ const ButtonWhatsapp = chakra('button', {
 const AppointmentCustomerInfo = ({
   name,
   phoneNumber,
-  orientation,
 }: AppointmentCustomerInfoProps) => {
-  const isHorizontal = orientation === 'horizontal'
-
   function customWhatsAppMessageCliente(phone: string) {
     return linkWhatsAppClient({
       cellphone: phone,
@@ -53,37 +51,41 @@ const AppointmentCustomerInfo = ({
   }
 
   return (
-    <Stack
-      gap="1"
-      direction={isHorizontal ? 'row' : 'column'}
-      align={isHorizontal ? 'center' : 'start'}
-    >
+    <Stack gap="2" direction="row" align="center">
       <Flex
         align="center"
-        gap="1"
+        gap="2"
         color={{ _light: 'tertiary.700', _dark: 'tertiary.500/80' }}
       >
-        <Icon as={UserCircle2} boxSize="4" />
+        <Avatar.Root
+          size="2xs"
+          shape="rounded"
+          outlineOffset="2px"
+          outline="2px solid"
+          outlineColor="slate.500/30"
+        >
+          <Avatar.Fallback name={name} />
+        </Avatar.Root>
         <Text letterSpacing="wider" fontWeight="normal" fontSize="sm">
           {name}
         </Text>
       </Flex>
 
-      {isHorizontal && (
-        <Separator
-          h="4"
-          orientation="vertical"
-          borderColor={{ _light: 'gray.200', _dark: 'secondary.400/20' }}
-        />
-      )}
+      <Separator
+        h="4"
+        orientation="vertical"
+        borderColor={{ _light: 'gray.200', _dark: 'secondary.400/20' }}
+      />
 
       {phoneNumber ? (
-        <ButtonWhatsapp
-          onClick={() => customWhatsAppMessageCliente(phoneNumber)}
-        >
-          <Icon as={FaWhatsapp} boxSize="4" />
-          {phoneNumber}
-        </ButtonWhatsapp>
+        <Tooltip content="Enviar mensagem pelo WhatsApp" showArrow>
+          <ButtonWhatsapp
+            onClick={() => customWhatsAppMessageCliente(phoneNumber)}
+          >
+            <Icon as={FaWhatsapp} boxSize="4" />
+            {phoneNumber}
+          </ButtonWhatsapp>
+        </Tooltip>
       ) : (
         <HStack
           gap="2"

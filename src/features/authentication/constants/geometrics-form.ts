@@ -7,7 +7,6 @@ interface GeometricShape extends BoxProps {
 const DOT_PATTERN_SPACING = '18px'
 
 export const SHAPES: GeometricShape[] = [
-  // Formas grandes de base
   {
     name: 'top-circle',
     top: '-180px',
@@ -24,7 +23,7 @@ export const SHAPES: GeometricShape[] = [
     w: '550px',
     h: '380px',
     borderRadius: 'full',
-    bg: 'brand.navy',
+    bg: 'brand.navy/40',
     transform: 'rotate(-35deg)',
   },
   {
@@ -44,7 +43,7 @@ export const SHAPES: GeometricShape[] = [
     w: '480px',
     h: '260px',
     borderRadius: 'full',
-    bg: 'brand.navy',
+    bg: 'brand.navy/70',
     transform: 'rotate(30deg)',
   },
 
@@ -158,8 +157,8 @@ export const SHAPES: GeometricShape[] = [
   // Sinal de mais
   {
     name: 'plus-sign',
-    top: '68%',
-    left: '8%',
+    top: '52%',
+    left: '48%',
     w: '40px',
     h: '40px',
     bg: 'brand.navy',

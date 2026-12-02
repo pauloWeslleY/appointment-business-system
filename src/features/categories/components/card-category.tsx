@@ -150,7 +150,7 @@ const CardCategory = ({ category }: CardCategoryProps) => {
                   rounded="lg"
                   px="3"
                   py="2.5"
-                  bg={{ _light: 'gray.100', _dark: 'blackAlpha.400' }}
+                  bg={{ _light: 'navy.400/10', _dark: 'blackAlpha.400' }}
                 >
                   <Text
                     fontSize="lg"
