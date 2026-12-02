@@ -9,7 +9,6 @@ import {
   Text,
   VStack,
 } from '@chakra-ui/react'
-import { useQueryClient } from '@tanstack/react-query'
 import { ChevronDown, SearchXIcon } from 'lucide-react'
 
 import CardCategory from '../components/card-category'

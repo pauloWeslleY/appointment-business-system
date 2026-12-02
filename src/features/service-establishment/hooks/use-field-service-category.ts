@@ -12,10 +12,7 @@ import {
 import { resolveCategoryColorPalette } from '@/features/categories/types/category-color.type'
 import { CategoryStatus } from '@/features/categories/types/category-status.type'
 
-import type {
-  ServiceEstablishmentFormData,
-  ServiceEstablishmentFormInput,
-} from '../types/form-service-establishment.type'
+import type { ServiceEstablishmentFormData } from '../types/form-service-establishment.type'
 
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
@@ -25,11 +22,7 @@ export function useFieldServiceCategory() {
   const {
     control,
     formState: { defaultValues, errors },
-  } = useFormContext<
-    ServiceEstablishmentFormInput,
-    unknown,
-    ServiceEstablishmentFormData
-  >()
+  } = useFormContext<ServiceEstablishmentFormData>()
 
   const { field: fieldServiceCategory } = useController({
     name: 'categoryId',

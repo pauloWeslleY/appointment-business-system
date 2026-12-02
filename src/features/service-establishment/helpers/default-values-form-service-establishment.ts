@@ -2,7 +2,7 @@ import type { DefaultValues } from 'react-hook-form'
 
 import { convertCentsToCurrency } from '@/shared/utils/formatted-price'
 
-import type { ServiceEstablishmentFormInput } from '../types/form-service-establishment.type'
+import type { ServiceEstablishmentFormData } from '../types/form-service-establishment.type'
 import type { ServiceEstablishmentDetailsApiResponse } from '../types/service-establishment-details-api-response'
 import {
   type ServiceDurationType,
@@ -18,7 +18,7 @@ interface DurationInServiceProps {
 export const defaultValuesFormServiceEstablishment = (
   serviceEstablishment?: ServiceEstablishmentDetailsApiResponse,
   durationInService?: DurationInServiceProps,
-): DefaultValues<ServiceEstablishmentFormInput> => ({
+): DefaultValues<ServiceEstablishmentFormData> => ({
   name: serviceEstablishment?.name ?? '',
   description: serviceEstablishment?.description ?? '',
   categoryId: serviceEstablishment?.category.id ?? '',
