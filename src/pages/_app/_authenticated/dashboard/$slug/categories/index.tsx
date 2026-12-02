@@ -15,10 +15,11 @@ import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 import { Plus, TagsIcon } from 'lucide-react'
 
 import Header from '@/components/layout/header'
+import ViewModeToggle from '@/components/layout/view-mode-toggle/view-mode-toggle'
 import SearchPage from '@/components/search-page'
 import CategoryStatusFilterTabs from '@/features/categories/components/category-status-filter-tabs'
-import CategoryViewModeToggle from '@/features/categories/components/category-view-mode-toggle'
 import DialogCreateCategory from '@/features/categories/components/dialog-create-category'
+import { CATEGORY_VIEW_MODE_OPTIONS } from '@/features/categories/constants/category-view-mode-options'
 import { useCategoriesPage } from '@/features/categories/hooks/use-categories-page'
 import CategoriesListPage from '@/features/categories/pages/categories.page'
 import { CategoryRouteSearchSchema } from '@/features/categories/schemas/category-route-search.schema'
@@ -119,9 +120,10 @@ function CategoriesPage() {
             )}
           </Flex>
 
-          <CategoryViewModeToggle
-            categoryViewMode={categoryViewMode}
-            onCategoryViewModeChange={changeCategoryViewMode}
+          <ViewModeToggle
+            options={CATEGORY_VIEW_MODE_OPTIONS}
+            value={categoryViewMode}
+            onValueChange={changeCategoryViewMode}
           />
         </Flex>
 

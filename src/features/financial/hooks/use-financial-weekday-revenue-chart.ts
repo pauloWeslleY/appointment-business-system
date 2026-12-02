@@ -1,5 +1,6 @@
 import { useChart } from '@chakra-ui/charts'
-import { useMemo, useState } from 'react'
+import { parseAsStringLiteral, useQueryState } from 'nuqs'
+import { useMemo } from 'react'
 
 import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
 
@@ -8,15 +9,21 @@ import { financialIsoWeekdayLabel } from '../types/financial-iso-weekday.type'
 import {
   FinancialWeekdayMetric,
   financialWeekdayMetricLabel,
-  FinancialWeekdayMetricSchema,
   type FinancialWeekdayMetricType,
 } from '../types/financial-weekday-metric.type'
 
 export function useFinancialWeekdayRevenueChart(
   financialRevenueEvolution: GetFinancialRevenueEvolutionApiResponse,
 ) {
-  const [selectedWeekdayMetric, setSelectedWeekdayMetric] =
-    useState<FinancialWeekdayMetricType>(FinancialWeekdayMetric.TOTAL)
+  // const [selectedWeekdayMetric, setSelectedWeekdayMetric] =
+  //   useState<FinancialWeekdayMetricType>(FinancialWeekdayMetric.TOTAL)
+
+  const [selectedWeekdayMetric, setSelectedWeekdayMetric] = useQueryState(
+    'weekday_metric',
+    parseAsStringLiteral(Object.values(FinancialWeekdayMetric))
+      .withDefault(FinancialWeekdayMetric.TOTAL)
+      .withOptions({ shallow: true }),
+  )
 
   const isAverageWeekdayMetric =
     selectedWeekdayMetric === FinancialWeekdayMetric.AVERAGE
@@ -43,22 +50,10 @@ export function useFinancialWeekdayRevenueChart(
     ],
   })
 
-  const weekdayMetricOptions = Object.values(FinancialWeekdayMetric).map(
-    (weekdayMetric) => ({
-      weekdayMetric,
-      label: financialWeekdayMetricLabel[weekdayMetric],
-    }),
-  )
-
-  const selectWeekdayMetric = (selectedValue: string | null) => {
-    const weekdayMetricValidation =
-      FinancialWeekdayMetricSchema.safeParse(selectedValue)
-
-    if (!weekdayMetricValidation.success) {
-      return
-    }
-
-    setSelectedWeekdayMetric(weekdayMetricValidation.data)
+  const selectWeekdayMetric = (
+    selectedWeekdayMetric: FinancialWeekdayMetricType,
+  ) => {
+    void setSelectedWeekdayMetric(selectedWeekdayMetric)
   }
 
   const formatWeekdayRevenueValue = (revenueValue: unknown) =>
@@ -67,7 +62,6 @@ export function useFinancialWeekdayRevenueChart(
   return {
     weekdayRevenueChart,
     selectedWeekdayMetric,
-    weekdayMetricOptions,
     selectWeekdayMetric,
     formatWeekdayRevenueValue,
   }

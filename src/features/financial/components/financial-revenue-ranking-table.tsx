@@ -11,30 +11,51 @@ interface FinancialRevenueRankingTableProps {
   revenueRankingRows: FinancialRevenueRankingRow[]
 }
 
+const validColumns = (rankingNameColumnLabel: string, columnLabel: string) => {
+  const columns = new Set([rankingNameColumnLabel, 'Participação'])
+  return columns.has(columnLabel)
+}
+
 const FinancialRevenueRankingTable = ({
   rankingNameColumnLabel,
   revenueRankingRows,
 }: FinancialRevenueRankingTableProps) => {
   return (
-    <Table.ScrollArea>
-      <Table.Root size="sm" variant="line" minW="560px">
+    <Table.ScrollArea
+      tabIndex={0}
+      maxW="full"
+      aria-label="Financial Revenue Ranking Table: role para ver todas as colunas"
+      rounded="lg"
+    >
+      <Table.Root size="sm" variant="outline" minW="560px">
         <Table.Header>
-          <Table.Row bg="transparent">
-            <Table.ColumnHeader css={tableColumnsCss}>
-              {rankingNameColumnLabel}
-            </Table.ColumnHeader>
-            <Table.ColumnHeader css={tableColumnsCss} textAlign="end">
-              Faturamento
-            </Table.ColumnHeader>
-            <Table.ColumnHeader css={tableColumnsCss} textAlign="end">
-              Atendimentos
-            </Table.ColumnHeader>
-            <Table.ColumnHeader css={tableColumnsCss} textAlign="end">
-              Ticket médio
-            </Table.ColumnHeader>
-            <Table.ColumnHeader css={tableColumnsCss} w="160px">
-              Participação
-            </Table.ColumnHeader>
+          <Table.Row {...tableRowsCss}>
+            <For
+              each={[
+                rankingNameColumnLabel,
+                'Faturamento',
+                'Atendimentos',
+                'Ticket médio',
+                'Participação',
+              ]}
+            >
+              {(columnLabel) => {
+                const isSpecialColumn = validColumns(
+                  rankingNameColumnLabel,
+                  columnLabel,
+                )
+
+                return (
+                  <Table.ColumnHeader
+                    css={tableColumnsCss}
+                    w={columnLabel === 'Participação' ? '200px' : 'inherit'}
+                    textAlign={!isSpecialColumn ? 'end' : 'inherit'}
+                  >
+                    {columnLabel}
+                  </Table.ColumnHeader>
+                )
+              }}
+            </For>
           </Table.Row>
         </Table.Header>
         <Table.Body>

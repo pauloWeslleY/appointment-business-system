@@ -6,7 +6,7 @@ import {
   useQueryState,
   useQueryStates,
 } from 'nuqs'
-import { useMemo } from 'react'
+import { useDeferredValue, useMemo } from 'react'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
@@ -42,6 +42,8 @@ export function useCategoriesPage(establishmentId: string) {
   const { queryClient } = categoriesRoute.useRouteContext()
   const { data: session } = useAppSession()
   const { categoryViewMode, changeCategoryViewMode } = useCategoryViewMode()
+
+  const deferredCategoryViewMode = useDeferredValue(categoryViewMode)
 
   const categoryStatusFilter = categoriesSearch.status
   const trimmedCategoriesSearch = categoriesSearchTerm.trim()
@@ -90,7 +92,8 @@ export function useCategoriesPage(establishmentId: string) {
     }
   }, [categoriesPagesData])
 
-  const isCategoriesTableViewMode = categoryViewMode === CategoryViewMode.TABLE
+  const isCategoriesTableViewMode =
+    deferredCategoryViewMode === CategoryViewMode.TABLE
   const categoriesScopeKey = `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishmentId}`
 
   const changeCategoryStatusFilter = (

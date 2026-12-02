@@ -1,9 +1,11 @@
 import { Chart } from '@chakra-ui/charts'
-import { Card, For, HStack, SegmentGroup, Stack } from '@chakra-ui/react'
+import { Card, For, HStack, Stack } from '@chakra-ui/react'
 import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts'
 
+import ViewModeToggle from '@/components/layout/view-mode-toggle/view-mode-toggle'
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
+import { FINANCIAL_WEEKDAY_METRIC_OPTIONS } from '../constants/financial-weekday-metric-options'
 import { useFinancialWeekdayRevenueChart } from '../hooks/use-financial-weekday-revenue-chart'
 import type { GetFinancialRevenueEvolutionApiResponse } from '../types/financial-api.type'
 
@@ -17,7 +19,6 @@ const FinancialWeekdayRevenueChart = ({
   const {
     weekdayRevenueChart,
     selectedWeekdayMetric,
-    weekdayMetricOptions,
     selectWeekdayMetric,
     formatWeekdayRevenueValue,
   } = useFinancialWeekdayRevenueChart(financialRevenueEvolution)
@@ -32,29 +33,11 @@ const FinancialWeekdayRevenueChart = ({
               A média considera quantas vezes cada dia ocorreu no período
             </Card.Description>
           </Stack>
-          <SegmentGroup.Root
-            size="xs"
-            rounded="lg"
-            aria-label="Métrica do faturamento por dia da semana"
+          <ViewModeToggle
+            options={FINANCIAL_WEEKDAY_METRIC_OPTIONS}
             value={selectedWeekdayMetric}
-            onValueChange={({ value }) => selectWeekdayMetric(value)}
-          >
-            <SegmentGroup.Indicator />
-            <For each={weekdayMetricOptions}>
-              {(weekdayMetricOption) => (
-                <SegmentGroup.Item
-                  key={weekdayMetricOption.weekdayMetric}
-                  value={weekdayMetricOption.weekdayMetric}
-                  cursor="pointer"
-                >
-                  <SegmentGroup.ItemText>
-                    {weekdayMetricOption.label}
-                  </SegmentGroup.ItemText>
-                  <SegmentGroup.ItemHiddenInput />
-                </SegmentGroup.Item>
-              )}
-            </For>
-          </SegmentGroup.Root>
+            onValueChange={selectWeekdayMetric}
+          />
         </HStack>
       </Card.Header>
       <Card.Body p="2">

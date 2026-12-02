@@ -13,15 +13,16 @@ import { createFileRoute } from '@tanstack/react-router'
 import { CalendarIcon } from 'lucide-react'
 
 import Header from '@/components/layout/header'
+import ViewModeToggle from '@/components/layout/view-mode-toggle/view-mode-toggle'
 import Loader from '@/components/loader'
 import SearchPage from '@/components/search-page'
 import AppointmentPeriodFilter from '@/features/appointment/components/appointment-period-filter'
 import AppointmentStatusTabs from '@/features/appointment/components/appointment-status-tabs'
-import AppointmentViewModeToggle from '@/features/appointment/components/appointment-view-mode-toggle'
 import FilterAppointmentsService from '@/features/appointment/components/filter-appointments-service'
 import PendingAppointmentsAlert from '@/features/appointment/components/pending-appointments-alert'
 import RenderViewAppointment from '@/features/appointment/components/render-view-appointment'
 import SidebarCreateAppointment from '@/features/appointment/components/sidebar-create-appointment'
+import { APPOINTMENT_VIEW_MODE_OPTIONS } from '@/features/appointment/constants/appointment-view-mode-options'
 import { useAppointmentPage } from '@/features/appointment/hooks/use-appointment-page'
 import { useAppointmentViewMode } from '@/features/appointment/hooks/use-appointment-view-mode'
 import { AppointmentRouteSearchSchema } from '@/features/appointment/schemas/appointment-route-search.schema'
@@ -110,9 +111,10 @@ function AppointmentPage() {
             <Skeleton h="6" w="32" {...skeletonCss} />
           )}
 
-          <AppointmentViewModeToggle
-            appointmentViewMode={appointmentViewMode}
-            onAppointmentViewModeChange={changeAppointmentViewMode}
+          <ViewModeToggle
+            options={APPOINTMENT_VIEW_MODE_OPTIONS}
+            value={appointmentViewMode}
+            onValueChange={changeAppointmentViewMode}
           />
         </Flex>
 

@@ -14,12 +14,13 @@ import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 import { BriefcaseBusiness, Plus } from 'lucide-react'
 
 import Header from '@/components/layout/header'
+import ViewModeToggle from '@/components/layout/view-mode-toggle/view-mode-toggle'
 import SearchPage from '@/components/search-page'
 import FilterServiceCategoryTag from '@/features/service-establishment/components/filter-service-category-tag'
 import FilterServicesCategory from '@/features/service-establishment/components/filter-services-category'
 import FilterServicesEstablishmentStatus from '@/features/service-establishment/components/filter-services-status'
-import ServiceEstablishmentViewModeToggle from '@/features/service-establishment/components/service-establishment-view-mode-toggle'
 import StatInfoServiceEstablishment from '@/features/service-establishment/components/stat-info-service-establishment'
+import { SERVICE_ESTABLISHMENT_VIEW_MODE_OPTIONS } from '@/features/service-establishment/constants/service-establishment-view-mode-options'
 import { useServicePage } from '@/features/service-establishment/hooks/use-service-page'
 import ServicesListPage from '@/features/service-establishment/pages/services.page'
 import { ServiceEstablishmentRouteSearchSchema } from '@/features/service-establishment/schemas/service-establishment-route-search.schema'
@@ -98,11 +99,10 @@ function ServicesPage() {
             <FilterServiceCategoryTag establishmentId={establishment.id} />
           </Flex>
 
-          <ServiceEstablishmentViewModeToggle
-            serviceEstablishmentViewMode={serviceEstablishmentViewMode}
-            onServiceEstablishmentViewModeChange={
-              changeServiceEstablishmentViewMode
-            }
+          <ViewModeToggle
+            options={SERVICE_ESTABLISHMENT_VIEW_MODE_OPTIONS}
+            value={serviceEstablishmentViewMode}
+            onValueChange={changeServiceEstablishmentViewMode}
           />
         </Flex>
 

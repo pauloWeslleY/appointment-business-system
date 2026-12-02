@@ -75,7 +75,7 @@ const FinancialPeriodFilter = () => {
               <ButtonGroup
                 size="xs"
                 flexDir="column"
-                colorPalette="secondary"
+                colorPalette="primary"
                 attached={false}
               >
                 <For each={financialPeriodPresetOptions}>
@@ -88,7 +88,7 @@ const FinancialPeriodFilter = () => {
                         w="full"
                         rounded="lg"
                         variant={
-                          periodPresetOption.isSelected ? 'solid' : 'surface'
+                          periodPresetOption.isSelected ? 'surface' : 'ghost'
                         }
                         aria-pressed={periodPresetOption.isSelected}
                         onClick={() =>
