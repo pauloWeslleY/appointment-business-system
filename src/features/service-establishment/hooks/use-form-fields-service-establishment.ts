@@ -1,16 +1,17 @@
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { useController, useFormContext, useWatch } from 'react-hook-form'
 
+import { MAX_MINUTES_UP_TO_ONE_HOUR } from '../constants/max-minutes-to-one-hours'
 import { convertDurationInMinutes } from '../helpers/service-duration-types'
-import type {
-  ServiceEstablishmentFormData,
-  ServiceEstablishmentFormInput,
-} from '../types/form-service-establishment.type'
+import type { ServiceEstablishmentFormData } from '../types/form-service-establishment.type'
 import {
   type ServiceDurationType,
   ServiceDurationTypes,
 } from '../types/services-duration.type'
-import { formatDurationService } from '../utils/formatted-duration-in-minutes-service'
+import {
+  formatDurationService,
+  formattedDurationInMinutesService,
+} from '../utils/formatted-duration-in-minutes-service'
 
 export function useFormFieldsServiceEstablishment() {
   const {
@@ -18,37 +19,54 @@ export function useFormFieldsServiceEstablishment() {
     register,
     setValue,
     formState: { errors },
-  } = useFormContext<
-    ServiceEstablishmentFormInput,
-    unknown,
-    ServiceEstablishmentFormData
-  >()
+  } = useFormContext<ServiceEstablishmentFormData>()
 
   const { field: fieldDurationType } = useController({
     name: 'durationType',
     control,
   })
 
-  const [durationInHours, durationInMinutes] = useWatch({
+  const { field: fieldDurationInMinutes } = useController({
+    name: 'durationInMinutes',
     control,
-    name: ['durationInHours', 'durationInMinutes'],
   })
 
-  const isDurationTypeMinutes =
+  const durationInHours = useWatch({ control, name: 'durationInHours' })
+
+  const isMoreThanOneHourDuration =
     fieldDurationType.value === ServiceDurationTypes.MORE_THAN_ONE_HOUR
 
+  const calculatedDurationService = useCallback(
+    (minutes?: number) => {
+      const calculatedDurationInMinutes = convertDurationInMinutes(
+        fieldDurationType.value,
+        durationInHours,
+        minutes ?? fieldDurationInMinutes.value,
+      )
+      const durationService = formatDurationService(calculatedDurationInMinutes)
+
+      return {
+        ...durationService,
+        calculatedDurationInMinutes,
+      }
+    },
+    [fieldDurationType.value, durationInHours, fieldDurationInMinutes.value],
+  )
+
   const { hours, minutes, durationText } = useMemo(() => {
-    const calculatedDurationInMinutes = convertDurationInMinutes(
-      fieldDurationType.value,
-      durationInHours,
-      durationInMinutes,
-    )
-    const { hours, minutes } = formatDurationService(
+    const {
+      hours,
+      minutes: calculatedMinutes,
+      calculatedDurationInMinutes,
+    } = calculatedDurationService(fieldDurationInMinutes.value)
+
+    const minutes = isMoreThanOneHourDuration
+      ? calculatedMinutes
+      : (fieldDurationInMinutes.value ?? 0)
+
+    const durationText = formattedDurationInMinutesService(
       calculatedDurationInMinutes,
     )
-    const durationText = isDurationTypeMinutes
-      ? `${hours}h ${minutes}min`
-      : `${minutes}min`
 
     return {
       hours,
@@ -56,10 +74,9 @@ export function useFormFieldsServiceEstablishment() {
       durationText,
     }
   }, [
-    fieldDurationType.value,
-    durationInHours,
-    durationInMinutes,
-    isDurationTypeMinutes,
+    calculatedDurationService,
+    fieldDurationInMinutes.value,
+    isMoreThanOneHourDuration,
   ])
 
   function onChangeDurationTypeServiceEstablishment(value: string | null) {
@@ -76,15 +93,31 @@ export function useFormFieldsServiceEstablishment() {
     setValue('durationInHours', 0)
   }
 
+  function onChangeDurationInMinutesServiceEstablishment(
+    durationInMinutes: number,
+  ) {
+    if (durationInMinutes > MAX_MINUTES_UP_TO_ONE_HOUR) {
+      const { hours, minutes } = calculatedDurationService(durationInMinutes)
+      setValue('durationType', ServiceDurationTypes.MORE_THAN_ONE_HOUR)
+      setValue('durationInHours', hours)
+      fieldDurationInMinutes.onChange(minutes)
+      return
+    }
+
+    fieldDurationInMinutes.onChange(durationInMinutes)
+  }
+
   return {
     hours,
     minutes,
     errors,
     control,
     durationText,
-    isDurationTypeMinutes,
+    isMoreThanOneHourDuration,
     fieldDurationType,
+    fieldDurationInMinutes,
     register,
     onChangeDurationTypeServiceEstablishment,
+    onChangeDurationInMinutesServiceEstablishment,
   }
 }

@@ -67,8 +67,12 @@ export function useFieldServiceCategory() {
       }),
     )
 
+    const orderListCategories = [...activeServiceCategoryItems].sort((a, b) =>
+      a.label.localeCompare(b.label),
+    )
+
     if (!savedServiceCategory || !isSavedServiceCategoryInactive) {
-      return createListCollection({ items: activeServiceCategoryItems })
+      return createListCollection({ items: orderListCategories })
     }
 
     const inactiveSavedServiceCategoryItem = {
@@ -79,7 +83,7 @@ export function useFieldServiceCategory() {
     }
 
     return createListCollection({
-      items: [...activeServiceCategoryItems, inactiveSavedServiceCategoryItem],
+      items: [...orderListCategories, inactiveSavedServiceCategoryItem],
     })
   }, [
     activeServiceCategories,

@@ -1,5 +1,6 @@
 import {
   Alert,
+  Box,
   Button,
   Card,
   For,
@@ -82,33 +83,43 @@ export default function CategoryTableRowDetails({
             fontWeight="medium"
             color={{ _light: 'sea.600', _dark: 'sea.400' }}
           >
-            Informações da categoria
+            {category.name}
           </Text>
           <Text fontSize="sm" color={{ _light: 'gray.600', _dark: 'gray.400' }}>
             {category.description ?? 'Sem descrição cadastrada.'}
           </Text>
         </Stack>
 
-        <SimpleGrid columns={{ base: 1, md: 3 }} gap="2">
-          <For each={categoryServiceCountItems}>
-            {(categoryServiceCountItem) => (
-              <Stat.Root
-                key={categoryServiceCountItem.label}
-                colorPalette={categoryServiceCountItem.colorPalette}
-                bg={{ _light: 'gray.50', _dark: 'slate.900' }}
-                borderWidth="1px"
-                borderColor={{ _light: 'gray.200', _dark: 'slate.800' }}
-                rounded="lg"
-                p="3"
-              >
-                <Stat.Label>{categoryServiceCountItem.label}</Stat.Label>
-                <Stat.ValueText color="colorPalette.500">
-                  {categoryServiceCountItem.value}
-                </Stat.ValueText>
-              </Stat.Root>
-            )}
-          </For>
-        </SimpleGrid>
+        <Box spaceY="2">
+          <Text
+            fontSize="sm"
+            fontWeight="medium"
+            color={{ _light: 'slate.600', _dark: 'slate.400' }}
+          >
+            Informações da categoria
+          </Text>
+
+          <SimpleGrid columns={{ base: 1, md: 3 }} gap="2">
+            <For each={categoryServiceCountItems}>
+              {(categoryServiceCountItem) => (
+                <Stat.Root
+                  key={categoryServiceCountItem.label}
+                  colorPalette={categoryServiceCountItem.colorPalette}
+                  bg={{ _light: 'gray.50', _dark: 'slate.900' }}
+                  borderWidth="1px"
+                  borderColor={{ _light: 'gray.200', _dark: 'slate.800' }}
+                  rounded="lg"
+                  p="3"
+                >
+                  <Stat.Label>{categoryServiceCountItem.label}</Stat.Label>
+                  <Stat.ValueText color="colorPalette.500">
+                    {categoryServiceCountItem.value}
+                  </Stat.ValueText>
+                </Stat.Root>
+              )}
+            </For>
+          </SimpleGrid>
+        </Box>
 
         <Button
           alignSelf="end"

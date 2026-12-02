@@ -7,10 +7,6 @@ export type ServiceEstablishmentFormData = z.infer<
   typeof ServiceEstablishmentFormSchema
 >
 
-export type ServiceEstablishmentFormInput = z.input<
-  typeof ServiceEstablishmentFormSchema
->
-
 export type UpdateStatusServiceEstablishmentFormData = z.infer<
   typeof StatusServiceEstablishmentSchema
 >

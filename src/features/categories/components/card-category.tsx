@@ -2,6 +2,7 @@ import {
   Box,
   Button,
   Card,
+  defineStyle,
   Flex,
   For,
   HStack,
@@ -12,7 +13,12 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react'
-import { ArrowRight, Layers, PencilLine, Trash2 } from 'lucide-react'
+import {
+  ArrowRightIcon,
+  LayersIcon,
+  PencilLineIcon,
+  Trash2Icon,
+} from 'lucide-react'
 
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
@@ -25,6 +31,15 @@ import DialogUpdateCategory from './dialog-update-category'
 interface CardCategoryProps {
   category: CategoryListItemApiResponse
 }
+
+const cardCategoryActionsCss = defineStyle({
+  alignSelf: 'start',
+  px: '0',
+  fontWeight: 'semibold',
+  transition: 'colors',
+  color: { _light: 'sea.600', _dark: 'sea.400' },
+  _hover: { color: { _light: 'navy.700', _dark: 'navy.300' } },
+})
 
 const CardCategory = ({ category }: CardCategoryProps) => {
   const {
@@ -50,13 +65,13 @@ const CardCategory = ({ category }: CardCategoryProps) => {
       <Card.Root
         variant="outline"
         css={cardSectionCss}
-        gap="4"
         h="full"
-        p={{ base: '4', md: '5' }}
+        gap="4"
+        p="2"
         bg={{ _light: 'sea.100/30', _dark: 'sea.900/10' }}
       >
-        <Stack gap="4" opacity={isCategoryActive ? 1 : 0.55}>
-          <Flex justify="space-between" align="start" gap="3">
+        <Stack gap="4" opacity={isCategoryActive ? 1 : 0.55} flex="1">
+          <Flex justify="space-between" align="center" gap="3">
             <HStack gap="3" minW="0">
               <Flex
                 align="center"
@@ -67,13 +82,14 @@ const CardCategory = ({ category }: CardCategoryProps) => {
                 colorPalette={categoryColorPalette}
                 bg="colorPalette.subtle"
               >
-                <Icon as={Layers} boxSize="5" color="colorPalette.fg" />
+                <Icon as={LayersIcon} boxSize="5" color="colorPalette.fg" />
               </Flex>
 
               <Stack gap="0" minW="0">
                 <Text fontSize="lg" fontWeight="semibold" lineClamp={1}>
                   {category.name}
                 </Text>
+
                 <Text
                   fontSize="sm"
                   fontWeight="medium"
@@ -99,7 +115,7 @@ const CardCategory = ({ category }: CardCategoryProps) => {
                   aria-label={`Editar categoria ${category.name}`}
                   onClick={openDialogUpdateCategory}
                 >
-                  <Icon as={PencilLine} boxSize="4" />
+                  <Icon as={PencilLineIcon} boxSize="4" />
                 </IconButton>
 
                 <IconButton
@@ -110,21 +126,22 @@ const CardCategory = ({ category }: CardCategoryProps) => {
                   aria-label={`Desativar categoria ${category.name}`}
                   onClick={openDialogDeactivateCategory}
                 >
-                  <Icon as={Trash2} boxSize="4" />
+                  <Icon as={Trash2Icon} boxSize="4" />
                 </IconButton>
               </HStack>
             )}
           </Flex>
 
           <Text
+            flex="1"
             fontSize="sm"
-            color={{ _light: 'gray.600', _dark: 'gray.400' }}
             lineClamp={2}
+            color={{ _light: 'gray.600', _dark: 'gray.400' }}
           >
             {category.description ?? 'Sem descrição cadastrada.'}
           </Text>
 
-          <SimpleGrid columns={3} gap="2">
+          <SimpleGrid columns={3} gap="2" alignItems="flex-end">
             <For each={categoryCardStats}>
               {(categoryCardStat) => (
                 <Box
@@ -162,32 +179,23 @@ const CardCategory = ({ category }: CardCategoryProps) => {
 
           {isCategoryActive && (
             <Button
-              alignSelf="start"
               size="sm"
               variant="plain"
-              px="0"
-              fontWeight="semibold"
-              color={{ _light: 'sea.600', _dark: 'sea.400' }}
-              _hover={{ color: { _light: 'sea.700', _dark: 'sea.300' } }}
               onClick={manageCategoryServices}
+              {...cardCategoryActionsCss}
             >
               Gerenciar serviços
-              <Icon as={ArrowRight} boxSize="4" />
+              <Icon as={ArrowRightIcon} boxSize="4" />
             </Button>
           )}
 
           {!isCategoryActive && (
             <Button
-              alignSelf="start"
               size="sm"
               variant="plain"
-              px="0"
-              fontWeight="semibold"
-              color={{ _light: 'sea.600', _dark: 'sea.400' }}
-              _hover={{ color: { _light: 'sea.700', _dark: 'sea.300' } }}
               loading={isPendingChangeCategoryStatus}
-              disabled={isPendingChangeCategoryStatus}
               onClick={activateCategory}
+              {...cardCategoryActionsCss}
             >
               Ativar categoria
             </Button>

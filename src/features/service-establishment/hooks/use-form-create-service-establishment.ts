@@ -6,14 +6,11 @@ import { useForm } from 'react-hook-form'
 import { toaster } from '@/components/ui/toaster'
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
+import { defaultValuesFormServiceEstablishment } from '../helpers/default-values-form-service-establishment'
 import { convertDurationInMinutes } from '../helpers/service-duration-types'
 import { serviceEstablishmentMutationOptions } from '../queries/service-establishment.mutation-options'
 import { ServiceEstablishmentFormSchema } from '../schemas/service-establishment-form.schema'
-import type {
-  ServiceEstablishmentFormData,
-  ServiceEstablishmentFormInput,
-} from '../types/form-service-establishment.type'
-import { ServiceDurationTypes } from '../types/services-duration.type'
+import type { ServiceEstablishmentFormData } from '../types/form-service-establishment.type'
 import { createServiceEstablishmentSlug } from '../utils/slug-service-establishment'
 
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
@@ -30,7 +27,11 @@ export function useFormCreateServiceEstablishment() {
     ...serviceMutationOptions,
     onSuccess: async (...args) => {
       await serviceMutationOptions.onSuccess?.(...args)
-      toaster.success({ title: 'Serviço cadastrado com sucesso' })
+      toaster.success({
+        title: 'Serviço cadastrado com sucesso',
+        description:
+          'Para visualizar o serviço, acesse a página de serviços do estabelecimento.',
+      })
     },
     onError: (error) => {
       toaster.error({
@@ -40,23 +41,15 @@ export function useFormCreateServiceEstablishment() {
     },
   })
 
-  const formCreateServiceEstablishment = useForm<
-    ServiceEstablishmentFormInput,
-    unknown,
-    ServiceEstablishmentFormData
-  >({
+  const formCreateServiceEstablishment = useForm<ServiceEstablishmentFormData>({
     resolver: zodResolver(ServiceEstablishmentFormSchema),
-    defaultValues: {
-      name: '',
-      description: '',
-      categoryId: '',
-      servicePriceInCents: 0,
-      durationType: ServiceDurationTypes.UP_TO_ONE_HOUR,
-      durationInHours: undefined,
-      durationInMinutes: undefined,
-      image: null,
-    },
+    defaultValues: defaultValuesFormServiceEstablishment(),
   })
+
+  const resetInputUploadFile = () => {
+    formCreateServiceEstablishment.setValue('image', null)
+    formCreateServiceEstablishment.clearErrors('image')
+  }
 
   const onSubmitCreateServiceEstablishment = (
     data: ServiceEstablishmentFormData,
@@ -89,7 +82,12 @@ export function useFormCreateServiceEstablishment() {
         slug: createServiceEstablishmentSlug(data.name),
       },
       {
-        onSuccess: () => formCreateServiceEstablishment.reset(),
+        onSuccess: () => {
+          formCreateServiceEstablishment.reset(
+            defaultValuesFormServiceEstablishment(),
+          )
+          resetInputUploadFile()
+        },
       },
     )
   }

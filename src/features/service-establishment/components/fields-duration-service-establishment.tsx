@@ -17,68 +17,26 @@ const FieldsDurationServiceEstablishment = ({
   minutes,
   control,
   durationText,
-  isDurationTypeMinutes,
+  isMoreThanOneHourDuration,
+  fieldDurationInMinutes,
+  onChangeDurationInMinutesServiceEstablishment,
 }: FieldsDurationServiceEstablishmentProps) => {
   return (
     <SimpleGrid columns={{ base: 1, lg: 2 }} gap="4">
       <HStack align="stretch">
-        {isDurationTypeMinutes && (
+        {isMoreThanOneHourDuration && (
           <Controller
             control={control}
             name="durationInHours"
-            render={({ field }) => {
-              return (
-                <Field
-                  required
-                  label="Horas"
-                  invalid={Boolean(errors.durationInHours)}
-                  errorText={errors.durationInHours?.message}
-                >
-                  <InputGroup
-                    endAddon={`${hours}h`}
-                    endAddonProps={{
-                      size: 'sm',
-                      variant: 'subtle',
-                      roundedTopRight: 'lg',
-                      roundedBottomRight: 'lg',
-                      bg: { _light: 'slate.200', _dark: 'slate.800' },
-                    }}
-                  >
-                    <NumericFormat
-                      name={field.name}
-                      value={field.value ?? ''}
-                      onBlur={field.onBlur}
-                      onValueChange={(value) =>
-                        field.onChange(value.floatValue)
-                      }
-                      decimalScale={0}
-                      allowNegative={false}
-                      allowLeadingZeros={false}
-                      customInput={InputField}
-                      suffix=" horas"
-                      placeholder="Ex.: 2 horas"
-                      inputMode="numeric"
-                    />
-                  </InputGroup>
-                </Field>
-              )
-            }}
-          />
-        )}
-
-        <Controller
-          control={control}
-          name="durationInMinutes"
-          render={({ field }) => {
-            return (
+            render={({ field }) => (
               <Field
                 required
-                label="Minutos"
-                invalid={Boolean(errors.durationInMinutes)}
-                errorText={errors.durationInMinutes?.message}
+                label="Horas"
+                invalid={Boolean(errors.durationInHours)}
+                errorText={errors.durationInHours?.message}
               >
                 <InputGroup
-                  endAddon={`${minutes}min`}
+                  endAddon={`${hours}h`}
                   endAddonProps={{
                     size: 'sm',
                     variant: 'subtle',
@@ -89,22 +47,58 @@ const FieldsDurationServiceEstablishment = ({
                 >
                   <NumericFormat
                     name={field.name}
-                    value={field.value ?? ''}
+                    value={field.value}
                     onBlur={field.onBlur}
                     onValueChange={(value) => field.onChange(value.floatValue)}
                     decimalScale={0}
                     allowNegative={false}
                     allowLeadingZeros={false}
                     customInput={InputField}
-                    suffix=" min"
-                    placeholder="Ex.: 30 min"
+                    suffix=" horas"
+                    placeholder="Ex.: 2 horas"
                     inputMode="numeric"
                   />
                 </InputGroup>
               </Field>
-            )
-          }}
-        />
+            )}
+          />
+        )}
+
+        <Field
+          required
+          label="Minutos"
+          invalid={Boolean(errors.durationInMinutes)}
+          errorText={errors.durationInMinutes?.message}
+        >
+          <InputGroup
+            endAddon={`${minutes}min`}
+            endAddonProps={{
+              size: 'sm',
+              variant: 'subtle',
+              roundedTopRight: 'lg',
+              roundedBottomRight: 'lg',
+              bg: { _light: 'slate.200', _dark: 'slate.800' },
+            }}
+          >
+            <NumericFormat
+              name={fieldDurationInMinutes.name}
+              value={fieldDurationInMinutes.value}
+              onBlur={fieldDurationInMinutes.onBlur}
+              onValueChange={(value) =>
+                onChangeDurationInMinutesServiceEstablishment(
+                  value.floatValue ?? 0,
+                )
+              }
+              decimalScale={0}
+              allowNegative={false}
+              allowLeadingZeros={false}
+              customInput={InputField}
+              suffix=" min"
+              placeholder="Ex.: 30 min"
+              inputMode="numeric"
+            />
+          </InputGroup>
+        </Field>
       </HStack>
 
       <Flex pt="8" pl="4" h="fit">

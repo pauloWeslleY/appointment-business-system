@@ -98,21 +98,25 @@ function CategoriesPage() {
               onChangeCategoryStatusFilter={changeCategoryStatusFilter}
             />
 
-            <Separator
-              orientation="vertical"
-              h="6"
-              borderColor={{ _light: 'gray.200', _dark: 'gray.500' }}
-            />
+            {categories.length > 5 && (
+              <>
+                <Separator
+                  orientation="vertical"
+                  h="6"
+                  borderColor={{ _light: 'gray.200', _dark: 'gray.500' }}
+                />
 
-            <Button
-              size="xs"
-              rounded="lg"
-              colorPalette="emerald"
-              variant="surface"
-              onClick={handleResetCategories}
-            >
-              Resetar listagem
-            </Button>
+                <Button
+                  size="xs"
+                  rounded="lg"
+                  colorPalette="emerald"
+                  variant="surface"
+                  onClick={handleResetCategories}
+                >
+                  Resetar listagem
+                </Button>
+              </>
+            )}
           </Flex>
 
           <CategoryViewModeToggle

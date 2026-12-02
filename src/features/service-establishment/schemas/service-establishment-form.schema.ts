@@ -5,8 +5,11 @@ import {
   MAX_IMAGE_SIZE,
 } from '@/shared/constants/files-config'
 
+import { MAX_MINUTES_UP_TO_ONE_HOUR } from '../constants/max-minutes-to-one-hours'
 import { serviceDurationTypeOptions } from '../helpers/service-duration-types'
 import { ServiceDurationTypes } from '../types/services-duration.type'
+
+const MAX_MINUTES_WITH_HOURS = 59
 
 export const ServiceEstablishmentFormSchema = z
   .object({
@@ -31,12 +34,13 @@ export const ServiceEstablishmentFormSchema = z
     durationInMinutes: z
       .number({ error: 'Informe a duração do serviço em minutos' })
       .int('A duração deve ser em minutos inteiros')
-      .min(1, 'A duração deve ser de pelo menos 1 minuto')
-      .max(59, 'A duração não pode ultrapassar 59 minutos'),
+      .max(
+        MAX_MINUTES_UP_TO_ONE_HOUR,
+        'A duração não pode ultrapassar 60 minutos',
+      ),
     image: z
-      .instanceof(FileList)
+      .instanceof(File)
       .nullable()
-      .transform((list) => list?.item(0) ?? null)
       .refine(
         (file) => !file || file.size <= MAX_IMAGE_SIZE,
         'A imagem deve possuir no máximo 5 MB',
@@ -52,17 +56,25 @@ export const ServiceEstablishmentFormSchema = z
   })
   .refine(
     (data) => {
-      if (data.durationType === ServiceDurationTypes.UP_TO_ONE_HOUR) {
+      if (data.durationType !== ServiceDurationTypes.MORE_THAN_ONE_HOUR) {
         return true
       }
-
-      return (
-        data.durationType === ServiceDurationTypes.MORE_THAN_ONE_HOUR &&
-        data.durationInHours > 0
-      )
+      return data.durationInHours <= MAX_MINUTES_WITH_HOURS
     },
     {
       message: 'As horas devem ser maiores que 0',
       path: ['durationInHours'],
+    },
+  )
+  .refine(
+    (data) => {
+      if (data.durationType !== ServiceDurationTypes.UP_TO_ONE_HOUR) {
+        return true
+      }
+      return data.durationInMinutes <= MAX_MINUTES_UP_TO_ONE_HOUR
+    },
+    {
+      message: 'Os minutos devem ser menores ou iguais a 59',
+      path: ['durationInMinutes'],
     },
   )

@@ -6,14 +6,13 @@ import { type DefaultValues, useForm } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
+import { convertCurrencyToCents } from '@/shared/utils/formatted-price'
 
+import { defaultValuesFormServiceEstablishment } from '../helpers/default-values-form-service-establishment'
 import { convertDurationInMinutes } from '../helpers/service-duration-types'
 import { serviceEstablishmentMutationOptions } from '../queries/service-establishment.mutation-options'
 import { ServiceEstablishmentFormSchema } from '../schemas/service-establishment-form.schema'
-import type {
-  ServiceEstablishmentFormData,
-  ServiceEstablishmentFormInput,
-} from '../types/form-service-establishment.type'
+import type { ServiceEstablishmentFormData } from '../types/form-service-establishment.type'
 import type { ServiceEstablishmentDetailsApiResponse } from '../types/service-establishment-details-api-response'
 import { ServiceDurationTypes } from '../types/services-duration.type'
 import { formatDurationService } from '../utils/formatted-duration-in-minutes-service'
@@ -54,47 +53,46 @@ export function useFormUpdateServiceEstablishment(
     },
   })
 
-  const { hours, minutes } = formatDurationService(
-    serviceEstablishment.durationInMinutes ?? 0,
-  )
+  const formDefaultValuesUpdateServiceEstablishment = useMemo<
+    DefaultValues<ServiceEstablishmentFormData>
+  >(() => {
+    const { hours, minutes } = formatDurationService(
+      serviceEstablishment.durationInMinutes ?? 0,
+    )
+    const isDurationMoreThanOneHour = hours > 0
 
-  const durationTypeService =
-    hours > 0
-      ? ServiceDurationTypes.MORE_THAN_ONE_HOUR
-      : ServiceDurationTypes.UP_TO_ONE_HOUR
-
-  const formDefaultValues = useMemo<
-    DefaultValues<ServiceEstablishmentFormInput>
-  >(
-    () => ({
-      name: serviceEstablishment?.name ?? '',
-      description: serviceEstablishment?.description ?? '',
-      categoryId: serviceEstablishment.categoryId,
-      servicePriceInCents:
-        (serviceEstablishment.servicePriceInCents ?? 0) / 100,
-      durationType: durationTypeService,
-      durationInMinutes: minutes,
+    return defaultValuesFormServiceEstablishment(serviceEstablishment, {
+      durationType: isDurationMoreThanOneHour
+        ? ServiceDurationTypes.MORE_THAN_ONE_HOUR
+        : ServiceDurationTypes.UP_TO_ONE_HOUR,
       durationInHours: hours,
-      image: null,
-    }),
-    [serviceEstablishment, minutes, hours, durationTypeService],
-  )
+      durationInMinutes: minutes,
+    })
+  }, [serviceEstablishment])
 
-  const formUpdateServiceEstablishment = useForm<
-    ServiceEstablishmentFormInput,
-    unknown,
-    ServiceEstablishmentFormData
-  >({
+  const formUpdateServiceEstablishment = useForm<ServiceEstablishmentFormData>({
     resolver: zodResolver(ServiceEstablishmentFormSchema),
-    defaultValues: formDefaultValues,
+    defaultValues: formDefaultValuesUpdateServiceEstablishment,
   })
 
   useEffect(
-    () => formUpdateServiceEstablishment.reset(formDefaultValues),
-    [formDefaultValues, formUpdateServiceEstablishment],
+    () =>
+      formUpdateServiceEstablishment.reset(
+        formDefaultValuesUpdateServiceEstablishment,
+      ),
+    [
+      formDefaultValuesUpdateServiceEstablishment,
+      formUpdateServiceEstablishment,
+    ],
   )
 
   const { isDirty } = formUpdateServiceEstablishment.formState
+
+  const resetInputUploadFile = () => {
+    formUpdateServiceEstablishment.setValue('image', null)
+    formUpdateServiceEstablishment.clearErrors('image')
+  }
+
   const onSubmitUpdateServiceEstablishment = (
     data: ServiceEstablishmentFormData,
   ) => {
@@ -131,12 +129,13 @@ export function useFormUpdateServiceEstablishment(
         serviceEstablishmentId: serviceEstablishment.id,
         imageUrl: serviceEstablishment.imageUrl,
         slug: slugUpdateServiceEstablishment,
-        servicePriceInCents: Math.round(data.servicePriceInCents * 100),
+        servicePriceInCents: convertCurrencyToCents(data.servicePriceInCents),
         durationInMinutes: calculatedDurationInMinutes,
       },
       {
         onSuccess: () => {
           formUpdateServiceEstablishment.reset({ ...data, image: null })
+          resetInputUploadFile()
         },
       },
     )

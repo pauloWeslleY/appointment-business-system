@@ -1,6 +1,8 @@
 import { FileUpload, Flex, Image } from '@chakra-ui/react'
 import { FileText, TrashIcon } from 'lucide-react'
 
+import { imgThumbnailCss } from '@/theme/styles/global-styles'
+
 import { Tooltip } from './ui/tooltip'
 
 interface FileUploadCardItemProps {
@@ -19,8 +21,8 @@ const FileUploadCardItem = ({ file }: FileUploadCardItemProps) => {
       py="3"
       rounded="lg"
       borderWidth="1px"
-      borderColor={{ _light: 'gray.300', _dark: 'secondary.500/20' }}
-      bg={{ _light: 'secondary.200', _dark: 'gray.900' }}
+      borderColor={{ _light: 'secondary.300', _dark: 'secondary.500/50' }}
+      bg={{ _light: 'secondary.200', _dark: 'secondary.700' }}
       color={{ _light: 'gray.900', _dark: 'white' }}
       display="flex"
       alignItems="center"
@@ -32,7 +34,7 @@ const FileUploadCardItem = ({ file }: FileUploadCardItemProps) => {
             alt={file.name}
             boxSize="12"
             objectFit="cover"
-            rounded="md"
+            css={imgThumbnailCss}
           />
         )}
 
@@ -44,6 +46,7 @@ const FileUploadCardItem = ({ file }: FileUploadCardItemProps) => {
           overflow="hidden"
           textOverflow="ellipsis"
           whiteSpace="nowrap"
+          color={{ _light: 'slate.900', _dark: 'slate.200' }}
         />
       </Flex>
 
@@ -55,7 +58,8 @@ const FileUploadCardItem = ({ file }: FileUploadCardItemProps) => {
         <FileUpload.ItemDeleteTrigger
           aria-label={`Remover ${file.name}`}
           alignSelf="center"
-          color="gray.400"
+          transition="colors"
+          color="red.500"
           _hover={{ color: 'red.400' }}
         >
           <TrashIcon size={16} />
