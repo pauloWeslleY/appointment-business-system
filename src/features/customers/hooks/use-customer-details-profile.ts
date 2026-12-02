@@ -13,7 +13,6 @@ import { useCustomerDetailsScope } from './use-customer-details-scope'
 export function useCustomerDetailsProfile() {
   const { customerDetailsScope, establishmentTimezone } =
     useCustomerDetailsScope()
-
   const {
     data: customer,
     isPending: isLoadingCustomer,
@@ -34,15 +33,18 @@ export function useCustomerDetailsProfile() {
   const customerBirthdayLabel = customer?.birthDate
     ? formatCustomerBirthdayLabel(customer.birthDate)
     : undefined
+
   const customerSinceLabel = customer
     ? formatCustomerSinceLabel(customer.createdAt, establishmentTimezone)
     : undefined
+
   const customerContactLabels = [
     customerPhoneLabel,
     customer?.email,
     customerBirthdayLabel,
     customerSinceLabel,
   ].filter((customerContactLabel) => customerContactLabel !== undefined)
+
   const customerPersonalDataItems = [
     { label: 'Nome', value: customerName },
     { label: 'E-mail', value: customer?.email ?? '—' },
@@ -57,6 +59,7 @@ export function useCustomerDetailsProfile() {
     { label: 'Cadastro', value: customerSinceLabel ?? '—' },
     { label: 'Situação', value: customerStatusLabel },
   ]
+
   const customerNotes = customer?.notes?.trim() ?? ''
   const hasCustomerNotes = customerNotes.length > 0
 
