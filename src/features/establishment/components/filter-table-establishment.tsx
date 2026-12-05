@@ -92,9 +92,13 @@ const FilterTableEstablishment = ({
         }
         variant="surface"
       >
-        <Flex align="center" gap="4">
+        <Flex
+          direction={{ base: 'column', md: 'row' }}
+          align={{ base: 'stretch', md: 'center' }}
+          gap={{ base: '2', md: '4' }}
+        >
           <RadioCard.Label>Funcionamento: </RadioCard.Label>
-          <HStack align="stretch">
+          <HStack align="stretch" w={{ base: 'full', md: 'auto' }}>
             <For
               each={[
                 { label: 'Todos', value: '' },
@@ -108,9 +112,14 @@ const FilterTableEstablishment = ({
                   value={item.value}
                   borderColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
                   rounded="lg"
+                  flex={{ base: '1', md: 'initial' }}
                 >
                   <RadioCard.ItemHiddenInput />
-                  <RadioCard.ItemControl display="flex" alignItems="center">
+                  <RadioCard.ItemControl
+                    display="flex"
+                    alignItems="center"
+                    justifyContent={{ base: 'center', md: 'flex-start' }}
+                  >
                     <RadioCard.ItemText>{item.label}</RadioCard.ItemText>
                     <RadioCard.ItemIndicator />
                   </RadioCard.ItemControl>
