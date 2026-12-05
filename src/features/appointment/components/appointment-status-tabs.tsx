@@ -57,11 +57,19 @@ const AppointmentStatusTabs = ({
       colorPalette="secondary"
       value={selectedTabValue}
       onValueChange={({ value }) => selectAppointmentStatusTab(value)}
+      w={{ base: 'full', md: 'auto' }}
+      minW="0"
     >
-      <Tabs.List>
+      <Tabs.List
+        flexWrap="nowrap"
+        overflowX="auto"
+        scrollbar="hidden"
+        p="0.5"
+      >
         <Tabs.Trigger
           value={ALL_APPOINTMENTS_TAB_VALUE}
           rounded="lg"
+          flexShrink="0"
           _selected={applyStyleAppointmentStatusTab('secondary')}
         >
           Todos
@@ -83,6 +91,7 @@ const AppointmentStatusTabs = ({
               key={appointmentStatusTab.status}
               value={appointmentStatusTab.status}
               rounded="lg"
+              flexShrink="0"
               _selected={applyStyleAppointmentStatusTab(
                 getBadgeAppointmentColor[appointmentStatusTab.status],
               )}

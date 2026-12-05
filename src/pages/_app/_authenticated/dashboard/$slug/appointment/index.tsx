@@ -102,7 +102,12 @@ function AppointmentPage() {
           </Stack>
         </Card.Root>
 
-        <Flex gap="4" align="center" justify="space-between">
+        <Flex
+          direction={{ base: 'column', md: 'row' }}
+          gap={{ base: '3', md: '4' }}
+          align={{ base: 'flex-start', md: 'center' }}
+          justify="space-between"
+        >
           {appointmentsSummaryStatus ? (
             <AppointmentStatusTabs
               appointmentsSummary={appointmentsSummaryStatus}
