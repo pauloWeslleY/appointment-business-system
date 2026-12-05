@@ -1,4 +1,3 @@
-import type { ColorPalette } from '@chakra-ui/react'
 import {
   parseAsArrayOf,
   parseAsString,
@@ -6,6 +5,11 @@ import {
   useQueryStates,
 } from 'nuqs'
 
+import {
+  ALL_ESTABLISHMENT_OPENING_FILTER,
+  isEstablishmentOpeningFilter,
+  mapColorEstablishmentOpeningFilter,
+} from '../types/establishment-opening-filter.type'
 import {
   type EstablishmentStatusType,
   STATUSES_ESTABLISHMENT,
@@ -19,7 +23,7 @@ export function useFilterTableEstablishment(
     setFilterSearchParamsTableEstablishment,
   ] = useQueryStates(
     {
-      opening: parseAsString.withDefault(''),
+      opening: parseAsString.withDefault(ALL_ESTABLISHMENT_OPENING_FILTER),
       status: parseAsArrayOf(
         parseAsStringLiteral(STATUSES_ESTABLISHMENT),
       ).withDefault([]),
@@ -29,14 +33,20 @@ export function useFilterTableEstablishment(
     },
   )
 
-  const mapColorOpeningEstablishment: Record<string, ColorPalette> = {
-    true: 'green',
-    false: 'red',
-  }
+  const selectedOpeningEstablishment =
+    filterSearchParamsTableEstablishment.opening
+
+  const colorOpeningEstablishment = isEstablishmentOpeningFilter(
+    selectedOpeningEstablishment,
+  )
+    ? mapColorEstablishmentOpeningFilter[selectedOpeningEstablishment]
+    : undefined
 
   const onChangeOpeningEstablishment = (opening: string | null) => {
     startTransition(() => {
-      void setFilterSearchParamsTableEstablishment({ opening: opening ?? '' })
+      void setFilterSearchParamsTableEstablishment({
+        opening: opening ?? ALL_ESTABLISHMENT_OPENING_FILTER,
+      })
     })
   }
 
@@ -55,7 +65,7 @@ export function useFilterTableEstablishment(
   }
 
   return {
-    mapColorOpeningEstablishment,
+    colorOpeningEstablishment,
     filterSearchParamsTableEstablishment,
     onChangeStatusEstablishment,
     onChangeOpeningEstablishment,

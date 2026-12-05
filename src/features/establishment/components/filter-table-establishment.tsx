@@ -15,6 +15,7 @@ import {
   menuItemCss,
 } from '@/theme/styles/global-styles'
 
+import { loadRadioOpeningEstablishment } from '../constants/options-opening-establishment'
 import { loadSelectStatusUpdateEstablishment } from '../constants/options-status-establishment'
 import { useFilterTableEstablishment } from '../hooks/use-filter-table-establishment'
 import type { EstablishmentStatusType } from '../types/establishment-status.type'
@@ -28,7 +29,7 @@ const FilterTableEstablishment = ({
 }: FilterTableEstablishmentProps) => {
   const {
     filterSearchParamsTableEstablishment,
-    mapColorOpeningEstablishment,
+    colorOpeningEstablishment,
     clearStatusEstablishment,
     onChangeStatusEstablishment,
     onChangeOpeningEstablishment,
@@ -85,11 +86,7 @@ const FilterTableEstablishment = ({
         size="sm"
         value={filterSearchParamsTableEstablishment.opening}
         onValueChange={(e) => onChangeOpeningEstablishment(e.value)}
-        colorPalette={
-          mapColorOpeningEstablishment[
-            filterSearchParamsTableEstablishment.opening
-          ]
-        }
+        colorPalette={colorOpeningEstablishment}
         variant="surface"
       >
         <Flex
@@ -99,13 +96,7 @@ const FilterTableEstablishment = ({
         >
           <RadioCard.Label>Funcionamento: </RadioCard.Label>
           <HStack align="stretch" w={{ base: 'full', md: 'auto' }}>
-            <For
-              each={[
-                { label: 'Todos', value: '' },
-                { label: 'Aberto', value: 'true' },
-                { label: 'Fechado', value: 'false' },
-              ]}
-            >
+            <For each={loadRadioOpeningEstablishment}>
               {(item) => (
                 <RadioCard.Item
                   key={item.value}
