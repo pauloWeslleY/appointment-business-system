@@ -92,7 +92,12 @@ function ServicesPage() {
 
       <Box spaceY="4">
         <Flex align="center" justify="space-between" gap="2" flexWrap="wrap">
-          <Flex align="center" gap="2" flexWrap="wrap">
+          <Flex
+            align="center"
+            gap="2"
+            flexWrap="wrap"
+            w={{ base: 'full', md: 'auto' }}
+          >
             <SearchPage resetPagination />
             <FilterServicesEstablishmentStatus />
             <FilterServicesCategory establishmentId={establishment.id} />
