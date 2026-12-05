@@ -16,6 +16,20 @@ import {
 
 import type { MenuNavigationItemProps } from '@/shared/types/menu-item.type'
 
+export const loadBottomNavigationDashboardEstablishment: MenuNavigationItemProps[] =
+  [
+    {
+      icon: CalendarIcon,
+      label: 'Agenda',
+      path: '/dashboard/$slug/appointment',
+    },
+    {
+      icon: UsersRound,
+      label: 'Clientes',
+      path: '/dashboard/$slug/customers',
+    },
+  ]
+
 export const loadMenuDashboardEstablishment: MenuNavigationItemProps[] = [
   {
     type: 'header',

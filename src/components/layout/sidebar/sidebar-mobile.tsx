@@ -5,40 +5,38 @@ import {
   Flex,
   For,
   Icon,
-  IconButton,
   Portal,
   Separator,
   Stack,
   Text,
 } from '@chakra-ui/react'
 import { Menu } from 'lucide-react'
-import { useState } from 'react'
+import { type PropsWithChildren, useState } from 'react'
 
 import ButtonLogout from '@/components/button-logout'
 import CurrentPlan from '@/components/current-plain'
 import Logotipo from '@/components/logotipo'
 import CardHeaderEstablishmentDetail from '@/features/establishment/components/card-header-establishment-detail'
 import type { EstablishmentSlugApiResponse } from '@/features/establishment/types/get-establishment-api.response.type'
-import type { MenuNavigationItemProps } from '@/shared/types/menu-item.type'
+import type { SidebarNavigation } from '@/shared/types/menu-item.type'
 import { contentCss } from '@/theme/styles/global-styles'
 
+import SidebarBottomNavigationItem from './sidebar-bottom-navigation-item'
 import SidebarCurrentUser from './sidebar-current-user'
 import SidebarItem from './sidebar-item'
 
-export interface SidebarMobileProps {
+interface SidebarMobileProps {
+  navigation: SidebarNavigation
   establishment?: EstablishmentSlugApiResponse
-  menu: MenuNavigationItemProps[]
-  activePath: (path?: string) => boolean
-  onNavigate: (path?: string) => void
 }
 
 const SidebarMobile = ({
+  children,
+  navigation,
   establishment,
-  menu,
-  activePath,
-  onNavigate,
-}: SidebarMobileProps) => {
+}: PropsWithChildren<SidebarMobileProps>) => {
   const [open, setOpen] = useState(false)
+  const { menu, activePath, onNavigate } = navigation
 
   return (
     <Drawer.Root
@@ -48,16 +46,10 @@ const SidebarMobile = ({
       onOpenChange={(details) => setOpen(details.open)}
     >
       <Drawer.Trigger asChild>
-        <IconButton
-          rounded="xl"
-          variant="ghost"
-          size="sm"
-          aria-label="Menu"
-          display={{ base: 'inline-flex', lg: 'none' }}
-          flexShrink="0"
-        >
+        <SidebarBottomNavigationItem type="button" active={open}>
           <Icon as={Menu} boxSize="5" />
-        </IconButton>
+          Mais
+        </SidebarBottomNavigationItem>
       </Drawer.Trigger>
       <Portal>
         <Drawer.Backdrop />
@@ -93,6 +85,12 @@ const SidebarMobile = ({
                   establishment={establishment}
                   mt="0"
                 />
+              )}
+
+              {children && (
+                <Box w="full" flexShrink="0">
+                  {children}
+                </Box>
               )}
 
               <Box w="full" flex="1" flexShrink="0">

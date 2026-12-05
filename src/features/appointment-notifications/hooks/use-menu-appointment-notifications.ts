@@ -5,7 +5,6 @@ import { useState } from 'react'
 
 import { toaster } from '@/components/ui/toaster'
 import { establishmentByIdQueryOptions } from '@/features/establishment/queries/establishment.query-options'
-import { useMemberContext } from '@/features/members/hooks/use-member-context'
 
 import { appointmentNotificationMutationOptions } from '../queries/appointment-notification.mutation-options'
 import { latestAppointmentNotificationsQueryOptions } from '../queries/appointment-notification.query-options'
@@ -13,9 +12,8 @@ import type { AppointmentNotificationApiResponse } from '../types/appointment-no
 import { useAppointmentNotificationsScope } from './use-appointment-notifications-scope'
 import { useAppointmentNotificationsUnreadCount } from './use-appointment-notifications-unread-count'
 import { useNewAppointmentNotificationToast } from './use-new-appointment-notification-toast'
+import { useNotificationsEstablishmentId } from './use-notifications-establishment-id'
 import { useReadAppointmentNotification } from './use-read-appointment-notification'
-
-const UNREAD_BADGE_LIMIT = 9
 
 interface MenuAppointmentNotificationsEstablishment {
   id: string
@@ -25,15 +23,10 @@ interface MenuAppointmentNotificationsEstablishment {
 export function useMenuAppointmentNotifications(
   currentEstablishment?: MenuAppointmentNotificationsEstablishment,
 ) {
-  const memberContext = useMemberContext()
   const navigate = useNavigate()
   const [isMenuNotificationsOpen, setIsMenuNotificationsOpen] = useState(false)
-
-  const [firstMemberEstablishment] = memberContext?.establishments ?? []
-  const memberEstablishmentId =
-    memberContext?.establishmentId ?? firstMemberEstablishment?.id ?? ''
-  const notificationsEstablishmentId =
-    currentEstablishment?.id ?? memberEstablishmentId
+  const { memberEstablishmentId, notificationsEstablishmentId } =
+    useNotificationsEstablishmentId(currentEstablishment?.id)
 
   const { data: memberEstablishment } = useQuery(
     establishmentByIdQueryOptions(
@@ -49,7 +42,7 @@ export function useMenuAppointmentNotifications(
     latestAppointmentNotificationsQueryOptions(appointmentNotificationsScope),
   )
   const {
-    appointmentNotificationsUnreadCount,
+    appointmentNotificationsUnreadBadge,
     hasUnreadAppointmentNotifications,
   } = useAppointmentNotificationsUnreadCount(notificationsEstablishmentId)
   const { markAppointmentNotificationAsRead } = useReadAppointmentNotification(
@@ -69,10 +62,6 @@ export function useMenuAppointmentNotifications(
     menuAppointmentNotifications.length > 0
   const hasNoMenuAppointmentNotifications =
     !isLoadingLatestAppointmentNotifications && !hasMenuAppointmentNotifications
-  const appointmentNotificationsUnreadBadge =
-    appointmentNotificationsUnreadCount > UNREAD_BADGE_LIMIT
-      ? `${UNREAD_BADGE_LIMIT}+`
-      : String(appointmentNotificationsUnreadCount)
   const menuNotificationsCurrentTime = dayjs()
 
   useNewAppointmentNotificationToast(

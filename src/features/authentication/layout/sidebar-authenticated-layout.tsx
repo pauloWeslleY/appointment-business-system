@@ -54,13 +54,7 @@ const SideBarAuthenticatedLayout = ({
       </Sidebar.Aside>
 
       <Sidebar.Content>
-        <Sidebar.Header
-          navigation={{
-            menu,
-            activePath: activePathSidebarAuthenticated,
-            onNavigate: handleNavigationSidebarAuthenticated,
-          }}
-        >
+        <Sidebar.Header>
           <Box minW="0" overflowWrap="anywhere">
             <Text fontSize="md">{welcomeMessage}</Text>
             <Text
