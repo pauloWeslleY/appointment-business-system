@@ -4,6 +4,7 @@ import React from 'react'
 import Sidebar from '@/components/layout/sidebar'
 import type { MenuNavigationItemProps } from '@/shared/types/menu-item.type'
 
+import { loadBottomNavigationSidebarAuthenticated } from '../constants/menu-sidebar-authenticated'
 import { useSidebarAuthenticated } from '../hooks/use-sidebar-authenticated'
 
 interface SideBarAuthenticatedLayoutProps {
@@ -22,6 +23,13 @@ const SideBarAuthenticatedLayout = ({
     activePathSidebarAuthenticated,
     handleNavigationSidebarAuthenticated,
   } = useSidebarAuthenticated()
+
+  const authenticatedNavigation = {
+    menu,
+    shortcuts: loadBottomNavigationSidebarAuthenticated,
+    activePath: activePathSidebarAuthenticated,
+    onNavigate: handleNavigationSidebarAuthenticated,
+  }
 
   return (
     <Sidebar.Root>
@@ -74,6 +82,8 @@ const SideBarAuthenticatedLayout = ({
             {children}
           </Box>
         </Sidebar.Body>
+
+        <Sidebar.BottomNavigation navigation={authenticatedNavigation} />
       </Sidebar.Content>
     </Sidebar.Root>
   )

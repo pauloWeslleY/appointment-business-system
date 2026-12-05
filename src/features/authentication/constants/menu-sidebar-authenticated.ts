@@ -46,3 +46,17 @@ export const loadMenuSidebarAuthenticated: MenuNavigationItemProps[] = [
     path: '/help',
   },
 ]
+
+export const loadBottomNavigationSidebarAuthenticated: MenuNavigationItemProps[] =
+  [
+    {
+      icon: Store,
+      label: 'Estabelecimentos',
+      path: '/establishment',
+    },
+    {
+      icon: UsersRound,
+      label: 'Equipe',
+      path: '/team-management',
+    },
+  ]
