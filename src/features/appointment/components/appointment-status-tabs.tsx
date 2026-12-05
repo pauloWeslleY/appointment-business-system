@@ -57,14 +57,19 @@ const AppointmentStatusTabs = ({
       colorPalette="secondary"
       value={selectedTabValue}
       onValueChange={({ value }) => selectAppointmentStatusTab(value)}
-      w={{ base: 'full', md: 'auto' }}
+      w="full"
+      flex="1"
       minW="0"
     >
       <Tabs.List
+        display="flex"
+        maxW="full"
         flexWrap="nowrap"
         overflowX="auto"
-        scrollbar="hidden"
+        overscrollBehaviorX="contain"
         p="0.5"
+        pb="2"
+        css={{ scrollbarWidth: 'thin' }}
       >
         <Tabs.Trigger
           value={ALL_APPOINTMENTS_TAB_VALUE}
