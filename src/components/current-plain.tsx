@@ -37,7 +37,11 @@ const CurrentPlan = ({ expanded = false, onNavigate }: CurrentPlanProps) => {
   const menu = useMenuCollapse()
   const collapsed = !expanded && menu.collapsed
   const { subscriptions } = usePermissions([RESOURCES.SUBSCRIPTION])
-  const { data: currentSubscription } = useQuery(
+  const {
+    data: currentSubscription,
+    isLoading: isLoadingSubscription,
+    isError: hasSubscriptionError,
+  } = useQuery(
     subscriptionAccessQueryOptions(
       session.user.id,
       session.session.activeOrganizationId ?? '',
@@ -75,6 +79,19 @@ const CurrentPlan = ({ expanded = false, onNavigate }: CurrentPlanProps) => {
 
     return planLabel
   }, [currentSubscription])
+
+  if (isLoadingSubscription) {
+    return null
+  }
+
+  if (hasSubscriptionError && !currentSubscription) {
+    return (
+      <Alert.Root status="warning" size="sm" title="Assinatura indisponível">
+        <Alert.Indicator />
+        {!collapsed && <Alert.Title>Assinatura indisponível</Alert.Title>}
+      </Alert.Root>
+    )
+  }
 
   return (
     <Flex

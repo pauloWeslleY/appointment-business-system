@@ -9,6 +9,7 @@ export function useGetAllCustomersByEstablishment(
   enabled = true,
 ) {
   const { data: session } = useAppSession()
+
   return useQuery({
     ...customersByEstablishmentQueryOptions(
       establishmentId,

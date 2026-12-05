@@ -45,5 +45,7 @@ export function useCustomerNextAppointment() {
     ? toCustomerNextAppointmentCard(customerNextAppointment)
     : undefined
 
-  return { customerNextAppointmentCard }
+  return {
+    customerNextAppointmentCard,
+  }
 }

@@ -24,5 +24,3 @@ export const UpdateCustomerApiRequestSchema = z.object({
 })
 
 export const CustomerIdApiRequestSchema = z.uuid()
-
-export const CustomersEstablishmentApiRequestSchema = z.uuid()

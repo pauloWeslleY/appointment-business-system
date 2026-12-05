@@ -46,10 +46,10 @@ export const Route = createFileRoute(
 
 function CustomersPage() {
   const {
-    customers: getCustomers,
-    total,
-    summary,
-    customersError: errorCustomers,
+    customers,
+    totalCustomers,
+    customersSummary,
+    customersError,
     isLoadingCustomers,
     retryCustomers,
     scopeKey,
@@ -73,10 +73,10 @@ function CustomersPage() {
           <FilterCustomerSex />
         </Flex>
 
-        {errorCustomers && (
+        {customersError && (
           <Alert.Root status="error" rounded="lg">
             <Alert.Indicator />
-            <Alert.Title>Error: {errorCustomers?.message}</Alert.Title>
+            <Alert.Title>Error: {customersError.message}</Alert.Title>
             <Button rounded="lg" onClick={retryCustomers} size="sm">
               Tentar novamente
             </Button>
@@ -98,12 +98,14 @@ function CustomersPage() {
           </Stack>
         )}
 
-        {!isLoadingCustomers && !errorCustomers && (
+        {!isLoadingCustomers && !customersError && (
           <Box spaceY="4">
-            {summary && <StatInfoCustomers summary={summary} />}
+            {customersSummary && (
+              <StatInfoCustomers summary={customersSummary} />
+            )}
 
             <Card.Root variant="outline" css={cardSectionCss}>
-              <CustomersTable customers={getCustomers ?? []} total={total} />
+              <CustomersTable customers={customers} total={totalCustomers} />
             </Card.Root>
           </Box>
         )}

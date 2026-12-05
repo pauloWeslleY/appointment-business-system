@@ -2,11 +2,11 @@ import { For, SimpleGrid, Stat } from '@chakra-ui/react'
 
 import type { CustomerPageApiResponse } from '../types/customer-page-api.type'
 
-const StatInfoCustomers = ({
-  summary,
-}: {
+interface StatInfoCustomersProps {
   summary: CustomerPageApiResponse['summary']
-}) => {
+}
+
+const StatInfoCustomers = ({ summary }: StatInfoCustomersProps) => {
   return (
     <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="4" w="full">
       <For
@@ -28,9 +28,9 @@ const StatInfoCustomers = ({
           },
         ]}
       >
-        {(statService) => (
+        {(customerStat) => (
           <Stat.Root
-            key={statService.title}
+            key={customerStat.title}
             p="4"
             shadow="xs"
             rounded="xl"
@@ -39,10 +39,10 @@ const StatInfoCustomers = ({
             outlineStyle="solid"
             outlineColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
             borderLeftWidth="5px"
-            borderLeftColor={`${statService.color}.500`}
+            borderLeftColor={`${customerStat.color}.500`}
           >
-            <Stat.Label>{statService.title}</Stat.Label>
-            <Stat.ValueText>{statService.value}</Stat.ValueText>
+            <Stat.Label>{customerStat.title}</Stat.Label>
+            <Stat.ValueText>{customerStat.value}</Stat.ValueText>
           </Stat.Root>
         )}
       </For>

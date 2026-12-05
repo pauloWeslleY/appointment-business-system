@@ -1,19 +1,20 @@
-import { Box, Card, Flex } from '@chakra-ui/react'
+import { Badge, Box, Card, DataList, Flex, For } from '@chakra-ui/react'
 import { createFileRoute } from '@tanstack/react-router'
 import { UserRound } from 'lucide-react'
 
+import FilterDatePicker from '@/components/layout/filter-date-picker/filter-date-picker'
 import Header from '@/components/layout/header'
-import CustomerAppointmentPeriodFilter from '@/features/customers/components/customer-appointment-period-filter'
 import CustomerAppointmentProfessionalFilter from '@/features/customers/components/customer-appointment-professional-filter'
 import CustomerAppointmentSummaryStats from '@/features/customers/components/customer-appointment-summary-stats'
 import CustomerAppointmentViewTabs from '@/features/customers/components/customer-appointment-view-tabs'
 import CustomerDetailsProfile from '@/features/customers/components/customer-details-profile'
 import CustomerDetailsTabs from '@/features/customers/components/customer-details-tabs'
 import CustomerNextAppointmentCard from '@/features/customers/components/customer-next-appointment-card'
-import { useCustomerDetailsPage } from '@/features/customers/hooks/use-customer-details-page'
+import { useCustomerDetailsProfile } from '@/features/customers/hooks/use-customer-details-profile'
+import { useCustomerDetailsScope } from '@/features/customers/hooks/use-customer-details-scope'
+import { useCustomerDetailsTab } from '@/features/customers/hooks/use-customer-details-tab'
 import CustomerAppointmentHistoryPage from '@/features/customers/pages/customer-appointment-history.page'
 import CustomerNotesPage from '@/features/customers/pages/customer-notes.page'
-import CustomerPersonalDataPage from '@/features/customers/pages/customer-personal-data.page'
 import { CustomerDetailsRouteSearchSchema } from '@/features/customers/schemas/customer-details-route-search.schema'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
 import { validateRoutePermission } from '@/shared/validations/validate-route-permission'
@@ -44,12 +45,18 @@ export const Route = createFileRoute(
 })
 
 function CustomerDetailsPage() {
+  const { customerPersonalDataItems, customerStatus } =
+    useCustomerDetailsProfile()
+  const { customerDetailsScopeKey } = useCustomerDetailsScope()
   const {
-    customerDetailsScopeKey,
     isCustomerAppointmentsTab,
     isCustomerPersonalDataTab,
     isCustomerNotesTab,
-  } = useCustomerDetailsPage()
+  } = useCustomerDetailsTab()
+  const {
+    from: customerAppointmentPeriodFrom,
+    to: customerAppointmentPeriodTo,
+  } = Route.useSearch()
 
   return (
     <Box key={customerDetailsScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
@@ -75,7 +82,10 @@ function CustomerDetailsPage() {
 
             <Flex align="center" gap="2" flexWrap="wrap">
               <CustomerAppointmentProfessionalFilter />
-              <CustomerAppointmentPeriodFilter />
+              <FilterDatePicker
+                from={customerAppointmentPeriodFrom}
+                to={customerAppointmentPeriodTo}
+              />
             </Flex>
           </Flex>
         )}
@@ -89,7 +99,33 @@ function CustomerDetailsPage() {
               </>
             )}
 
-            {isCustomerPersonalDataTab && <CustomerPersonalDataPage />}
+            {isCustomerPersonalDataTab && (
+              <DataList.Root orientation="horizontal" gap="3" minW="0">
+                <For each={customerPersonalDataItems}>
+                  {(customerPersonalDataItem) => (
+                    <DataList.Item key={customerPersonalDataItem.label}>
+                      <DataList.ItemLabel>
+                        {customerPersonalDataItem.label}
+                      </DataList.ItemLabel>
+                      <DataList.ItemValue>
+                        {customerPersonalDataItem.label === 'Situação' ? (
+                          <Badge
+                            size="sm"
+                            rounded="md"
+                            variant="surface"
+                            colorPalette={customerStatus ? 'green' : 'red'}
+                          >
+                            {customerPersonalDataItem.value}
+                          </Badge>
+                        ) : (
+                          customerPersonalDataItem.value
+                        )}
+                      </DataList.ItemValue>
+                    </DataList.Item>
+                  )}
+                </For>
+              </DataList.Root>
+            )}
 
             {isCustomerNotesTab && <CustomerNotesPage />}
           </Card.Body>

@@ -4,54 +4,75 @@ import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
-import { customerPageQueryOptions } from '../queries/customer-page.query-options'
+import { customerPageQueryOptions } from '../queries/customers.query-options'
+import { CustomerStatusFilter } from '../types/customer-status-filter.type'
 
 const dashboardRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 const customersRoute = getRouteApi(
   '/_app/_authenticated/dashboard/$slug/customers/',
 )
 
+const resolveActiveCustomersFilter = (customerStatusFilter: string) => {
+  if (customerStatusFilter === CustomerStatusFilter.ACTIVE) {
+    return true
+  }
+
+  if (customerStatusFilter === CustomerStatusFilter.INACTIVE) {
+    return false
+  }
+
+  return undefined
+}
+
 export function useCustomersPage() {
   const { establishment } = dashboardRoute.useLoaderData()
   const { q: customersSearchTerm = '' } = customersRoute.useSearch()
   const { data: session } = useAppSession()
-  const [search] = useQueryStates({
+  const [customersSearch] = useQueryStates({
     page: parseAsInteger.withDefault(1),
     page_size: parseAsInteger.withDefault(10),
     status: parseAsString.withDefault(''),
     sex: parseAsString,
   })
-  const active =
-    search.status === 'active'
-      ? true
-      : search.status === 'inactive'
-        ? false
-        : undefined
+  const activeCustomersFilter = resolveActiveCustomersFilter(
+    customersSearch.status,
+  )
 
-  const { data, error, isLoading, refetch } = useQuery({
-    ...customerPageQueryOptions(
+  const {
+    data: customerPage,
+    error: customersError,
+    isLoading: isLoadingCustomers,
+    refetch: refetchCustomers,
+  } = useQuery(
+    customerPageQueryOptions(
       {
         establishmentId: establishment.id,
-        page: search.page,
-        pageSize: search.page_size,
+        page: customersSearch.page,
+        pageSize: customersSearch.page_size,
         q: customersSearchTerm,
-        gender: search.sex ?? undefined,
-        active,
+        gender: customersSearch.sex ?? undefined,
+        active: activeCustomersFilter,
       },
       session?.user.id,
-      session?.session.activeOrganizationId,
+      session?.session.activeOrganizationId ?? undefined,
     ),
-  })
+  )
 
-  const retryCustomers = () => refetch()
+  const scopeKey = `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishment.id}`
+
+  const customers = customerPage?.customers ?? []
+  const totalCustomers = customerPage?.total ?? 0
+  const customersSummary = customerPage?.summary
+
+  const retryCustomers = () => refetchCustomers()
 
   return {
-    customers: data?.customers ?? [],
-    total: data?.total ?? 0,
-    summary: data?.summary,
-    customersError: error,
-    isLoadingCustomers: isLoading,
+    customers,
+    totalCustomers,
+    customersSummary,
+    customersError,
+    isLoadingCustomers,
     retryCustomers,
-    scopeKey: `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishment.id}`,
+    scopeKey,
   }
 }

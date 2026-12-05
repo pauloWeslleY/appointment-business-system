@@ -1,36 +1,50 @@
-import { createListCollection, Portal, Select } from '@chakra-ui/react'
+import { For, Portal, Select } from '@chakra-ui/react'
 import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
-import { contentCss, inputFieldCss } from '@/theme/styles/global-styles'
-
-const selectMaxCustomers = createListCollection({
-  items: [
-    { label: 'Masculino', value: 'male' },
-    { label: 'Feminino', value: 'female' },
-    { label: 'Outro', value: 'other' },
-  ],
-})
+import { customerSexCollection } from '@/shared/constants/map-label-gender-customer'
+import {
+  contentCss,
+  inputFieldCss,
+  menuItemCss,
+} from '@/theme/styles/global-styles'
 
 const FilterCustomerSex = () => {
-  const [{ sex: customerSex }, setCustomerSex] = useQueryStates(
-    { sex: parseAsString, page: parseAsInteger.withDefault(1) },
-    { shallow: true },
+  const [{ sex: customerSexFilter }, setCustomerSexSearch] = useQueryStates(
+    {
+      sex: parseAsString,
+      page: parseAsInteger.withDefault(1),
+    },
+    {
+      shallow: true,
+    },
   )
 
-  const onChangeCustomerSex = (sex: string | null) => {
-    setCustomerSex({ sex: sex || null, page: 1 })
+  const selectCustomerSexFilter = (selectedCustomerSexes: string[]) => {
+    void setCustomerSexSearch({
+      sex: selectedCustomerSexes[0] ?? '',
+      page: 1,
+    })
+  }
+
+  const clearCustomerSexFilter = () => {
+    void setCustomerSexSearch({
+      sex: null,
+      page: 1,
+    })
   }
 
   return (
     <Select.Root
       variant="subtle"
       size="sm"
-      collection={selectMaxCustomers}
+      collection={customerSexCollection}
       w={{ base: 'full', md: '250px' }}
       minW="0"
       maxW="full"
-      value={[customerSex ?? '']}
-      onValueChange={(e) => onChangeCustomerSex(e.value[0])}
+      value={[customerSexFilter ?? '']}
+      onValueChange={(customerSexChange) =>
+        selectCustomerSexFilter(customerSexChange.value)
+      }
     >
       <Select.HiddenSelect />
       <Select.Control>
@@ -38,29 +52,25 @@ const FilterCustomerSex = () => {
           <Select.ValueText placeholder="Selecione o sexo" />
         </Select.Trigger>
         <Select.IndicatorGroup>
-          <Select.ClearTrigger
-            onClick={() => setCustomerSex({ sex: null, page: 1 })}
-          />
+          <Select.ClearTrigger onClick={clearCustomerSexFilter} />
           <Select.Indicator />
         </Select.IndicatorGroup>
       </Select.Control>
       <Portal>
         <Select.Positioner>
           <Select.Content css={contentCss}>
-            {selectMaxCustomers.items.map((status) => (
-              <Select.Item
-                key={status.value}
-                item={status}
-                rounded="xl"
-                cursor="pointer"
-                _hover={{
-                  bg: { base: 'gray.100', _dark: 'secondary.600' },
-                }}
-              >
-                <Select.ItemText>{status.label}</Select.ItemText>
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <For each={customerSexCollection.items}>
+              {(customerSexOption) => (
+                <Select.Item
+                  key={customerSexOption.value}
+                  item={customerSexOption}
+                  css={menuItemCss}
+                >
+                  <Select.ItemText>{customerSexOption.label}</Select.ItemText>
+                  <Select.ItemIndicator />
+                </Select.Item>
+              )}
+            </For>
           </Select.Content>
         </Select.Positioner>
       </Portal>

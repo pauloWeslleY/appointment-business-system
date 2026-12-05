@@ -1,10 +1,10 @@
 import {
   Button,
-  createListCollection,
   FileUpload,
+  For,
+  HStack,
   Image,
-  Portal,
-  Select,
+  RadioGroup,
   SimpleGrid,
   Stack,
 } from '@chakra-ui/react'
@@ -15,11 +15,6 @@ import { PatternFormat } from 'react-number-format'
 import FileUploadCardItem from '@/components/file-upload-item'
 import InputField from '@/components/input-field'
 import { Field } from '@/components/ui/field'
-import {
-  contentCss,
-  inputFieldCss,
-  menuItemCss,
-} from '@/theme/styles/global-styles'
 
 import type { ProfessionalFormMethods } from '../types/professional-form.type'
 import ProfessionalWorkScheduleFields from './professional-work-schedule-fields'
@@ -29,13 +24,13 @@ interface ProfessionalFormFieldsProps {
   imageUrl?: string | null
 }
 
-const employmentStatusOptions = createListCollection({
-  items: [
-    { label: 'Ativo', value: 'active' },
-    { label: 'Inativo', value: 'inactive' },
-    { label: 'Suspenso', value: 'suspended' },
-  ],
-})
+// const employmentStatusOptions = createListCollection({
+//   items: [
+//     { label: 'Ativo', value: 'active' },
+//     { label: 'Inativo', value: 'inactive' },
+//     { label: 'Suspenso', value: 'suspended' },
+//   ],
+// })
 
 const ProfessionalFormFields = ({
   form,
@@ -85,44 +80,87 @@ const ProfessionalFormFields = ({
           />
         </Field>
 
-        <Controller
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <Field
-              label="Telefone (opcional)"
-              invalid={!!errors.phone}
-              errorText={errors.phone?.message}
-            >
-              <PatternFormat
-                name={field.name}
-                value={field.value}
-                onBlur={field.onBlur}
-                getInputRef={field.ref}
-                onValueChange={(values) => field.onChange(values.value)}
-                format="(##) #####-####"
-                placeholder="(00) 00000-0000"
-                mask="_"
-                type="tel"
-                customInput={InputField}
-              />
-            </Field>
-          )}
-        />
-
-        <Field
-          label="Documento (opcional)"
-          invalid={!!errors.document}
-          errorText={errors.document?.message}
-        >
-          <InputField
-            {...form.register('document')}
-            placeholder="CPF ou outro documento"
-            maxLength={2000}
+        <HStack gap="4" w="full">
+          <Controller
+            control={form.control}
+            name="phone"
+            render={({ field }) => (
+              <Field
+                label="Telefone (opcional)"
+                invalid={!!errors.phone}
+                errorText={errors.phone?.message}
+                minW="200px"
+              >
+                <PatternFormat
+                  name={field.name}
+                  value={field.value}
+                  onBlur={field.onBlur}
+                  getInputRef={field.ref}
+                  onValueChange={(values) => field.onChange(values.value)}
+                  format="(##) #####-####"
+                  placeholder="(00) 00000-0000"
+                  mask="_"
+                  type="tel"
+                  customInput={InputField}
+                />
+              </Field>
+            )}
           />
-        </Field>
 
-        <Controller
+          <Field
+            label="Documento (opcional)"
+            invalid={!!errors.document}
+            errorText={errors.document?.message}
+            minW="200px"
+          >
+            <InputField
+              {...form.register('document')}
+              placeholder="CPF ou outro documento"
+              maxLength={2000}
+            />
+          </Field>
+
+          <Controller
+            name="status"
+            control={form.control}
+            render={({ field }) => (
+              <Field
+                label="Status do vínculo"
+                invalid={!!errors.status}
+                errorText={errors.status?.message}
+                minW="200px"
+              >
+                <RadioGroup.Root
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={({ value }) => field.onChange(value)}
+                >
+                  <HStack gap="6">
+                    <For
+                      each={[
+                        { label: 'Ativo', value: 'active' },
+                        { label: 'Inativo', value: 'inactive' },
+                        { label: 'Suspenso', value: 'suspended' },
+                      ]}
+                    >
+                      {(item) => (
+                        <RadioGroup.Item key={item.value} value={item.value}>
+                          <RadioGroup.ItemHiddenInput onBlur={field.onBlur} />
+                          <RadioGroup.ItemIndicator />
+                          <RadioGroup.ItemText>
+                            {item.label}
+                          </RadioGroup.ItemText>
+                        </RadioGroup.Item>
+                      )}
+                    </For>
+                  </HStack>
+                </RadioGroup.Root>
+              </Field>
+            )}
+          />
+        </HStack>
+
+        {/* <Controller
           control={form.control}
           name="status"
           render={({ field }) => (
@@ -170,7 +208,7 @@ const ProfessionalFormFields = ({
               </Select.Root>
             </Field>
           )}
-        />
+        /> */}
       </SimpleGrid>
 
       <Field

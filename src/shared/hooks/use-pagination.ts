@@ -11,10 +11,11 @@ export function usePagination<T>(data: T[], serverTotal?: number) {
     },
     {
       shallow: true,
+      startTransition,
     },
   )
 
-  const loadTablePagination = useMemo(() => {
+  const loadTablePagination = useMemo<T[]>(() => {
     if (serverTotal !== undefined) {
       return data
     }
@@ -24,11 +25,9 @@ export function usePagination<T>(data: T[], serverTotal?: number) {
   }, [data, pagination.page, pagination.page_size, serverTotal])
 
   const handlePaginationChange = (details: PaginationPageChangeDetails) => {
-    startTransition(() => {
-      setPagination({
-        page: details.page,
-        page_size: details.pageSize,
-      })
+    setPagination({
+      page: details.page,
+      page_size: details.pageSize,
     })
   }
 

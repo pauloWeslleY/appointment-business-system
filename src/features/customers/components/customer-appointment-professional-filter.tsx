@@ -1,6 +1,10 @@
 import { For, Portal, Select } from '@chakra-ui/react'
 
-import { contentCss, inputFieldCss } from '@/theme/styles/global-styles'
+import {
+  contentCss,
+  inputFieldCss,
+  menuItemCss,
+} from '@/theme/styles/global-styles'
 
 import { useCustomerAppointmentHistorySearch } from '../hooks/use-customer-appointment-history-search'
 
@@ -46,11 +50,7 @@ const CustomerAppointmentProfessionalFilter = () => {
                 <Select.Item
                   key={customerAppointmentProfessional.value}
                   item={customerAppointmentProfessional}
-                  rounded="xl"
-                  cursor="pointer"
-                  _hover={{
-                    bg: { base: 'gray.100', _dark: 'secondary.600' },
-                  }}
+                  css={menuItemCss}
                 >
                   <Select.ItemText>
                     {customerAppointmentProfessional.label}

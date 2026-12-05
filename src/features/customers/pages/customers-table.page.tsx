@@ -3,20 +3,24 @@ import {
   Flex,
   For,
   HStack,
+  Icon,
+  IconButton,
   SimpleGrid,
   Stack,
   Text,
 } from '@chakra-ui/react'
+import { getRouteApi, Link } from '@tanstack/react-router'
+import { BookUserIcon } from 'lucide-react'
 
 import PaginationTable from '@/components/layout/pagination-table'
 import Loader from '@/components/loader'
 import { Status } from '@/components/ui/status'
+import { Tooltip } from '@/components/ui/tooltip'
 import { mapGenderLabel } from '@/shared/constants/map-label-gender-customer'
 import { usePagination } from '@/shared/hooks/use-pagination'
 import { formattedDateAndHours } from '@/shared/utils/formatted-date'
 import { formattedPhone } from '@/shared/utils/formatted-mask'
 
-import CustomerDetailsLink from '../components/customer-details-link'
 import MenuActionsTableCustomers from '../components/menu-actions-table-customer'
 import type { CustomerApiResponse } from '../types/customer-response.api.type'
 
@@ -25,6 +29,10 @@ interface CustomerTableProps {
   total: number
 }
 
+const establishmentDashboardRoute = getRouteApi(
+  '/_app/_authenticated/dashboard/$slug',
+)
+
 const CustomersTable = ({ customers, total }: CustomerTableProps) => {
   const {
     pagination,
@@ -32,10 +40,19 @@ const CustomersTable = ({ customers, total }: CustomerTableProps) => {
     loadTablePagination,
     handlePaginationChange,
   } = usePagination(customers, total)
+  const establishmentSlug = establishmentDashboardRoute.useParams({
+    select: (params) => params.slug,
+  })
+  const lastCustomerIndex = loadTablePagination.length - 1
 
-  const formattedPhoneCustomer = (phones: string[]) => {
-    if (!phones || phones.length === 0) return 'Não informado'
-    return phones.map(formattedPhone)[0]
+  const formatCustomerFirstPhone = (customerPhones: string[]) => {
+    const [customerFirstPhone] = customerPhones
+
+    if (!customerFirstPhone) {
+      return 'Não informado'
+    }
+
+    return formattedPhone(customerFirstPhone)
   }
 
   if (total === 0) {
@@ -57,9 +74,9 @@ const CustomersTable = ({ customers, total }: CustomerTableProps) => {
 
       {!isPendingPagination && (
         <For each={loadTablePagination}>
-          {(row, index) => (
+          {(customer, customerIndex) => (
             <SimpleGrid
-              key={row.id}
+              key={customer.id}
               columns={{ base: 1, md: 2, xl: 8 }}
               gap="3"
               w="full"
@@ -67,7 +84,7 @@ const CustomersTable = ({ customers, total }: CustomerTableProps) => {
               alignItems="start"
               bg={{ _light: 'white', _dark: 'transparent' }}
               borderBottomWidth={
-                index === loadTablePagination.length - 1 ? '0' : '1px'
+                customerIndex === lastCustomerIndex ? '0' : '1px'
               }
               borderColor={{ _light: 'gray.200', _dark: 'slate.700/60' }}
             >
@@ -75,58 +92,74 @@ const CustomersTable = ({ customers, total }: CustomerTableProps) => {
                 each={[
                   {
                     label: 'Nome',
-                    value: row.name,
+                    value: customer.name,
                   },
                   {
                     label: 'E-mail',
-                    value: row.email,
+                    value: customer.email,
+                    isWideColumn: true,
                   },
                   {
                     label: 'Sexo',
-                    value: row.gender
-                      ? (mapGenderLabel[row.gender] ?? row.gender)
+                    value: customer.gender
+                      ? (mapGenderLabel[customer.gender] ?? customer.gender)
                       : 'Não informado',
                   },
                   {
                     label: 'Celulares',
-                    value: formattedPhoneCustomer(row.phones),
+                    value: formatCustomerFirstPhone(customer.phones),
                   },
                   {
-                    label: 'Ativos',
+                    label: 'Situação',
                     value: (
-                      <Status value={row.status ? 'success' : 'error'}>
-                        {row.status ? 'Ativo' : 'Inativo'}
+                      <Status value={customer.status ? 'success' : 'error'}>
+                        {customer.status ? 'Ativo' : 'Inativo'}
                       </Status>
                     ),
                   },
                   {
                     label: 'Data de Nasc.',
-                    value: formattedDateAndHours(row.birthDate),
+                    value: formattedDateAndHours(customer.birthDate),
                   },
                 ]}
               >
-                {({ label, value }) => (
+                {(customerField) => (
                   <Box
-                    key={label}
+                    key={customerField.label}
                     minW="0"
                     gridColumn={{
-                      xl: label === 'E-mail' ? 'span 2' : undefined,
+                      xl: customerField.isWideColumn ? 'span 2' : undefined,
                     }}
                   >
                     <Text fontSize="xs" color="fg.muted" mb="1">
-                      {label}
+                      {customerField.label}
                     </Text>
-                    <Box overflowWrap="anywhere">{value}</Box>
+                    <Box overflowWrap="anywhere">{customerField.value}</Box>
                   </Box>
                 )}
               </For>
 
               <Flex justify={{ xl: 'flex-end' }} gap="1">
-                <CustomerDetailsLink
-                  customerId={row.id}
-                  customerName={row.name}
-                />
-                <MenuActionsTableCustomers customer={row} />
+                <Tooltip content="Ver detalhes e agendamentos" showArrow>
+                  <IconButton
+                    asChild
+                    size="xs"
+                    variant="ghost"
+                    rounded="lg"
+                    aria-label={`Ver detalhes e agendamentos de ${customer.name}`}
+                  >
+                    <Link
+                      to="/dashboard/$slug/customers/$customerId"
+                      params={{
+                        slug: establishmentSlug,
+                        customerId: customer.id,
+                      }}
+                    >
+                      <Icon as={BookUserIcon} />
+                    </Link>
+                  </IconButton>
+                </Tooltip>
+                <MenuActionsTableCustomers customer={customer} />
               </Flex>
             </SimpleGrid>
           )}

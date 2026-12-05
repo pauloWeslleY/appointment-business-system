@@ -28,8 +28,10 @@ export function useCustomerDetailsProfile() {
   const customerName = customer?.name ?? 'Cliente'
   const customerStatusLabel = customer?.active ? 'Ativo' : 'Inativo'
   const customerStatusColorPalette = customer?.active ? 'teal' : 'gray'
+  const customerStatus = customer?.active ?? false
   const customerPhones = (customer?.phones ?? []).map(formattedPhone)
   const customerPhoneLabel = customerPhones[0]
+
   const customerBirthdayLabel = customer?.birthDate
     ? formatCustomerBirthdayLabel(customer.birthDate)
     : undefined
@@ -38,26 +40,48 @@ export function useCustomerDetailsProfile() {
     ? formatCustomerSinceLabel(customer.createdAt, establishmentTimezone)
     : undefined
 
-  const customerContactLabels = [
+  const customerContacts = [
     customerPhoneLabel,
     customer?.email,
     customerBirthdayLabel,
     customerSinceLabel,
-  ].filter((customerContactLabel) => customerContactLabel !== undefined)
+  ]
+
+  const customerContactLabels = customerContacts.filter(
+    (customerContactLabel) => customerContactLabel !== undefined,
+  )
 
   const customerPersonalDataItems = [
-    { label: 'Nome', value: customerName },
-    { label: 'E-mail', value: customer?.email ?? '—' },
-    { label: 'Telefones', value: customerPhones.join(' · ') || '—' },
+    {
+      label: 'Nome',
+      value: customerName,
+    },
+    {
+      label: 'E-mail',
+      value: customer?.email ?? '—',
+    },
+    {
+      label: 'Telefones',
+      value: customerPhones.join(' · ') || '—',
+    },
     {
       label: 'Gênero',
       value: customer?.gender
         ? (mapGenderLabel[customer.gender] ?? customer.gender)
         : '—',
     },
-    { label: 'Aniversário', value: customerBirthdayLabel ?? '—' },
-    { label: 'Cadastro', value: customerSinceLabel ?? '—' },
-    { label: 'Situação', value: customerStatusLabel },
+    {
+      label: 'Aniversário',
+      value: customerBirthdayLabel ?? '—',
+    },
+    {
+      label: 'Cadastro',
+      value: customerSinceLabel ?? '—',
+    },
+    {
+      label: 'Situação',
+      value: customerStatusLabel,
+    },
   ]
 
   const customerNotes = customer?.notes?.trim() ?? ''
@@ -70,6 +94,7 @@ export function useCustomerDetailsProfile() {
     customerStatusColorPalette,
     customerContactLabels,
     customerPersonalDataItems,
+    customerStatus,
     customerNotes,
     hasCustomerNotes,
     isLoadingCustomer,

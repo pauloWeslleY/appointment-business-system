@@ -2,6 +2,7 @@ import {
   Alert,
   Button,
   EmptyState,
+  Flex,
   For,
   Skeleton,
   Stack,
@@ -9,7 +10,8 @@ import {
 } from '@chakra-ui/react'
 import { CalendarX2 } from 'lucide-react'
 
-import CustomerAppointmentHistoryLoadMore from '../components/customer-appointment-history-load-more'
+import { skeletonCss } from '@/theme/styles/global-styles'
+
 import CustomerAppointmentTimelineMonth from '../components/customer-appointment-timeline-month'
 import { useCustomerAppointmentHistory } from '../hooks/use-customer-appointment-history'
 
@@ -21,6 +23,10 @@ const CustomerAppointmentHistoryPage = () => {
     isLoadingCustomerAppointmentHistory,
     customerAppointmentHistoryError,
     retryCustomerAppointmentHistory,
+    loadMoreCustomerAppointmentsLabel,
+    hasNextCustomerAppointmentHistoryPage,
+    isLoadingNextCustomerAppointmentHistoryPage,
+    loadMoreCustomerAppointments,
   } = useCustomerAppointmentHistory()
 
   if (customerAppointmentHistoryError) {
@@ -44,12 +50,7 @@ const CustomerAppointmentHistoryPage = () => {
       <Stack gap="2" w="full">
         <For each={[1, 2, 3]}>
           {(skeletonItem) => (
-            <Skeleton
-              key={skeletonItem}
-              height="60px"
-              rounded="lg"
-              bg={{ base: 'gray.200', _dark: 'gray.700/70' }}
-            />
+            <Skeleton key={skeletonItem} h="60px" css={skeletonCss} />
           )}
         </For>
       </Stack>
@@ -87,7 +88,19 @@ const CustomerAppointmentHistoryPage = () => {
         )}
       </For>
 
-      <CustomerAppointmentHistoryLoadMore />
+      {hasNextCustomerAppointmentHistoryPage && (
+        <Flex justify="center">
+          <Button
+            size="sm"
+            variant="outline"
+            rounded="lg"
+            loading={isLoadingNextCustomerAppointmentHistoryPage}
+            onClick={loadMoreCustomerAppointments}
+          >
+            {loadMoreCustomerAppointmentsLabel}
+          </Button>
+        </Flex>
+      )}
     </Stack>
   )
 }

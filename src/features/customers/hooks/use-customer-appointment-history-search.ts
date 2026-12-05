@@ -31,6 +31,7 @@ export function useCustomerAppointmentHistorySearch() {
     from: customerAppointmentPeriodFrom,
     to: customerAppointmentPeriodTo,
   } = customerDetailsRoute.useSearch()
+
   const { establishmentId, establishmentTimezone } = useCustomerDetailsScope()
 
   const {
@@ -54,6 +55,7 @@ export function useCustomerAppointmentHistorySearch() {
     isLoadingCustomerAppointmentProfessionals
       ? 'Carregando profissionais...'
       : 'Profissional: Todos'
+
   const selectedCustomerAppointmentProfessionalIds =
     customerAppointmentProfessionalId ? [customerAppointmentProfessionalId] : []
 

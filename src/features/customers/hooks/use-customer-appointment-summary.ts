@@ -16,6 +16,7 @@ export function useCustomerAppointmentSummary() {
   } = useQuery(customerAppointmentSummaryQueryOptions(customerDetailsScope))
 
   const totalCustomerAppointments = customerAppointmentSummary?.total
+
   const customerLastConcludedAppointmentLabel =
     customerAppointmentSummary?.lastConcludedAppointmentAt
       ? formatCustomerLastConcludedAppointment(
@@ -48,6 +49,7 @@ export function useCustomerAppointmentSummary() {
         },
       ]
     : []
+
   const customerAppointmentSummarySkeletonCards = Array.from(
     { length: 4 },
     (_, customerAppointmentSummarySkeletonIndex) =>

@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, CloseButton, Drawer, Icon, Portal } from '@chakra-ui/react'
 import { PlusIcon } from 'lucide-react'
 

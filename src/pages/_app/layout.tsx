@@ -7,7 +7,6 @@ import {
   validateEnsureAuthRoute,
   validateEnsureSessionRoute,
 } from '@/features/authentication/validations/validate-auth-route'
-import { subscriptionAccessQueryOptions } from '@/features/subscriptions/queries/subscription.query-options'
 
 export const Route = createFileRoute('/_app')({
   beforeLoad: async ({ context, location }) => {
@@ -15,33 +14,12 @@ export const Route = createFileRoute('/_app')({
       context.queryClient,
       location.pathname,
     )
-    const authorization = validateEnsureAuthRoute(
+    await validateEnsureAuthRoute(
       context.queryClient,
       location.pathname,
     )
 
-    const activeOrganizationId = session.session.activeOrganizationId
-
-    if (!activeOrganizationId) {
-      await authorization
-
-      return {
-        session,
-        subscription: undefined,
-      }
-    }
-
-    const [, subscription] = await Promise.all([
-      authorization,
-      context.queryClient.query(
-        subscriptionAccessQueryOptions(session.user.id, activeOrganizationId),
-      ),
-    ])
-
-    return {
-      session,
-      subscription,
-    }
+    return { session }
   },
   component: AppLayout,
   pendingComponent: AppPendingLoader,
