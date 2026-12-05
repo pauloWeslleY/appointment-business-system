@@ -4,6 +4,7 @@ import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
+import { toActiveServiceEstablishmentFilter } from '../helpers/status-service-establishement'
 import { servicePageQueryOptions } from '../queries/service-establishment.query-options'
 import { ServiceEstablishmentViewMode } from '../types/service-establishment-view-mode.type'
 import { useServiceEstablishmentViewMode } from './use-service-establishment-view-mode'
@@ -21,12 +22,9 @@ export function useServicePage(establishmentId: string) {
     category: parseAsString,
   })
   const { data: session } = useAppSession()
-  const isActiveServicesFilter =
-    search.status === 'active'
-      ? true
-      : search.status === 'inactive'
-        ? false
-        : undefined
+  const isActiveServicesFilter = toActiveServiceEstablishmentFilter(
+    search.status,
+  )
 
   const {
     data: servicesPageData,
