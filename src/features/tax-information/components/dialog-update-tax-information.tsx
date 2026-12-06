@@ -45,7 +45,7 @@ const DialogFormUpdateTaxInformation = ({
       onOpenChange={(e) => handleDialogUpdateTaxInformation(e.open)}
       placement="center"
       motionPreset="slide-in-bottom"
-      size="md"
+      size={{ smDown: 'full', smToLg: 'sm', lg: 'md' }}
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />

@@ -39,7 +39,7 @@ const DialogActiveOrganization = () => {
 
   return (
     <Dialog.Root
-      size="md"
+      size={{ smDown: 'full', smToLg: 'sm', lg: 'md' }}
       motionPreset="slide-in-bottom"
       placement="center"
       open={isDialogOpenActiveOrganization}
@@ -155,7 +155,7 @@ const DialogActiveOrganization = () => {
                 )}
               </AnimatePresence>
             </Dialog.Body>
-            <Dialog.Footer>
+            <Dialog.Footer flexWrap={{ lgDown: 'wrap' }}>
               <Dialog.ActionTrigger asChild>
                 <Button
                   size="sm"

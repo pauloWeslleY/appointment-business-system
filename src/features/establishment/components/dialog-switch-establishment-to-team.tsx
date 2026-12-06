@@ -26,7 +26,7 @@ const DialogSwitchEstablishmentToTeam = ({
 }: DialogSwitchEstablishmentToTeamProps) => {
   return (
     <Dialog.Root
-      size="sm"
+      size={{ lgDown: 'xs', lg: 'sm' }}
       role="alertdialog"
       motionPreset="slide-in-bottom"
       placement="center"
@@ -41,7 +41,7 @@ const DialogSwitchEstablishmentToTeam = ({
       </Dialog.Trigger>
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
-        <Dialog.Positioner>
+        <Dialog.Positioner px={{ smDown: '3' }}>
           <Dialog.Content css={contentCss}>
             <Dialog.Header>
               <Dialog.Title>Operar com equipe</Dialog.Title>

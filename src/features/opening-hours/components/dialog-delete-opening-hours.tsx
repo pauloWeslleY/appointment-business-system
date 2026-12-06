@@ -33,7 +33,7 @@ const DialogDeleteOpeningHours = ({
 
   return (
     <Dialog.Root
-      size="sm"
+      size={{ lgDown: 'xs', lg: 'sm' }}
       open={open}
       onOpenChange={(e) => onOpen(e.open)}
       role="alertdialog"
@@ -42,7 +42,7 @@ const DialogDeleteOpeningHours = ({
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
-        <Dialog.Positioner>
+        <Dialog.Positioner px={{ smDown: '3' }}>
           <Dialog.Content css={contentCss}>
             <Dialog.Header>
               <Dialog.Title>Excluir horário de funcionamento</Dialog.Title>

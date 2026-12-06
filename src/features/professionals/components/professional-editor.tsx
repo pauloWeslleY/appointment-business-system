@@ -38,7 +38,7 @@ const ProfessionalEditor = ({
           onClose()
         }
       }}
-      size="xl"
+      size={{ smDown: 'full', smToMd: 'sm', mdToLg: 'lg', lg: 'xl' }}
       placement="center"
       motionPreset="slide-in-bottom"
       scrollBehavior="inside"

@@ -35,7 +35,7 @@ const DialogInfoAppointment = ({
 
   return (
     <Dialog.Root
-      size="md"
+      size={{ smDown: 'full', smToLg: 'sm', lg: 'md' }}
       motionPreset="slide-in-bottom"
       placement="center"
       open={open}

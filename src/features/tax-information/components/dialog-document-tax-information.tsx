@@ -58,11 +58,11 @@ const DialogDocumentTaxInformation = ({
       onOpenChange={(e) => handleDialogDocumentTaxInformation(e.open)}
       placement="center"
       motionPreset="slide-in-bottom"
-      size="sm"
+      size={{ lgDown: 'xs', lg: 'sm' }}
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
-        <Dialog.Positioner>
+        <Dialog.Positioner px={{ smDown: '3' }}>
           <Dialog.Content css={contentCss}>
             <Dialog.Header>
               <Dialog.Title>Informações dos Dados Fiscais</Dialog.Title>

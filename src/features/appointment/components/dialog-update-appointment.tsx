@@ -59,7 +59,7 @@ const DialogEditAppointment = ({
       placement="center"
       open={open}
       onOpenChange={(e) => onOpen(e.open)}
-      size="lg"
+      size={{ smDown: 'full', smToMd: 'sm', mdToLg: 'md', lg: 'lg' }}
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />

@@ -30,7 +30,7 @@ const SidebarInfoCustomer = ({
     <Dialog.Root
       placement="center"
       motionPreset="slide-in-bottom"
-      size="lg"
+      size={{ smDown: 'full', smToMd: 'sm', mdToLg: 'md', lg: 'lg' }}
       open={open}
       onOpenChange={(e) => onOpen(e.open)}
     >
