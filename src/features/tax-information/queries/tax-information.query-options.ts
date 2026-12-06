@@ -1,11 +1,14 @@
-import { queryOptions, skipToken } from '@tanstack/react-query'
+import {
+  infiniteQueryOptions,
+  queryOptions,
+  skipToken,
+} from '@tanstack/react-query'
 
 import {
   getLegalEntityDocumentService,
   getLegalEntityItemService,
   getLegalEntityListService,
 } from '../services/tax-information.service'
-import type { QueryParamsListTaxInformationApiType } from '../types/tax-information-api-response.type'
 import { taxInformationQueryKeys } from './tax-information.query-key'
 
 export const taxInformationSummaryQueryOptions = (
@@ -33,15 +36,30 @@ export const taxInformationDocumentQueryOptions = (
 }
 
 export const taxInformationListQueryOptions = (
-  queryParams?: QueryParamsListTaxInformationApiType,
+  organizationId: string | null,
+  userId: string | undefined,
+  limit: number,
 ) => {
-  return queryOptions({
-    queryKey: taxInformationQueryKeys.list({
-      ...queryParams,
-    }),
-    queryFn: () =>
-      getLegalEntityListService({
-        ...queryParams,
-      }),
+  async function fetchLegalEntityList(
+    pageParam: string | null,
+    signal: AbortSignal,
+  ) {
+    return await getLegalEntityListService(
+      {
+        limit,
+        cursor: pageParam ?? undefined,
+      },
+      signal,
+    )
+  }
+
+  return infiniteQueryOptions({
+    queryKey: taxInformationQueryKeys.list(organizationId, userId, limit),
+    queryFn:
+      organizationId && userId
+        ? ({ pageParam, signal }) => fetchLegalEntityList(pageParam, signal)
+        : skipToken,
+    initialPageParam: null as string | null,
+    getNextPageParam: (lastPage) => lastPage.nextCursor,
   })
 }

@@ -52,17 +52,18 @@ const MenuNotifications = ({ establishment }: MenuNotificationsProps) => {
           changeMenuNotificationsOpen(menuOpenChange.open)
         }
       >
-        <Menu.Trigger rounded="full" focusRing="outside">
+        <Menu.Trigger asChild>
           <IconButton
             aria-label="Notifications"
             variant="ghost"
             size="sm"
             rounded="full"
+            focusRing="outside"
           >
             <Icon as={BellIcon} boxSize="5" />
             {hasUnreadAppointmentNotifications && (
               <Float>
-                <Circle size="4" bg="blue.600" color="white" fontSize="xs">
+                <Circle size="4" bg="red.600" color="white" fontSize="xs">
                   {appointmentNotificationsUnreadBadge}
                 </Circle>
               </Float>

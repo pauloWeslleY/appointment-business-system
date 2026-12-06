@@ -17,6 +17,7 @@ import {
   menuItemCss,
 } from '@/theme/styles/global-styles'
 
+import { collectionStatusTaxInformation } from '../helpers/map-tax-information'
 import { useFormUpdateTaxInformation } from '../hooks/use-form-update-tax-information'
 
 interface DialogFormUpdateTaxInformationProps {
@@ -36,7 +37,6 @@ const DialogFormUpdateTaxInformation = ({
     control,
     isPendingUpdateTaxInformation,
     isLoadingTaxInformationSummary,
-    loadSelectStatusTaxtInformationFormSendInvite,
   } = useFormUpdateTaxInformation(onOpen)
 
   return (
@@ -98,9 +98,7 @@ const DialogFormUpdateTaxInformation = ({
                         <Select.Root
                           size="sm"
                           variant="subtle"
-                          collection={
-                            loadSelectStatusTaxtInformationFormSendInvite
-                          }
+                          collection={collectionStatusTaxInformation}
                           value={field.value}
                           onValueChange={({ value }) => field.onChange(value)}
                         >
@@ -116,14 +114,14 @@ const DialogFormUpdateTaxInformation = ({
                           <Portal>
                             <Select.Positioner>
                               <Select.Content css={contentCss}>
-                                {loadSelectStatusTaxtInformationFormSendInvite.items.map(
-                                  (taxInformationType) => (
+                                {collectionStatusTaxInformation.items.map(
+                                  (taxInformation) => (
                                     <Select.Item
-                                      key={taxInformationType.value}
-                                      item={taxInformationType}
+                                      key={taxInformation.value}
+                                      item={taxInformation}
                                       css={menuItemCss}
                                     >
-                                      {taxInformationType.label}
+                                      {taxInformation.label}
                                       <Select.ItemIndicator />
                                     </Select.Item>
                                   ),
@@ -138,6 +136,7 @@ const DialogFormUpdateTaxInformation = ({
                 </SimpleGrid>
               )}
             </Dialog.Body>
+
             <Dialog.Footer flexWrap="wrap" gap="2">
               <Dialog.ActionTrigger asChild>
                 <Button

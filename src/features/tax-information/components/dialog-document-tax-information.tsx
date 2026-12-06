@@ -14,9 +14,14 @@ import { toaster } from '@/components/ui/toaster'
 import { formattedDateAndHours } from '@/shared/utils/formatted-date'
 import { contentCss } from '@/theme/styles/global-styles'
 
+import {
+  mapColorsStatusLegalEntity,
+  mapLabelsStatusLegalEntity,
+} from '../helpers/map-tax-information'
+import { sessionStorageSelectedLegalEntity } from '../helpers/tax-information-session-storage'
 import { taxInformationDocumentQueryOptions } from '../queries/tax-information.query-options'
 import { mapTaxIdType } from '../types/tax-id.type'
-import { mapStatusLegalEntity } from '../types/tax-information-status.type'
+import { type MapStatusLegalEntityType } from '../types/tax-information-status.type'
 
 interface DialogDocumentTaxInformationProps {
   open: boolean
@@ -27,15 +32,12 @@ const DialogDocumentTaxInformation = ({
   open,
   onOpen,
 }: DialogDocumentTaxInformationProps) => {
+  const selectedLegalEntityId = sessionStorageSelectedLegalEntity.get()
   const {
     data: taxInformationDocument,
     error: errorTaxInformationDocument,
     isLoading: isLoadingTaxInformationDocument,
-  } = useQuery(
-    taxInformationDocumentQueryOptions(
-      sessionStorage.getItem('selected_legal_entity_id') ?? '',
-    ),
-  )
+  } = useQuery(taxInformationDocumentQueryOptions(selectedLegalEntityId ?? ''))
 
   const handleDialogDocumentTaxInformation = (open: boolean) => {
     if (errorTaxInformationDocument) {
@@ -61,9 +63,7 @@ const DialogDocumentTaxInformation = ({
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
         <Dialog.Positioner>
-          <Dialog.Content
-            css={contentCss}
-          >
+          <Dialog.Content css={contentCss}>
             <Dialog.Header>
               <Dialog.Title>Informações dos Dados Fiscais</Dialog.Title>
             </Dialog.Header>
@@ -97,9 +97,7 @@ const DialogDocumentTaxInformation = ({
                       },
                       {
                         label: 'Status',
-                        value: mapStatusLegalEntity(
-                          taxInformationDocument.legalEntity.status,
-                        ),
+                        value: taxInformationDocument.legalEntity.status,
                       },
                       {
                         label: 'Criado em',
@@ -123,14 +121,22 @@ const DialogDocumentTaxInformation = ({
                           {legalEntity.label}
                         </DataList.ItemLabel>
                         <DataList.ItemValue>
-                          {typeof legalEntity.value === 'object' ? (
+                          {legalEntity.label === 'Status' ? (
                             <Badge
                               size="sm"
                               variant="subtle"
                               rounded="lg"
-                              colorPalette={legalEntity.value.color}
+                              colorPalette={
+                                mapColorsStatusLegalEntity[
+                                  legalEntity.value as MapStatusLegalEntityType
+                                ]
+                              }
                             >
-                              {legalEntity.value.label}
+                              {
+                                mapLabelsStatusLegalEntity[
+                                  legalEntity.value as MapStatusLegalEntityType
+                                ]
+                              }
                             </Badge>
                           ) : (
                             legalEntity.value

@@ -1,11 +1,20 @@
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
 import { parseAsBoolean, parseAsString, useQueryStates } from 'nuqs'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useTransition } from 'react'
 
+import { useAppSession } from '@/features/authentication/hooks/use-app-session'
+
+import {
+  DIALOG_TABLE_TAX_INFORMATION,
+  type DialogTableTaxInformationType,
+} from '../constants/dialog-table-tax-information.constants'
+import { sessionStorageSelectedLegalEntity } from '../helpers/tax-information-session-storage'
 import { taxInformationListQueryOptions } from '../queries/tax-information.query-options'
+import { useFilterTableTaxInformation } from './use-filter-table-tax-information'
 
 export function useTableLegalEntities() {
+  const [isPendingTableLegalEntities, startTransition] = useTransition()
   const [
     menuOpenTableActionsLegalEntities,
     setMenuOpenTableActionsLegalEntities,
@@ -14,62 +23,93 @@ export function useTableLegalEntities() {
   const [searchParamsTaxInformation, setSearchParamsTaxInformation] =
     useQueryStates(
       {
-        open_dialog_update: parseAsBoolean.withDefault(false),
-        open_dialog_summary: parseAsBoolean.withDefault(false),
-        next_cursor: parseAsString,
+        openDialogUpdate: parseAsBoolean.withDefault(false),
+        openDialogSummary: parseAsBoolean.withDefault(false),
+        nextCursor: parseAsString,
       },
       {
         shallow: true,
+        urlKeys: {
+          openDialogUpdate: DIALOG_TABLE_TAX_INFORMATION.UPDATE,
+          openDialogSummary: DIALOG_TABLE_TAX_INFORMATION.SUMMARY,
+          nextCursor: 'next_cursor',
+        },
       },
     )
-  const { limit, q, status } = useSearch({
-    from: '/_app/_authenticated/_admin/settings/',
-  })
+  const { q } = useSearch({ from: '/_app/_authenticated/_admin/settings/' })
+  const { data: session } = useAppSession()
+  const { filterTaxInformation } = useFilterTableTaxInformation(startTransition)
   const {
-    data: listLegalEntities,
-    error: errorListLegalEntities,
+    data: legalEntityPages,
+    error: errorLegalEntities,
+    isError: isErrorListLegalEntities,
     isLoading: isLoadingListLegalEntities,
-    isFetching: isFetchingListLegalEntities,
-  } = useQuery(
-    taxInformationListQueryOptions({
-      limit,
-      cursor: searchParamsTaxInformation.next_cursor,
-    }),
+    isFetching: isFetchingLegalEntities,
+    isFetchingNextPage: isFetchingNextLegalEntitiesPage,
+    isFetchNextPageError: hasNextLegalEntitiesPageError,
+    hasNextPage: hasMoreLegalEntities,
+    fetchNextPage: fetchNextLegalEntitiesPage,
+  } = useInfiniteQuery(
+    taxInformationListQueryOptions(
+      session?.session?.activeOrganizationId ?? null,
+      session?.user.id,
+      filterTaxInformation.limit,
+    ),
   )
 
   const legalEntitiesTable = useMemo(() => {
-    const query = q?.trim().toLowerCase() ?? ''
-    return (listLegalEntities?.legalEntities || []).filter((legalEntity) => {
-      const nameMatch =
-        !query ||
-        legalEntity.legalName.toLowerCase().includes(query) ||
-        legalEntity.tradeName.toLowerCase().includes(query)
+    const searchTerm = q?.trim().toLowerCase() ?? ''
+    const legalEntities = legalEntityPages?.pages.flatMap(
+      (page) => page.legalEntities,
+    )
 
-      const statusMatch = !status || legalEntity.status === status
-      return nameMatch && statusMatch
+    return (legalEntities ?? []).filter((legalEntity) => {
+      const matchesName =
+        !searchTerm ||
+        legalEntity.legalName.toLowerCase().includes(searchTerm) ||
+        legalEntity.tradeName.toLowerCase().includes(searchTerm)
+
+      const matchesStatuses =
+        filterTaxInformation.status.length === 0 ||
+        filterTaxInformation.status.includes(legalEntity.status)
+
+      return matchesName && matchesStatuses
     })
-  }, [listLegalEntities?.legalEntities, q, status])
+  }, [legalEntityPages, q, filterTaxInformation.status])
 
-  const isNextCursorAvailable = listLegalEntities?.nextCursor || null
-  const disabledNextCursor =
-    !isNextCursorAvailable || isFetchingListLegalEntities
+  const messageErrorLegalEntities = useMemo(() => {
+    if (!legalEntityPages && errorLegalEntities) {
+      return (
+        errorLegalEntities.message ||
+        'Ops, não foi possível carregar as entidades legais'
+      )
+    }
+
+    return 'Não foi possível carregar as entidades legais'
+  }, [legalEntityPages, errorLegalEntities])
+
+  const disabledNextCursor = !hasMoreLegalEntities || isFetchingLegalEntities
 
   function handleOpenDialogTaxInformation(
     open: boolean,
-    dialog: 'open_dialog_summary' | 'open_dialog_update',
+    dialog: DialogTableTaxInformationType,
   ) {
-    setSearchParamsTaxInformation((prev) => ({ ...prev, [dialog]: open }))
+    const dialogKey: Record<DialogTableTaxInformationType, string> = {
+      [DIALOG_TABLE_TAX_INFORMATION.UPDATE]: 'openDialogUpdate',
+      [DIALOG_TABLE_TAX_INFORMATION.SUMMARY]: 'openDialogSummary',
+    }
+    const dialogSelected = dialogKey[dialog]
+    setSearchParamsTaxInformation((prev) => ({
+      ...prev,
+      [dialogSelected]: open,
+    }))
   }
 
   function handleNextCursorTaxInformation() {
-    if (!isNextCursorAvailable) {
+    if (disabledNextCursor) {
       return
     }
-
-    setSearchParamsTaxInformation((prev) => ({
-      ...prev,
-      next_cursor: isNextCursorAvailable,
-    }))
+    void fetchNextLegalEntitiesPage({ cancelRefetch: false })
   }
 
   function handleMenuOpenTableActionsLegalEntities(
@@ -78,7 +118,7 @@ export function useTableLegalEntities() {
   ) {
     setAnchorElement(event.currentTarget)
     setMenuOpenTableActionsLegalEntities(true)
-    sessionStorage.setItem('selected_legal_entity_id', id)
+    sessionStorageSelectedLegalEntity.set(id)
   }
 
   function handleMenuTableActionsLegalEntities(open: boolean) {
@@ -86,10 +126,10 @@ export function useTableLegalEntities() {
 
     if (
       !open &&
-      !searchParamsTaxInformation.open_dialog_summary &&
-      !searchParamsTaxInformation.open_dialog_update
+      !searchParamsTaxInformation.openDialogSummary &&
+      !searchParamsTaxInformation.openDialogUpdate
     ) {
-      sessionStorage.removeItem('selected_legal_entity_id')
+      sessionStorageSelectedLegalEntity.remove()
       return
     }
   }
@@ -97,12 +137,17 @@ export function useTableLegalEntities() {
   return {
     anchorElement,
     disabledNextCursor,
-    listLegalEntities,
     legalEntitiesTable,
+    isErrorListLegalEntities,
     isLoadingListLegalEntities,
+    isPendingTableLegalEntities,
+    isFetchingNextLegalEntitiesPage,
+    hasNextLegalEntitiesPageError,
+    hasMoreLegalEntities,
     searchParamsTaxInformation,
-    errorListLegalEntities,
+    messageErrorLegalEntities,
     menuOpenTableActionsLegalEntities,
+    startTransition,
     handleNextCursorTaxInformation,
     handleOpenDialogTaxInformation,
     handleMenuTableActionsLegalEntities,

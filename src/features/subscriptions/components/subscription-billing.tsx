@@ -17,10 +17,11 @@ export function SubscriptionBilling() {
     handleSubmitBillingChange,
   } = useSubscriptionBilling()
   const { subscriptions } = usePermissions([RESOURCES.SUBSCRIPTION])
+  const isSubscriptionBilling = canStartCheckout || canScheduleBillingInterval
 
   return (
     <>
-      {(canStartCheckout || canScheduleBillingInterval) && (
+      {isSubscriptionBilling && (
         <SubscriptionSection>
           <Heading size="lg">
             {canStartCheckout

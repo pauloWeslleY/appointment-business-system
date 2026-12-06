@@ -1,4 +1,4 @@
-import { Alert, Button, Card, chakra, Stack } from '@chakra-ui/react'
+import { Alert, Button, Card, chakra, HStack, Stack } from '@chakra-ui/react'
 
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
@@ -8,11 +8,13 @@ import { useFormCreateOpeningHours } from '../hooks/use-form-create-opening-hour
 interface FormCreateOpeningHoursPageProps {
   establishmentId?: string
   onSaved?: () => void
+  onSkip?: () => void
 }
 
 const FormCreateOpeningHoursPage = ({
   establishmentId,
   onSaved,
+  onSkip,
 }: FormCreateOpeningHoursPageProps) => {
   const {
     formCreateOpeningHours,
@@ -44,16 +46,28 @@ const FormCreateOpeningHoursPage = ({
             <FormOpeningHoursFields form={formCreateOpeningHours} />
           </chakra.fieldset>
 
-          <Button
-            type="submit"
-            size="sm"
-            rounded="lg"
-            alignSelf="end"
-            colorPalette="brand"
-            loading={isPendingCreateOpeningHours}
-          >
-            Cadastrar horário de funcionamento
-          </Button>
+          <HStack justify="flex-end" gap="2">
+            {onSkip && (
+              <Button
+                size="sm"
+                rounded="lg"
+                colorPalette="red"
+                variant="ghost"
+                onClick={onSkip}
+              >
+                Continuar depois
+              </Button>
+            )}
+            <Button
+              type="submit"
+              size="sm"
+              rounded="lg"
+              colorPalette="brand"
+              loading={isPendingCreateOpeningHours}
+            >
+              Cadastrar horário de funcionamento
+            </Button>
+          </HStack>
         </Stack>
       </chakra.form>
 

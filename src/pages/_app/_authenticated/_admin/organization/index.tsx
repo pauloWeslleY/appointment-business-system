@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Building2, PlusIcon, UserSquare2 } from 'lucide-react'
 
 import Header from '@/components/layout/header'
-import PageLoader from '@/components/page-loader'
+import Loader from '@/components/loader'
 import { validateEnsureOrganizationExists } from '@/features/authentication/validations/validate-organization-exists'
 import CardOrganizationProfileSummary from '@/features/organization-profile/components/card-organization-profile-stats'
 import SummaryOrganizationProfile from '@/features/organization-profile/components/summary-organization-profile'
@@ -22,7 +22,7 @@ import { validateRoutePermission } from '@/shared/validations/validate-route-per
 export const Route = createFileRoute(
   '/_app/_authenticated/_admin/organization/',
 )({
-  pendingComponent: PageLoader,
+  pendingComponent: Loader,
   beforeLoad: async ({ context }) => {
     validateRoutePermission(context.memberContext, {
       resource: RESOURCES.ORGANIZATION_PROFILE,

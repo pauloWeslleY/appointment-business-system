@@ -1,17 +1,14 @@
 import { For, Steps } from '@chakra-ui/react'
 
+import { useOnboardingCurrentStep } from '../hooks/use-onboarding-current-step'
 import {
   ONBOARDING_GUIDED_STEPS,
   onboardingStepTitle,
 } from '../types/onboarding-step.type'
 
-interface OnboardingStepsProgressProps {
-  currentOnboardingStepIndex: number
-}
+const OnboardingStepsProgress = () => {
+  const { currentOnboardingStepIndex } = useOnboardingCurrentStep()
 
-const OnboardingStepsProgress = ({
-  currentOnboardingStepIndex,
-}: OnboardingStepsProgressProps) => {
   return (
     <Steps.Root
       step={currentOnboardingStepIndex}

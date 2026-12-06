@@ -8,7 +8,20 @@ import {
 } from '@/theme/styles/global-styles'
 
 import { useSubscriptionSelect } from '../hooks/use-subscription-select'
-import type { SubscriptionSelectProps } from '../types/subscription-select.type'
+
+interface SubscriptionSelectItem {
+  value: string
+  label: string
+}
+
+interface SubscriptionSelectProps {
+  id: string
+  label: string
+  value: string
+  items: SubscriptionSelectItem[]
+  disabled?: boolean
+  onChange: (value: string) => void
+}
 
 export function SubscriptionSelect({
   id,

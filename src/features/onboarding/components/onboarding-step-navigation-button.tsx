@@ -1,20 +1,12 @@
 import { Button } from '@chakra-ui/react'
 import { Link } from '@tanstack/react-router'
 
-import {
-  type OnboardingGuidedStepType,
-  OnboardingStep,
-} from '../types/onboarding-step.type'
+import { useOnboardingCurrentStep } from '../hooks/use-onboarding-current-step'
+import { OnboardingStep } from '../types/onboarding-step.type'
 
-interface OnboardingStepNavigationButtonProps {
-  currentOnboardingStep: OnboardingGuidedStepType
-  onboardingEstablishmentSlug?: string
-}
-
-const OnboardingStepNavigationButton = ({
-  currentOnboardingStep,
-  onboardingEstablishmentSlug,
-}: OnboardingStepNavigationButtonProps) => {
+const OnboardingStepNavigationButton = () => {
+  const { currentOnboardingStep, onboardingEstablishmentSlug } =
+    useOnboardingCurrentStep()
   const isOrganizationStep =
     currentOnboardingStep === OnboardingStep.ORGANIZATION ||
     currentOnboardingStep === OnboardingStep.ACTIVATE_ORGANIZATION

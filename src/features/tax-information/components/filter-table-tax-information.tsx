@@ -1,4 +1,4 @@
-import { Flex, Portal, Select } from '@chakra-ui/react'
+import { Box, Flex, Portal, Select } from '@chakra-ui/react'
 import type { ReactNode } from 'react'
 
 import SearchPage from '@/components/search-page'
@@ -10,18 +10,31 @@ import {
 } from '@/theme/styles/global-styles'
 
 import {
-  loadCollectionPageSizesTaxInformation,
-  loadCollectionStatusTaxInformation,
+  collectionStatusTaxInformation,
+  mapColorsStatusLegalEntity,
+} from '../helpers/map-tax-information'
+import {
+  collectionLimitTaxInformation,
   useFilterTableTaxInformation,
 } from '../hooks/use-filter-table-tax-information'
+import type { LegalEntityStatus } from '../types/tax-information-status.type'
 
-const FilterTableTaxInformation = ({ children }: { children?: ReactNode }) => {
+interface FilterTableTaxInformationProps {
+  children?: ReactNode
+  startTransition: React.TransitionStartFunction
+}
+
+const FilterTableTaxInformation = ({
+  children,
+  startTransition,
+}: FilterTableTaxInformationProps) => {
   const {
-    filterTaxInformation,
+    limitTaxInformation,
+    statusTaxInformation,
     onChangeLimitTaxInformation,
     onChangeStatusTaxInformation,
     clearSelectTaxInformation,
-  } = useFilterTableTaxInformation()
+  } = useFilterTableTaxInformation(startTransition)
 
   return (
     <Flex align="center" gap="2" flexWrap="wrap">
@@ -31,11 +44,14 @@ const FilterTableTaxInformation = ({ children }: { children?: ReactNode }) => {
         colorPalette={colorDefaultTheme}
         variant="subtle"
         size="sm"
-        collection={loadCollectionPageSizesTaxInformation}
-        w={{ base: 'full', md: '250px' }}
+        collection={collectionLimitTaxInformation}
+        w={{
+          base: 'full',
+          md: '250px',
+        }}
         minW="0"
         maxW="full"
-        value={[filterTaxInformation.limit.toString()]}
+        value={[limitTaxInformation.toString()]}
         onValueChange={(e) => onChangeLimitTaxInformation(e.value)}
       >
         <Select.HiddenSelect />
@@ -53,7 +69,7 @@ const FilterTableTaxInformation = ({ children }: { children?: ReactNode }) => {
         <Portal>
           <Select.Positioner>
             <Select.Content css={contentCss}>
-              {loadCollectionPageSizesTaxInformation.items.map((pageSize) => (
+              {collectionLimitTaxInformation.items.map((pageSize) => (
                 <Select.Item
                   key={pageSize.value}
                   item={pageSize}
@@ -72,11 +88,12 @@ const FilterTableTaxInformation = ({ children }: { children?: ReactNode }) => {
         colorPalette={colorDefaultTheme}
         variant="subtle"
         size="sm"
-        collection={loadCollectionStatusTaxInformation}
+        collection={collectionStatusTaxInformation}
         w={{ base: 'full', md: '250px' }}
         minW="0"
         maxW="full"
-        value={filterTaxInformation.status.map(String)}
+        multiple
+        value={statusTaxInformation.map(String)}
         onValueChange={(e) => onChangeStatusTaxInformation(e.value)}
       >
         <Select.HiddenSelect />
@@ -94,13 +111,14 @@ const FilterTableTaxInformation = ({ children }: { children?: ReactNode }) => {
         <Portal>
           <Select.Positioner>
             <Select.Content css={contentCss}>
-              {loadCollectionStatusTaxInformation.items.map((pageSize) => (
-                <Select.Item
-                  key={pageSize.value}
-                  item={pageSize}
-                  {...menuItemCss}
-                >
-                  <Select.ItemText>{pageSize.label}</Select.ItemText>
+              {collectionStatusTaxInformation.items.map((status) => (
+                <Select.Item key={status.value} item={status} {...menuItemCss}>
+                  <Box
+                    boxSize="4"
+                    rounded="sm"
+                    bg={bgcolorStatusLegalEntity(status.value)}
+                  />
+                  <Select.ItemText>{status.label}</Select.ItemText>
                   <Select.ItemIndicator />
                 </Select.Item>
               ))}
@@ -112,6 +130,11 @@ const FilterTableTaxInformation = ({ children }: { children?: ReactNode }) => {
       {children}
     </Flex>
   )
+}
+
+function bgcolorStatusLegalEntity(status: string) {
+  const bgColor = mapColorsStatusLegalEntity[status as LegalEntityStatus]
+  return `${bgColor}.500`
 }
 
 export default FilterTableTaxInformation

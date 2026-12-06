@@ -31,7 +31,9 @@ const formDefaultValues =
   })
 
 export function useFormCreateOrganizationProfile() {
-  const organizationSelection = useMutation(memberMutationOptions.create())
+  const { mutate: selectActiveOrganization } = useMutation(
+    memberMutationOptions.create(),
+  )
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const {
@@ -116,7 +118,7 @@ export function useFormCreateOrganizationProfile() {
         idempotencyKey: key,
       },
       {
-        onSuccess: async (organizationProfile) => {
+        onSuccess: (organizationProfile) => {
           idempotencyKeyStorage.deleteKey()
           reset(data)
 
@@ -125,19 +127,20 @@ export function useFormCreateOrganizationProfile() {
             return
           }
 
-          try {
-            await organizationSelection.mutateAsync({
-              organizationId: organizationProfile.organization.id,
-            })
-            navigate({ to: '/organization', replace: true })
-          } catch (error) {
-            toaster.error({
-              title: 'Ops! Não foi possível ativar a organização.',
-              description: (error as Error).message,
-            })
-
-            return
-          }
+          selectActiveOrganization(
+            { organizationId: organizationProfile.organization.id },
+            {
+              onSuccess: () => {
+                navigate({ to: '/onboarding', replace: true })
+              },
+              onError: (selectActiveOrganizationError) => {
+                toaster.error({
+                  title: 'Ops! Não foi possível ativar a organização.',
+                  description: selectActiveOrganizationError.message,
+                })
+              },
+            },
+          )
         },
         onError: (error) => {
           setError('root', { type: 'manual', message: error.message })

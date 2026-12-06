@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 
 import OnboardingCurrentStepCard from '../components/onboarding-current-step-card'
 import OnboardingStepsProgress from '../components/onboarding-steps-progress'
-import { useOnboardingPage } from '../hooks/use-onboarding-page'
+import { useOnboarding } from '../hooks/use-onboarding'
 
 const OnboardingGuidePage = () => {
   const {
@@ -12,14 +12,7 @@ const OnboardingGuidePage = () => {
     isOnboardingApplicable,
     isOnboardingCompleted,
     retryOnboarding,
-    onboardingEstablishmentSlug,
-    currentOnboardingStep,
-    currentOnboardingStepIndex,
-    canCompleteOnboarding,
-    isFinishStep,
-    isPendingCompleteOnboarding,
-    confirmCompleteOnboarding,
-  } = useOnboardingPage()
+  } = useOnboarding()
 
   if (isLoadingOnboarding) {
     return (
@@ -85,20 +78,8 @@ const OnboardingGuidePage = () => {
 
   return (
     <Stack gap={{ base: '4', lg: '6' }}>
-      <OnboardingStepsProgress
-        currentOnboardingStepIndex={currentOnboardingStepIndex}
-      />
-
-      {currentOnboardingStep && (
-        <OnboardingCurrentStepCard
-          currentOnboardingStep={currentOnboardingStep}
-          onboardingEstablishmentSlug={onboardingEstablishmentSlug}
-          canCompleteOnboarding={canCompleteOnboarding}
-          isFinishStep={isFinishStep}
-          isPendingCompleteOnboarding={isPendingCompleteOnboarding}
-          onConfirmCompleteOnboarding={confirmCompleteOnboarding}
-        />
-      )}
+      <OnboardingStepsProgress />
+      <OnboardingCurrentStepCard />
     </Stack>
   )
 }

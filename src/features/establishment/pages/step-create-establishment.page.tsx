@@ -2,6 +2,7 @@ import { Alert, Button, ButtonGroup, Flex, For, Steps } from '@chakra-ui/react'
 import { Link } from '@tanstack/react-router'
 
 import EstablishmentAddressStepPage from '@/features/address/pages/establishment-address-step.page'
+import { useOnboarding } from '@/features/onboarding/hooks/use-onboarding'
 import FormCreateOpeningHoursPage from '@/features/opening-hours/pages/form-create-opening-hours.page'
 
 import StepSummaryCreateEstablishmentSuccess from '../components/step-summary-create-establishment-success'
@@ -22,6 +23,7 @@ const StepCreateEstablishmentPage = () => {
     onChangeStepCreateEstablishment,
     nextStepCreateEstablishment,
   } = useStepCreateEstablishment()
+  const { isOnboardingPending } = useOnboarding()
 
   function handleClearSessionEstablishment() {
     storageEstablishment.delete()
@@ -72,6 +74,7 @@ const StepCreateEstablishmentPage = () => {
         <FormCreateOpeningHoursPage
           establishmentId={establishment?.id}
           onSaved={nextStepCreateEstablishment}
+          onSkip={nextStepCreateEstablishment}
         />
       </Steps.Content>
 
@@ -123,6 +126,17 @@ const StepCreateEstablishmentPage = () => {
               >
                 Editar estabelecimento
               </Link>
+            </Button>
+          )}
+
+          {isOnboardingPending && (
+            <Button
+              asChild
+              rounded="lg"
+              colorPalette="brand"
+              onClick={handleClearSessionEstablishment}
+            >
+              <Link to="/onboarding">Continuar configuração inicial</Link>
             </Button>
           )}
         </Flex>

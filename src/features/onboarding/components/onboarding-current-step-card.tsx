@@ -2,8 +2,9 @@ import { Button, Card, Flex, Text } from '@chakra-ui/react'
 
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
+import { useOnboardingCompletion } from '../hooks/use-onboarding-completion'
+import { useOnboardingCurrentStep } from '../hooks/use-onboarding-current-step'
 import {
-  type OnboardingGuidedStepType,
   OnboardingStep,
   onboardingStepDescription,
   onboardingStepTitle,
@@ -11,23 +12,19 @@ import {
 import OnboardingStaffingModeOptions from './onboarding-staffing-mode-options'
 import OnboardingStepNavigationButton from './onboarding-step-navigation-button'
 
-interface OnboardingCurrentStepCardProps {
-  currentOnboardingStep: OnboardingGuidedStepType
-  onboardingEstablishmentSlug?: string
-  canCompleteOnboarding: boolean
-  isFinishStep: boolean
-  isPendingCompleteOnboarding: boolean
-  onConfirmCompleteOnboarding: () => void
-}
+const OnboardingCurrentStepCard = () => {
+  const { currentOnboardingStep } = useOnboardingCurrentStep()
+  const {
+    canCompleteOnboarding,
+    isFinishStep,
+    isPendingCompleteOnboarding,
+    confirmCompleteOnboarding,
+  } = useOnboardingCompletion()
 
-const OnboardingCurrentStepCard = ({
-  currentOnboardingStep,
-  onboardingEstablishmentSlug,
-  canCompleteOnboarding,
-  isFinishStep,
-  isPendingCompleteOnboarding,
-  onConfirmCompleteOnboarding,
-}: OnboardingCurrentStepCardProps) => {
+  if (!currentOnboardingStep) {
+    return null
+  }
+
   const isStaffingModeStep =
     currentOnboardingStep === OnboardingStep.STAFFING_MODE
 
@@ -51,16 +48,13 @@ const OnboardingCurrentStepCard = ({
               colorPalette="brand"
               variant={isFinishStep ? 'solid' : 'outline'}
               loading={isPendingCompleteOnboarding}
-              onClick={onConfirmCompleteOnboarding}
+              onClick={confirmCompleteOnboarding}
             >
               {isFinishStep ? 'Concluir configuração' : 'Pular e concluir'}
             </Button>
           )}
 
-          <OnboardingStepNavigationButton
-            currentOnboardingStep={currentOnboardingStep}
-            onboardingEstablishmentSlug={onboardingEstablishmentSlug}
-          />
+          <OnboardingStepNavigationButton />
         </Flex>
       </Card.Body>
     </Card.Root>

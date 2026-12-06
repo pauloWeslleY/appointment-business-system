@@ -1,6 +1,7 @@
 import { mutationOptions } from '@tanstack/react-query'
 
 import { memberQueryKey } from '@/features/members/queries/member.query-key'
+import { onboardingQueryKeys } from '@/features/onboarding/queries/onboarding.query-key'
 import { professionalsQueryKeys } from '@/features/professionals/queries/professionals.query-key'
 
 import {
@@ -23,6 +24,9 @@ export const establishmentMutationOptions = {
           }),
           context.client.invalidateQueries({
             queryKey: memberQueryKey.context(),
+          }),
+          context.client.invalidateQueries({
+            queryKey: onboardingQueryKeys.all,
           }),
         ])
       },

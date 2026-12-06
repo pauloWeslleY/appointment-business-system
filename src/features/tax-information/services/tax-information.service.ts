@@ -60,12 +60,14 @@ export const updateTaxInformationService = async (
 ): Promise<UpdateTaxInformationApiResponseType> => {
   const { api, validate } =
     httpDependencies<UpdateTaxInformationApiResponseType>()
+  const bodyUpdateTaxInformation = UpdateTaxInformationApiRequestSchema.omit({
+    legalEntityId: true,
+  })
+
   const response = await api.request({
     url: `/admin/legal-entities/${data.legalEntityId}`,
     method: HttpMethod.PATCH,
-    body: UpdateTaxInformationApiRequestSchema.omit({
-      legalEntityId: true,
-    }).parse({
+    body: bodyUpdateTaxInformation.parse({
       tradeName: data.tradeName,
       legalName: data.legalName,
       status: data.status,
@@ -85,12 +87,14 @@ export const updateTaxInformationService = async (
 
 export const getLegalEntityListService = async (
   queryString: QueryParamsListTaxInformationApiType,
+  signal?: AbortSignal,
 ): Promise<LegalEntityListApiResponseType> => {
   const { api, validate } = httpDependencies<LegalEntityListApiResponseType>()
   const response = await api.request({
     url: '/admin/legal-entities',
     method: HttpMethod.GET,
     params: QueryParamsListTaxInformationApiSchema.parse(queryString),
+    signal,
   })
 
   const validatedResponse = LegalEntityListApiResponseSchema.safeParse(
