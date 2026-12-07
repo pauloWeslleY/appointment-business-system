@@ -41,6 +41,7 @@ export interface PasswordVisibilityProps {
 export interface PasswordInputProps
   extends InputProps, PasswordVisibilityProps {
   rootProps?: GroupProps
+  endAdornment?: React.ReactNode
 }
 
 export const PasswordInput = React.forwardRef<
@@ -49,6 +50,7 @@ export const PasswordInput = React.forwardRef<
 >(function PasswordInput(props, ref) {
   const {
     rootProps,
+    endAdornment,
     defaultVisible,
     visible: visibleProp,
     onVisibleChange,
@@ -64,21 +66,33 @@ export const PasswordInput = React.forwardRef<
 
   const inputRef = React.useRef<HTMLInputElement>(null)
 
+  const visibilityTrigger = (
+    <VisibilityTrigger
+      disabled={rest.disabled}
+      onPointerDown={(e) => {
+        if (rest.disabled) return
+        if (e.button !== 0) return
+        e.preventDefault()
+        setVisible(!visible)
+      }}
+    >
+      {visible ? visibilityIcon.off : visibilityIcon.on}
+    </VisibilityTrigger>
+  )
+
   return (
     <InputGroup
       endElement={
-        <VisibilityTrigger
-          disabled={rest.disabled}
-          onPointerDown={(e) => {
-            if (rest.disabled) return
-            if (e.button !== 0) return
-            e.preventDefault()
-            setVisible(!visible)
-          }}
-        >
-          {visible ? visibilityIcon.off : visibilityIcon.on}
-        </VisibilityTrigger>
+        endAdornment ? (
+          <HStack gap="1">
+            {endAdornment}
+            {visibilityTrigger}
+          </HStack>
+        ) : (
+          visibilityTrigger
+        )
       }
+      endOffset={endAdornment ? '-1.5rem' : undefined}
       {...rootProps}
     >
       <Input

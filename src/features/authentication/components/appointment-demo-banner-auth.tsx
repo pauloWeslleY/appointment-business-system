@@ -12,7 +12,6 @@ const AppointmentDemoBannerAuth = () => {
       p="4"
       spaceY="4"
       rounded="2xl"
-      shadow="shape"
       borderWidth="1px"
       borderColor={{
         _light: 'slate.500/20',
@@ -20,7 +19,7 @@ const AppointmentDemoBannerAuth = () => {
       }}
       bg={{
         _light: 'whiteAlpha.900',
-        _dark: 'slate.700',
+        _dark: 'primary.600',
       }}
     >
       <HStack justify="space-between" w="full">
@@ -30,7 +29,7 @@ const AppointmentDemoBannerAuth = () => {
             fontSize="sm"
             lineHeight="short"
             letterSpacing="wider"
-            color={{ _light: 'gray.500', _dark: 'gray.300' }}
+            color={{ _light: 'gray.500', _dark: 'gray.400' }}
           >
             Hoje • quinta, 19 nov
           </Text>
@@ -39,7 +38,7 @@ const AppointmentDemoBannerAuth = () => {
             fontSize="lg"
             lineHeight="short"
             letterSpacing="wider"
-            color="gray.fg"
+            color={{ _light: 'slate.800', _dark: 'slate.200' }}
           >
             Próximos atendimentos
           </Text>
@@ -99,7 +98,7 @@ const AppointmentDemoBannerAuth = () => {
                 >
                   {item.appointmentTime}
                 </Text>
-                <Text color={{ _light: 'gray.600', _dark: 'gray.300' }}>
+                <Text color={{ _light: 'sea.600', _dark: 'sea.300' }}>
                   {item.service}
                 </Text>
               </Flex>

@@ -101,7 +101,12 @@ const FormLoginPage = () => {
             size="sm"
             px="0"
             transition="colors"
-            _hover={{ color: 'colorPalette.500' }}
+            _hover={{
+              color: {
+                _light: 'sea.600',
+                _dark: 'sea.300',
+              },
+            }}
           >
             <Link to="/forgot-password">Esqueçeu sua senha?</Link>
           </Button>
@@ -111,7 +116,6 @@ const FormLoginPage = () => {
           type="submit"
           w="full"
           rounded="lg"
-          variant="surface"
           loading={isSubmitting}
           loadingText="Processando..."
           colorPalette="brand"
@@ -148,30 +152,6 @@ const FormLoginPage = () => {
           </Button>
         </Stack>
 
-        <HStack
-          align="baseline"
-          flexWrap="wrap"
-          justify="flex-start"
-          alignSelf="flex-start"
-          gap="1"
-          fontSize="sm"
-        >
-          <Text>Ainda não tem uma conta?</Text>
-          <Button
-            rounded="lg"
-            asChild
-            variant="plain"
-            size="sm"
-            px="0"
-            transition="colors"
-            color={{ _light: 'sea.600', _dark: 'sea.400' }}
-            _hover={{ color: { _light: 'sea.900', _dark: 'sea.700' } }}
-          >
-            <Link to="/register" params={{ step: '0' }}>
-              Cadastre-se agora
-            </Link>
-          </Button>
-        </HStack>
         <LegalDocumentsReference />
       </VStack>
 

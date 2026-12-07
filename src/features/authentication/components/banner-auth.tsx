@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  defineStyle,
   Flex,
   For,
   HStack,
@@ -8,6 +9,7 @@ import {
   Stack,
   type StackProps,
   Text,
+  Timeline,
 } from '@chakra-ui/react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeftIcon } from 'lucide-react'
@@ -15,8 +17,14 @@ import { ArrowLeftIcon } from 'lucide-react'
 import { getLandingHref } from '@/shared/config/site-domains'
 
 import AppointmentDemoBannerAuth from './appointment-demo-banner-auth'
-import { GeometricBackground } from './geometric-background'
 import ItemContentAuthLayout from './item-content-auth-layout'
+
+const colorTextCss = defineStyle({
+  color: {
+    _light: 'navy.800',
+    _dark: 'sea.100',
+  },
+})
 
 const BannerAuth = (props: StackProps) => {
   const landingHref = getLandingHref()
@@ -42,23 +50,26 @@ const BannerAuth = (props: StackProps) => {
       minH="2xl"
       overflow="hidden"
     >
-      <GeometricBackground zIndex="-1" />
-
       {/* Logo and system name */}
       <HStack justify="flex-end" w="full">
         <Button
           asChild
           variant="plain"
           size="xs"
+          rounded="xl"
           transition="all 0.2s ease-in-out"
+          bg={{
+            _light: 'slate.300/40',
+            _dark: 'navy.900/20',
+          }}
           color={{
             _light: 'navy.700',
-            _dark: 'navy.100',
+            _dark: 'slate.200',
           }}
           _hover={{
             color: {
-              _light: 'navy.900',
-              _dark: 'navy.500',
+              _light: 'navy.500',
+              _dark: 'sea.500',
             },
           }}
           className="group"
@@ -75,12 +86,12 @@ const BannerAuth = (props: StackProps) => {
 
       {/* Main content: heading, description, and features list */}
       <Flex
+        flexDir="column"
+        justify="space-between"
         h={{
           base: 'auto',
           xl: 'full',
         }}
-        flexDir="column"
-        justify="space-between"
       >
         <Box spaceY="4" maxW="xl">
           <Text
@@ -93,14 +104,14 @@ const BannerAuth = (props: StackProps) => {
             fontFamily="heading"
             lineHeight="shorter"
             letterSpacing="short"
-            color="navy.700"
+            {...colorTextCss}
           >
             Sua agenda, seus clientes e seu negócio{' '}
             <Text
               as="span"
               color={{
                 _light: 'sea.800',
-                _dark: 'sea.100',
+                _dark: 'sea.600',
               }}
             >
               em um só lugar.
@@ -112,25 +123,14 @@ const BannerAuth = (props: StackProps) => {
             fontSize="lg"
             lineHeight="short"
             letterSpacing="wider"
-            color="navy.700"
+            {...colorTextCss}
           >
             Organize horários, clientes e serviços com facilidade e faça o seu
             negócio crescer.
           </Text>
         </Box>
 
-        <AppointmentDemoBannerAuth />
-
-        <Box
-          w="full"
-          display="grid"
-          gridTemplateColumns="repeat(auto-fit, minmax(min(300px, 100%), 1fr))"
-          alignSelf="flex-end"
-          gap={{
-            base: '2',
-            '2xl': '6',
-          }}
-        >
+        <Timeline.Root placeSelf="center" size="xl">
           <For
             each={[
               {
@@ -153,7 +153,9 @@ const BannerAuth = (props: StackProps) => {
               <ItemContentAuthLayout key={index} index={index} item={item} />
             )}
           </For>
-        </Box>
+        </Timeline.Root>
+
+        <AppointmentDemoBannerAuth />
       </Flex>
     </Stack>
   )

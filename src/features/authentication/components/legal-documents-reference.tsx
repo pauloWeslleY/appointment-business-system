@@ -1,6 +1,6 @@
 import { Link, Text } from '@chakra-ui/react'
 
-export default function LegalDocumentsReference() {
+const LegalDocumentsReference = () => {
   return (
     <Text
       fontSize="xs"
@@ -31,3 +31,5 @@ export default function LegalDocumentsReference() {
     </Text>
   )
 }
+
+export default LegalDocumentsReference

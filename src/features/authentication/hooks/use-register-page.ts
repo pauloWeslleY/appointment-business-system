@@ -7,6 +7,7 @@ import { toaster } from '@/components/ui/toaster'
 import { authClient } from '@/lib/auth'
 import { getCookie } from '@/shared/cache/cookie'
 import { mapErrorsLabel } from '@/shared/constants/map-errors-label'
+import { getPasswordStrength } from '@/shared/helpers/verify-password'
 
 import { RegisterFormSchema } from '../schemas/register-form.schema'
 import type { AuthModel } from '../types/authentication.model'
@@ -30,6 +31,10 @@ export function useRegisterPage() {
     },
   })
   const password = useWatch({ name: 'password', control })
+  const passwordForRequirements = password.trim()
+  const passwordStrength = getPasswordStrength(passwordForRequirements)
+  const isRegistrationPasswordValid =
+    RegisterFormSchema.shape.password.safeParse(password).success
   const redirectTo = getCookie('redirectTo')
   const hasRedirectTo = Boolean(redirectTo)
 
@@ -74,7 +79,9 @@ export function useRegisterPage() {
   }
 
   return {
-    password,
+    passwordForRequirements,
+    passwordStrength,
+    isRegistrationPasswordValid,
     errors,
     isSubmitting,
     hasRedirectTo,

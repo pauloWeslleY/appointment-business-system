@@ -2,7 +2,7 @@ import { Box, type BoxProps, For } from '@chakra-ui/react'
 
 import { SHAPES } from '../constants/geometrics-form'
 
-export function GeometricBackground(props: BoxProps) {
+const GeometricBackground = (props: BoxProps) => {
   return (
     <Box
       position="absolute"
@@ -20,3 +20,5 @@ export function GeometricBackground(props: BoxProps) {
     </Box>
   )
 }
+
+export default GeometricBackground
