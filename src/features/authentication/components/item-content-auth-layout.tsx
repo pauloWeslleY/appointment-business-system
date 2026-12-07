@@ -19,23 +19,23 @@ interface ItemContentIconProps {
 const iconsSummary: Record<string, ItemContentIconProps> = {
   '0': {
     icon: CalendarCheck,
-    bg: { base: 'green.200', _dark: 'green.900/20' },
-    color: { base: 'green.700', _dark: 'green.300' },
+    bg: { _light: 'green.200', _dark: 'green.900/20' },
+    color: { _light: 'green.700', _dark: 'green.300' },
   },
   '1': {
     icon: Users,
-    bg: { base: 'blue.200', _dark: 'blue.900/20' },
-    color: { base: 'blue.700', _dark: 'blue.300' },
+    bg: { _light: 'blue.200', _dark: 'blue.900/20' },
+    color: { _light: 'blue.700', _dark: 'blue.300' },
   },
   '2': {
     icon: BuildingComplex,
-    bg: { base: 'purple.200', _dark: 'purple.900/20' },
-    color: { base: 'purple.700', _dark: 'purple.300' },
+    bg: { _light: 'purple.200', _dark: 'purple.900/20' },
+    color: { _light: 'purple.700', _dark: 'purple.300' },
   },
 } as const
 
 const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
-  const icon = iconsSummary[index.toString()]
+  const { bg, color, icon: IconComponent } = iconsSummary[String(index)]
 
   return (
     <Flex
@@ -47,20 +47,26 @@ const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
       rounded="2xl"
       shadow="shape"
       borderWidth="1px"
-      borderColor={{ base: 'slate.500/20', _dark: 'slate.200/10' }}
-      bg={{ base: 'whiteAlpha.300', _dark: 'slate.700/60' }}
+      borderColor={{
+        _light: 'slate.500/20',
+        _dark: 'slate.200/10',
+      }}
+      bg={{
+        _light: 'whiteAlpha.600',
+        _dark: 'slate.800/80',
+      }}
     >
       <Flex
         align="center"
         justify="center"
         rounded="full"
-        bg={icon.bg}
+        bg={bg}
         boxSize="10"
         fontSize="sm"
         fontWeight="light"
         p="2"
       >
-        {icon && <Icon as={icon.icon} color={icon.color} />}
+        <Icon as={IconComponent} color={color} />
       </Flex>
 
       <Box spaceY="1">
@@ -68,7 +74,7 @@ const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
           fontWeight="semibold"
           fontSize="lg"
           lineHeight="short"
-          color={{ base: 'slate.950', _dark: 'sea.200' }}
+          color={{ _light: 'slate.950', _dark: 'sea.200' }}
         >
           {item.title}
         </Text>
@@ -77,7 +83,7 @@ const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
           fontSize="sm"
           lineHeight="short"
           letterSpacing="wider"
-          color={{ base: 'blackAlpha.700', _dark: 'slate.300' }}
+          color={{ _light: 'blackAlpha.700', _dark: 'slate.300' }}
         >
           {item.description}
         </Text>

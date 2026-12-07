@@ -1,12 +1,10 @@
 import {
   Alert,
-  Box,
   Button,
   chakra,
   Flex,
   HStack,
   Icon,
-  Stack,
   Text,
   VStack,
 } from '@chakra-ui/react'
@@ -14,13 +12,12 @@ import { Link } from '@tanstack/react-router'
 import { LogIn } from 'lucide-react'
 
 import InputField from '@/components/input-field'
-import Logotipo from '@/components/logotipo'
 import ProgressBarPassword from '@/components/progress-bar-password'
 import { Field } from '@/components/ui/field'
 import { PasswordInput } from '@/components/ui/password-input'
-import { getLandingHref } from '@/shared/config/site-domains'
 import { inputFieldCss } from '@/theme/styles/global-styles'
 
+import FormHeaderAuthentication from '../components/form-header-authentication'
 import LegalDocumentsReference from '../components/legal-documents-reference'
 import { useRegisterPage } from '../hooks/use-register-page'
 
@@ -46,47 +43,10 @@ const FormRegister = () => {
       gap={{ base: '4', md: '8' }}
       autoComplete="off"
     >
-      <Stack gap={{ base: '4', md: '8' }}>
-        <Box asChild display={{ base: 'block', md: 'none' }}>
-          <Link to="/">
-            <div>
-              <Logotipo
-                variant="horizontal"
-                w="38"
-                h="14"
-                objectFit="contain"
-                flexShrink="0"
-              />
-            </div>
-          </Link>
-        </Box>
-
-        <div>
-          <Text
-            as="h2"
-            fontSize={{ base: '2xl', md: '3xl' }}
-            fontWeight="semibold"
-            color={{ base: 'navy.800', _dark: 'sea.200' }}
-          >
-            Crie sua conta
-          </Text>
-          <Text color={{ base: 'gray.500', _dark: 'gray.400' }}>
-            Insira suas informações para criar sua conta.
-          </Text>
-          <Button
-            asChild
-            variant="plain"
-            display={{ base: 'inline-flex', md: 'none' }}
-            size="xs"
-            px="0"
-            transition="colors"
-            color={{ _light: 'sea.700', _dark: 'sea.100' }}
-            _hover={{ color: { _light: 'sea.900', _dark: 'sea.500' } }}
-          >
-            <Link to={getLandingHref()}>Voltar para o site</Link>
-          </Button>
-        </div>
-      </Stack>
+      <FormHeaderAuthentication
+        title="Crie sua conta"
+        description="Insira suas informações para criar sua conta."
+      />
 
       {hasRedirectTo && (
         <Alert.Root status="info" variant="surface" rounded="xl">

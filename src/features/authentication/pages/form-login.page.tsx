@@ -1,6 +1,5 @@
 import {
   Alert,
-  Box,
   Button,
   chakra,
   HStack,
@@ -15,12 +14,11 @@ import {
 import { Link, useLocation } from '@tanstack/react-router'
 import { LogIn } from 'lucide-react'
 
-import Logotipo from '@/components/logotipo'
 import { Field } from '@/components/ui/field'
 import { PasswordInput } from '@/components/ui/password-input'
-import { getLandingHref } from '@/shared/config/site-domains'
 import { inputFieldCss } from '@/theme/styles/global-styles'
 
+import FormHeaderAuthentication from '../components/form-header-authentication'
 import LegalDocumentsReference from '../components/legal-documents-reference'
 import { useLoginPage } from '../hooks/use-login-page'
 
@@ -41,6 +39,8 @@ const FormLoginPage = () => {
 
   return (
     <chakra.form
+      autoComplete="off"
+      noValidate
       onSubmit={handleSubmit(onSubmitLogin)}
       h="full"
       w="full"
@@ -48,51 +48,11 @@ const FormLoginPage = () => {
       flexDirection="column"
       justifyContent="center"
       gap={{ base: '4', md: '8' }}
-      autoComplete="off"
     >
-      <Stack gap={{ base: '4', md: '8' }}>
-        {/* Logo and system name */}
-        <Box asChild display={{ base: 'block', md: 'none' }}>
-          <Link to="/">
-            <div>
-              <Logotipo
-                variant="horizontal"
-                w="38"
-                h="14"
-                objectFit="contain"
-                flexShrink="0"
-              />
-            </div>
-          </Link>
-        </Box>
-
-        <div>
-          <Text
-            as="h2"
-            fontSize={{ base: '2xl', md: '3xl' }}
-            fontWeight="semibold"
-            color={{ _light: 'navy.800', _dark: 'sea.200' }}
-          >
-            Bem-vindo de volta
-          </Text>
-          <Text color={{ _light: 'gray.500', _dark: 'gray.400' }}>
-            Insira suas informações para continuar.
-          </Text>
-
-          <Button
-            asChild
-            variant="plain"
-            display={{ base: 'inline-flex', md: 'none' }}
-            size="xs"
-            px="0"
-            transition="colors"
-            color={{ _light: 'sea.700', _dark: 'sea.100' }}
-            _hover={{ color: { _light: 'sea.900', _dark: 'sea.500' } }}
-          >
-            <Link to={getLandingHref()}>Voltar para o site</Link>
-          </Button>
-        </div>
-      </Stack>
+      <FormHeaderAuthentication
+        title="Bem-vindo de volta"
+        description="Insira suas informações para continuar."
+      />
 
       {hasRedirectToLogin && (
         <Alert.Root status="info" rounded="lg">

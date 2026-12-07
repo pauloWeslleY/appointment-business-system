@@ -1,9 +1,27 @@
-import { Box, Flex, For, Grid, GridItem, VStack } from '@chakra-ui/react'
+import {
+  Box,
+  defineStyle,
+  Flex,
+  For,
+  Grid,
+  GridItem,
+  VStack,
+} from '@chakra-ui/react'
 
 import { ColorModeButton } from '@/components/ui/color-mode'
 
 import BannerAuth from '../components/banner-auth'
 import { GEOMETRICS_LAYOUT } from '../constants/geometrics-layout'
+
+const sectionAuthLayoutCss = defineStyle({
+  shadow: 'xs',
+  rounded: '4xl',
+  border: '1px solid',
+  borderColor: {
+    _light: 'slate.200',
+    _dark: 'slate.400/30',
+  },
+})
 
 const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -11,10 +29,19 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
       align="center"
       isolation="isolate"
       minH="dvh"
-      p={{ base: '4', md: '8' }}
+      p={{
+        base: '4',
+        md: '8',
+      }}
       bgGradient="to-tl"
-      gradientFrom={{ _light: 'navy.300', _dark: 'brand.navy' }}
-      gradientTo={{ _light: 'app.accent', _dark: 'app.primary' }}
+      gradientFrom={{
+        _light: 'navy.300',
+        _dark: 'brand.navy',
+      }}
+      gradientTo={{
+        _light: 'app.accent',
+        _dark: 'app.primary',
+      }}
       pos="relative"
     >
       <Box
@@ -49,22 +76,21 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
         h="full"
         flex="1"
       >
-        <BannerAuth
-          shadow="xs"
-          border="1px solid"
-          borderColor={{ _light: 'slate.200', _dark: 'slate.400/30' }}
-          rounded="4xl"
-        />
+        <BannerAuth css={sectionAuthLayoutCss} />
 
         <GridItem
-          colSpan={1}
-          shadow="xs"
+          colSpan={{ base: 1, lg: 2, xl: 1 }}
+          css={sectionAuthLayoutCss}
           minW="0"
-          rounded="4xl"
-          border="1px solid"
-          borderColor={{ _light: 'slate.200', _dark: 'slate.400/30' }}
-          p={{ base: '4', md: '8' }}
-          bg={{ _light: 'slate.100/40', _dark: 'slate.900/40' }}
+          p={{
+            base: '4',
+            lg: '6',
+            '2xl': '10',
+          }}
+          bg={{
+            _light: 'slate.100/40',
+            _dark: 'slate.900/40',
+          }}
           backdropFilter="blur(3px) saturate(160%)"
           asChild
         >
@@ -73,7 +99,10 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
               pos="absolute"
               top="2"
               right="2"
-              display={{ base: 'block', xl: 'none' }}
+              display={{
+                base: 'block',
+                xl: 'none',
+              }}
             >
               <ColorModeButton rounded="full" variant="ghost" />
             </Box>
