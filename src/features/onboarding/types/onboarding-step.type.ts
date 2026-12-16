@@ -14,40 +14,47 @@ export const OnboardingStepSchema = z.enum(OnboardingStep)
 
 export type OnboardingStepType = z.infer<typeof OnboardingStepSchema>
 
-export const ONBOARDING_GUIDED_STEPS = [
-  OnboardingStep.ORGANIZATION,
-  OnboardingStep.ACTIVATE_ORGANIZATION,
-  OnboardingStep.STAFFING_MODE,
-  OnboardingStep.ADDRESS,
-  OnboardingStep.OPENING_HOURS,
-  OnboardingStep.FINISH,
-] as const
+export const OnboardingGuidedStep = {
+  ORGANIZATION: OnboardingStep.ORGANIZATION,
+  ACTIVATE_ORGANIZATION: OnboardingStep.ACTIVATE_ORGANIZATION,
+  STAFFING_MODE: OnboardingStep.STAFFING_MODE,
+  ESTABLISHMENT: 'establishment',
+  ADDRESS: OnboardingStep.ADDRESS,
+  OPENING_HOURS: OnboardingStep.OPENING_HOURS,
+  FINISH: OnboardingStep.FINISH,
+} as const
 
-export type OnboardingGuidedStepType = (typeof ONBOARDING_GUIDED_STEPS)[number]
+export const ONBOARDING_GUIDED_STEPS = Object.values(OnboardingGuidedStep)
+
+export type OnboardingGuidedStepType =
+  (typeof OnboardingGuidedStep)[keyof typeof OnboardingGuidedStep]
 
 export const onboardingStepTitle: Record<OnboardingGuidedStepType, string> = {
-  [OnboardingStep.ORGANIZATION]: 'Perfil empresarial',
-  [OnboardingStep.ACTIVATE_ORGANIZATION]: 'Ativação',
-  [OnboardingStep.STAFFING_MODE]: 'Estabelecimento',
-  [OnboardingStep.ADDRESS]: 'Endereço',
-  [OnboardingStep.OPENING_HOURS]: 'Horários',
-  [OnboardingStep.FINISH]: 'Conclusão',
+  [OnboardingGuidedStep.ORGANIZATION]: 'Perfil empresarial',
+  [OnboardingGuidedStep.ACTIVATE_ORGANIZATION]: 'Ativação',
+  [OnboardingGuidedStep.STAFFING_MODE]: 'Modo de atendimento',
+  [OnboardingGuidedStep.ESTABLISHMENT]: 'Estabelecimento',
+  [OnboardingGuidedStep.ADDRESS]: 'Endereço',
+  [OnboardingGuidedStep.OPENING_HOURS]: 'Horários',
+  [OnboardingGuidedStep.FINISH]: 'Conclusão',
 }
 
 export const onboardingStepDescription: Record<
   OnboardingGuidedStepType,
   string
 > = {
-  [OnboardingStep.ORGANIZATION]:
+  [OnboardingGuidedStep.ORGANIZATION]:
     'Cadastre o perfil empresarial que vai reunir seus estabelecimentos.',
-  [OnboardingStep.ACTIVATE_ORGANIZATION]:
+  [OnboardingGuidedStep.ACTIVATE_ORGANIZATION]:
     'Ative o perfil empresarial para liberar o cadastro do estabelecimento.',
-  [OnboardingStep.STAFFING_MODE]:
-    'Escolha como o estabelecimento vai operar e cadastre os dados principais.',
-  [OnboardingStep.ADDRESS]:
+  [OnboardingGuidedStep.STAFFING_MODE]:
+    'Escolha se o estabelecimento vai operar com um único profissional ou em equipe.',
+  [OnboardingGuidedStep.ESTABLISHMENT]:
+    'Cadastre os dados principais do estabelecimento.',
+  [OnboardingGuidedStep.ADDRESS]:
     'Informe o endereço para que os clientes encontrem o estabelecimento.',
-  [OnboardingStep.OPENING_HOURS]:
+  [OnboardingGuidedStep.OPENING_HOURS]:
     'Defina os dias e horários em que o estabelecimento atende.',
-  [OnboardingStep.FINISH]:
+  [OnboardingGuidedStep.FINISH]:
     'Tudo pronto. Conclua a configuração inicial para começar a receber agendamentos.',
 }

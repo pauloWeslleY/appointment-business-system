@@ -38,7 +38,8 @@ export function useTableLegalEntities() {
     )
   const { q } = useSearch({ from: '/_app/_authenticated/_admin/settings/' })
   const { data: session } = useAppSession()
-  const { filterTaxInformation } = useFilterTableTaxInformation(startTransition)
+  const { limitTaxInformation, statusTaxInformation } =
+    useFilterTableTaxInformation(startTransition)
   const {
     data: legalEntityPages,
     error: errorLegalEntities,
@@ -53,7 +54,7 @@ export function useTableLegalEntities() {
     taxInformationListQueryOptions(
       session?.session?.activeOrganizationId ?? null,
       session?.user.id,
-      filterTaxInformation.limit,
+      limitTaxInformation,
     ),
   )
 
@@ -70,12 +71,12 @@ export function useTableLegalEntities() {
         legalEntity.tradeName.toLowerCase().includes(searchTerm)
 
       const matchesStatuses =
-        filterTaxInformation.status.length === 0 ||
-        filterTaxInformation.status.includes(legalEntity.status)
+        statusTaxInformation.length === 0 ||
+        statusTaxInformation.includes(legalEntity.status)
 
       return matchesName && matchesStatuses
     })
-  }, [legalEntityPages, q, filterTaxInformation.status])
+  }, [legalEntityPages, q, statusTaxInformation])
 
   const messageErrorLegalEntities = useMemo(() => {
     if (!legalEntityPages && errorLegalEntities) {

@@ -27,7 +27,10 @@ interface StepSummaryCreateEstablishmentSuccessProps {
 
 const titleSummaryEstablishmentCss = defineStyle({
   mb: '2',
-  color: { _light: 'sea.700', _dark: 'sea.400' },
+  color: {
+    _light: 'sea.700',
+    _dark: 'sea.400',
+  },
 })
 
 const StepSummaryCreateEstablishmentSuccess = ({
@@ -53,7 +56,10 @@ const StepSummaryCreateEstablishmentSuccess = ({
   return (
     <Box spaceY="2">
       <Grid
-        templateColumns={{ base: 'minmax(0, 1fr)', xl: 'minmax(0, 1fr) 300px' }}
+        templateColumns={{
+          base: 'minmax(0, 1fr)',
+          xl: 'minmax(0, 1fr) 300px',
+        }}
         gap="2"
       >
         <Card.Root variant="outline" {...cardSectionCss}>
@@ -128,14 +134,14 @@ const StepSummaryCreateEstablishmentSuccess = ({
         >
           <For
             each={[
-              { label: 'Logradouro', value: address?.data?.street },
-              { label: 'Número', value: address?.data?.number },
-              { label: 'Bairro', value: address?.data?.neighborhood },
-              { label: 'Cidade', value: address?.data?.city },
-              { label: 'Estado', value: address?.data?.state },
+              { label: 'Logradouro', value: address?.data?.street || 'N/A' },
+              { label: 'Número', value: address?.data?.number || 'N/A' },
+              { label: 'Bairro', value: address?.data?.neighborhood || 'N/A' },
+              { label: 'Cidade', value: address?.data?.city || 'N/A' },
+              { label: 'Estado', value: address?.data?.state || 'N/A' },
               {
                 label: 'CEP',
-                value: formattedZipCode(address?.data?.postalCode),
+                value: formattedZipCode(address?.data?.postalCode) || 'N/A',
               },
             ]}
           >

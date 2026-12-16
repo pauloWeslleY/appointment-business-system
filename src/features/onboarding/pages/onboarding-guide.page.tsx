@@ -1,7 +1,7 @@
 import { Alert, Button, Skeleton, Stack } from '@chakra-ui/react'
 import { Link } from '@tanstack/react-router'
 
-import OnboardingCurrentStepCard from '../components/onboarding-current-step-card'
+import OnboardingSetupStep from '../components/onboarding-setup-step'
 import OnboardingStepsProgress from '../components/onboarding-steps-progress'
 import { useOnboarding } from '../hooks/use-onboarding'
 
@@ -79,7 +79,7 @@ const OnboardingGuidePage = () => {
   return (
     <Stack gap={{ base: '4', lg: '6' }}>
       <OnboardingStepsProgress />
-      <OnboardingCurrentStepCard />
+      <OnboardingSetupStep />
     </Stack>
   )
 }

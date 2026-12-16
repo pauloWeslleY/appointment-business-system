@@ -14,7 +14,7 @@ import { Menu } from 'lucide-react'
 import { type PropsWithChildren, useState } from 'react'
 
 import ButtonLogout from '@/components/button-logout'
-import CurrentPlan from '@/components/current-plain'
+import CurrentPlan from '@/components/layout/current-plain/current-plain'
 import Logotipo from '@/components/logotipo'
 import CardHeaderEstablishmentDetail from '@/features/establishment/components/card-header-establishment-detail'
 import type { EstablishmentSlugApiResponse } from '@/features/establishment/types/get-establishment-api.response.type'

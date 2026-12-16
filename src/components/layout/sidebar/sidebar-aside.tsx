@@ -9,7 +9,7 @@ import {
 } from '@chakra-ui/react'
 import { ChevronLeft } from 'lucide-react'
 
-import CurrentPlan from '@/components/current-plain'
+import CurrentPlan from '@/components/layout/current-plain/current-plain'
 import Logotipo from '@/components/logotipo'
 import { Tooltip } from '@/components/ui/tooltip'
 import { useMenuCollapse } from '@/shared/store/menu-collapse'
@@ -20,13 +20,20 @@ interface SidebarAsideProps extends StackProps {
   loading?: boolean
 }
 
-const SidebarAside = ({ loading = false, ...props }: SidebarAsideProps) => {
+const SidebarAside = ({
+  loading = false,
+  children,
+  ...props
+}: SidebarAsideProps) => {
   const { collapsed, setCollapsed } = useMenuCollapse()
 
   return (
     <Stack
       as="aside"
-      display={{ base: 'none', lg: 'flex' }}
+      display={{
+        base: 'none',
+        lg: 'flex',
+      }}
       flexShrink="0"
       gap="0"
       align="flex-start"
@@ -91,7 +98,10 @@ const SidebarAside = ({ loading = false, ...props }: SidebarAsideProps) => {
           </Flex>
 
           <Separator
-            borderColor={{ _light: 'gray.300', _dark: 'secondary.500/50' }}
+            borderColor={{
+              _light: 'gray.300',
+              _dark: 'secondary.500/50',
+            }}
           />
 
           <Flex
@@ -102,7 +112,7 @@ const SidebarAside = ({ loading = false, ...props }: SidebarAsideProps) => {
             mt="2"
             gap="1"
           >
-            {props.children}
+            {children}
           </Flex>
         </Box>
 
@@ -118,7 +128,10 @@ const SidebarAside = ({ loading = false, ...props }: SidebarAsideProps) => {
 
           <Separator
             w="full"
-            borderColor={{ _light: 'gray.300', _dark: 'secondary.500/50' }}
+            borderColor={{
+              _light: 'gray.300',
+              _dark: 'secondary.500/50',
+            }}
           />
 
           {!loading && <SidebarCurrentUser />}

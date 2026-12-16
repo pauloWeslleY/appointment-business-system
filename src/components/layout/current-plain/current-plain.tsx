@@ -8,24 +8,13 @@ import {
   Icon,
   Text,
 } from '@chakra-ui/react'
-import { useQuery } from '@tanstack/react-query'
-import { Link, useRouteContext } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { Crown } from 'lucide-react'
-import { useMemo } from 'react'
 
-import { subscriptionAccessQueryOptions } from '@/features/subscriptions/queries/subscription.query-options'
-import { mapLabelBillingInterval } from '@/features/subscriptions/types/billing-interval.type'
-import {
-  mapLabelSubscriptionStatus,
-  mapLabelSubscriptionStatusColor,
-  SubscriptionStatuses,
-} from '@/features/subscriptions/types/subscription-status.type'
-import { RESOURCES } from '@/shared/constants/permission'
-import { usePermissions } from '@/shared/hooks/use-permissions'
-import { useMenuCollapse } from '@/shared/store/menu-collapse'
 import { formattedDateAndHours } from '@/shared/utils/formatted-date'
 
-import { Tooltip } from './ui/tooltip'
+import { Tooltip } from '../../ui/tooltip'
+import { useCurrentPlain } from './use-current-plain'
 
 interface CurrentPlanProps {
   expanded?: boolean
@@ -33,52 +22,16 @@ interface CurrentPlanProps {
 }
 
 const CurrentPlan = ({ expanded = false, onNavigate }: CurrentPlanProps) => {
-  const { session } = useRouteContext({ from: '/_app' })
-  const menu = useMenuCollapse()
-  const collapsed = !expanded && menu.collapsed
-  const { subscriptions } = usePermissions([RESOURCES.SUBSCRIPTION])
   const {
-    data: currentSubscription,
-    isLoading: isLoadingSubscription,
-    isError: hasSubscriptionError,
-  } = useQuery(
-    subscriptionAccessQueryOptions(
-      session.user.id,
-      session.session.activeOrganizationId ?? '',
-    ),
-  )
-
-  const isOnlyRead =
-    currentSubscription?.access.canRead && !currentSubscription?.access.canWrite
-  const isOnlyModeRead = isOnlyRead ?? true
-  const statusSubscription =
-    currentSubscription?.access?.status ?? SubscriptionStatuses.PAYMENT_REQUIRED
-
-  const currentPlan = useMemo(
-    () => ({
-      status: mapLabelSubscriptionStatus[statusSubscription],
-      mapStatusColor: mapLabelSubscriptionStatusColor[statusSubscription],
-    }),
-    [statusSubscription],
-  )
-
-  const planLabel = useMemo(() => {
-    if (!currentSubscription) {
-      return []
-    }
-
-    const { subscription, access } = currentSubscription
-    const isTrial = access.status === 'trialing'
-
-    let planLabel = 'Sem assinatura contratada'
-    if (subscription) {
-      planLabel = `Básico · ${mapLabelBillingInterval[subscription.billingInterval]}`
-    } else if (isTrial) {
-      planLabel = 'Teste gratuito'
-    }
-
-    return planLabel
-  }, [currentSubscription])
+    collapsed,
+    subscriptions,
+    currentSubscription,
+    isLoadingSubscription,
+    hasSubscriptionError,
+    isOnlyModeRead,
+    currentPlan,
+    planLabelCurrent,
+  } = useCurrentPlain(expanded)
 
   if (isLoadingSubscription) {
     return null
@@ -101,27 +54,41 @@ const CurrentPlan = ({ expanded = false, onNavigate }: CurrentPlanProps) => {
       px={collapsed ? '8' : '2'}
       w="full"
       py="2"
-      gap="4"
+      gap="2"
       rounded="xl"
-      bg={{ _light: 'navy.100', _dark: 'slate.900' }}
+      bg={{
+        _light: 'navy.100',
+        _dark: 'slate.900',
+      }}
       borderWidth="1px"
-      borderColor={{ _light: 'gray.300', _dark: 'secondary.500/50' }}
+      borderColor={{
+        _light: 'gray.300',
+        _dark: 'secondary.500/50',
+      }}
     >
       <HStack gap={!collapsed ? '4' : '0'}>
         <Tooltip
-          content={`Você está no Plano: ${planLabel}`}
+          content={`Você está no Plano: ${planLabelCurrent}`}
           showArrow
-          positioning={{ placement: 'top-start' }}
+          positioning={{
+            placement: 'top-start',
+          }}
         >
           <Flex
             p="2"
             rounded="lg"
-            bg={{ _light: 'yellow.300', _dark: 'yellow.800' }}
+            bg={{
+              _light: 'yellow.300',
+              _dark: 'yellow.800',
+            }}
           >
             <Icon
               as={Crown}
               boxSize="4"
-              color={{ _light: 'yellow.800', _dark: 'yellow.300' }}
+              color={{
+                _light: 'yellow.800',
+                _dark: 'yellow.300',
+              }}
             />
           </Flex>
         </Tooltip>
@@ -131,15 +98,21 @@ const CurrentPlan = ({ expanded = false, onNavigate }: CurrentPlanProps) => {
             <Text
               as="span"
               fontSize="sm"
-              color={{ _light: 'gray.800', _dark: 'gray.200' }}
+              color={{
+                _light: 'gray.800',
+                _dark: 'gray.200',
+              }}
             >
-              {planLabel}
+              {planLabelCurrent}
             </Text>
             <HStack gap="2">
               <Text
                 as="span"
                 fontSize="xs"
-                color={{ _light: 'gray.800', _dark: 'gray.200' }}
+                color={{
+                  _light: 'gray.800',
+                  _dark: 'gray.200',
+                }}
               >
                 Vencimento:
               </Text>

@@ -20,7 +20,7 @@ export function useFilterDatePicker(
   initialTo?: string,
   resetPagination = false,
 ) {
-  const [{ from, to }, setDateSearch] = useQueryStates(
+  const [{ from, to }, setFilterDataPicker] = useQueryStates(
     {
       from: parseAsString.withDefault(initialFrom ?? ''),
       to: parseAsString.withDefault(initialTo ?? ''),
@@ -71,7 +71,7 @@ export function useFilterDatePicker(
   }, [from, to])
 
   function handleSelectDateFilter(dateFilter: DateFilterPickerParams) {
-    setDateSearch({
+    setFilterDataPicker({
       from: dateFilter.from,
       to: dateFilter.to,
       ...(resetPagination && { page: 1 }),
@@ -87,7 +87,7 @@ export function useFilterDatePicker(
       return
     }
 
-    setDateSearch({
+    setFilterDataPicker({
       from: dateFrom,
       to: dateTo,
       ...(resetPagination && { page: 1 }),

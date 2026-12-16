@@ -18,8 +18,8 @@ const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
       <Timeline.Connector>
         <Timeline.Separator
           borderColor={{
-            _light: 'slate.200',
-            _dark: 'slate.700',
+            _light: 'slate.300',
+            _dark: 'slate.800',
           }}
         />
         <Timeline.Indicator

@@ -20,15 +20,17 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
     isLoading: isLoadingEstablishment,
   } = useQuery(establishmentAdminSlugQueryOptions(establishmentSlug))
 
-  const listPhonesEstablishment = establishment?.phones?.map<
-    UpdateEstablishmentFormData['phones'][number]
-  >((phone) => ({
-    phone,
-    type: phone.length === 10 ? 'telephone' : 'cellphone',
-  }))
+  const formDefaultValues = useMemo<
+    DefaultValues<UpdateEstablishmentFormData>
+  >(() => {
+    const listPhonesEstablishment = establishment?.phones?.map<
+      UpdateEstablishmentFormData['phones'][number]
+    >((phone) => ({
+      phone,
+      type: phone.length === 10 ? 'telephone' : 'cellphone',
+    }))
 
-  const formDefaultValues = useMemo<DefaultValues<UpdateEstablishmentFormData>>(
-    () => ({
+    return {
       websiteUrl: getEstablishmentWebsitePath(establishment?.websiteUrl),
       name: establishment?.name ?? '',
       email: establishment?.email ?? '',
@@ -36,9 +38,8 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
       timezone: establishment?.timezone ?? '',
       status: establishment?.status ? [establishment?.status] : [],
       phones: listPhonesEstablishment ?? [],
-    }),
-    [establishment, listPhonesEstablishment],
-  )
+    }
+  }, [establishment])
 
   const formUpdateEstablishment = useForm<UpdateEstablishmentFormData>({
     resolver: zodResolver(UpdateEstablishmentFormDataSchema),

@@ -12,14 +12,27 @@ const Loader = ({ message = 'Carregando...', ...props }: LoaderProps) => {
       align="center"
       justify="center"
       colorPalette="app"
-      h={{ base: 'sm', md: 'xl', xl: 'dvh' }}
+      h={{
+        base: 'sm',
+        md: 'xl',
+        xl: 'dvh',
+      }}
       {...props}
     >
       <Spinner
         aria-hidden="true"
-        color={{ _light: 'colorPalette.600', _dark: 'colorPalette.300' }}
+        color={{
+          _light: 'colorPalette.600',
+          _dark: 'colorPalette.300',
+        }}
       />
-      <Text color={{ _light: 'colorPalette.600', _dark: 'colorPalette.300' }}>
+
+      <Text
+        color={{
+          _light: 'colorPalette.600',
+          _dark: 'colorPalette.300',
+        }}
+      >
         {message}
       </Text>
     </VStack>

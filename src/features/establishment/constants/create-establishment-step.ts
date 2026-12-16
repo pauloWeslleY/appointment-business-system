@@ -1,0 +1,6 @@
+export const CREATE_ESTABLISHMENT_STEP = {
+  STAFFING_MODE: 0,
+  ESTABLISHMENT: 1,
+  ADDRESS: 2,
+  OPENING_HOURS: 3,
+} as const

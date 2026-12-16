@@ -9,6 +9,11 @@ interface FooterAuthLayoutInfoProps {
   buttonText: string
 }
 
+const PATH_AUTH = {
+  LOGIN: '/login',
+  REGISTER: '/register',
+} as const
+
 const FooterAuthLayout = () => {
   const { pathname } = useLocation()
 
@@ -21,14 +26,14 @@ const FooterAuthLayout = () => {
         buttonText: string
       }
     > = {
-      '/login': {
+      [PATH_AUTH.LOGIN]: {
         text: 'Ainda não tem uma conta?',
-        link: '/register',
+        link: PATH_AUTH.REGISTER,
         buttonText: 'Cadastre-se agora',
       },
-      '/register': {
+      [PATH_AUTH.REGISTER]: {
         text: 'Já tem uma conta?',
-        link: '/login',
+        link: PATH_AUTH.LOGIN,
         buttonText: 'Faça login',
       },
     }
@@ -48,7 +53,10 @@ const FooterAuthLayout = () => {
       justify="space-between"
       alignSelf="flex-start"
       fontSize="sm"
-      mx="6"
+      px={{
+        base: '4',
+        lg: '6',
+      }}
     >
       <Text>{footerAuthLayoutInfo.text}</Text>
 

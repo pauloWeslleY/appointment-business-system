@@ -8,7 +8,8 @@ import {
 import { type DefaultValues, useForm, useWatch } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
-import { memberMutationOptions } from '@/features/members/queries/member.mutation-options'
+import { useAppSession } from '@/features/authentication/hooks/use-app-session'
+import { onboardingMutationOptions } from '@/features/onboarding/queries/onboarding.mutation-options'
 import { createSlug } from '@/shared/utils/create-slug'
 import {
   generateIdempotencyKey,
@@ -31,9 +32,10 @@ const formDefaultValues =
   })
 
 export function useFormCreateOrganizationProfile() {
-  const { mutate: selectActiveOrganization } = useMutation(
-    memberMutationOptions.create(),
+  const { mutate: activateOnboardingOrganization } = useMutation(
+    onboardingMutationOptions.activateOrganization(),
   )
+  const { refetch: refetchAppSession } = useAppSession()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const {
@@ -127,16 +129,16 @@ export function useFormCreateOrganizationProfile() {
             return
           }
 
-          selectActiveOrganization(
+          activateOnboardingOrganization(
             { organizationId: organizationProfile.organization.id },
             {
               onSuccess: () => {
-                navigate({ to: '/onboarding', replace: true })
+                void refetchAppSession()
               },
-              onError: (selectActiveOrganizationError) => {
+              onError: (activateOnboardingOrganizationError) => {
                 toaster.error({
                   title: 'Ops! Não foi possível ativar a organização.',
-                  description: selectActiveOrganizationError.message,
+                  description: activateOnboardingOrganizationError.message,
                 })
               },
             },

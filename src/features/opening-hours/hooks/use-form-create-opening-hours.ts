@@ -14,7 +14,11 @@ export function useFormCreateOpeningHours(
 ) {
   const formCreateOpeningHours = useForm<OpeningHoursFormData>({
     resolver: zodResolver(OpeningHoursFormDataSchema),
-    defaultValues: { day: 0, open: '', close: '' },
+    defaultValues: {
+      day: 0,
+      open: '08:00',
+      close: '17:00',
+    },
   })
 
   const {
@@ -37,7 +41,7 @@ export function useFormCreateOpeningHours(
       { ...data, establishmentId },
       {
         onSuccess: () => {
-          formCreateOpeningHours.reset()
+          formCreateOpeningHours.reset(data)
           toaster.success({
             title: 'Horário de funcionamento criado com sucesso',
           })
