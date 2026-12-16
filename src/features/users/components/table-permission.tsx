@@ -62,7 +62,9 @@ const TablePermission = ({ tabs, permissions }: TablePermissionProps) => {
             <Table.ColumnHeader textAlign="left">Recurso</Table.ColumnHeader>
 
             <For each={['Criar', 'Ler', 'Editar', 'Excluir']}>
-              {(header) => <Table.ColumnHeader key={header}>{header}</Table.ColumnHeader>}
+              {(header) => (
+                <Table.ColumnHeader key={header}>{header}</Table.ColumnHeader>
+              )}
             </For>
 
             <Table.ColumnHeader>Outras ações</Table.ColumnHeader>

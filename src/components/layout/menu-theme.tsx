@@ -46,7 +46,8 @@ const MenuTheme = () => {
               ]}
             >
               {(item) => (
-                <Menu.Item key={item.value}
+                <Menu.Item
+                  key={item.value}
                   value={item.value}
                   {...getMenuThemeItemBg(colorMode === item.value)}
                 >

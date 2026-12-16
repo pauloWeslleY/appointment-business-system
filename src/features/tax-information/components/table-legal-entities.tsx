@@ -179,7 +179,8 @@ const LegalEntitiesTable = () => {
                 ]}
               >
                 {(item) => (
-                  <Menu.Item key={item.value}
+                  <Menu.Item
+                    key={item.value}
                     {...menuItemCss}
                     value={item.value}
                     onClick={item.onClick}

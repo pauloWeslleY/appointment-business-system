@@ -11,8 +11,10 @@ import type {
 } from '../schemas/subscription-billing.schema'
 import type { subscriptionCancellationResponseSchema } from '../schemas/subscription-cancellation.schema'
 import type { subscriptionCheckoutResponseSchema } from '../schemas/subscription-checkout.schema'
-import type { subscriptionOrganizationsResponseSchema } from '../schemas/subscription-context.schema'
-import type { subscriptionContextQuerySchema } from '../schemas/subscription-context.schema'
+import type {
+  subscriptionContextQuerySchema,
+  subscriptionOrganizationsResponseSchema,
+} from '../schemas/subscription-context.schema'
 import type { subscriptionErrorResponseSchema } from '../schemas/subscription-error.schema'
 import type {
   subscriptionCommandHeadersSchema,
@@ -21,10 +23,8 @@ import type {
 } from '../schemas/subscription-headers.schema'
 import type {
   noticesSchema,
-  subscriptionNoticeSchema,
-} from '../schemas/subscription-notices.schema'
-import type {
   subscriptionNoticePathSchema,
+  subscriptionNoticeSchema,
   subscriptionReadNoticeResponseSchema,
 } from '../schemas/subscription-notices.schema'
 import type { subscriptionPortalResponseSchema } from '../schemas/subscription-portal.schema'

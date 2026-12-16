@@ -59,7 +59,12 @@ const MenuSettings = () => {
           <Menu.Content css={contentCss} shadow="md">
             <For each={menuSettings} fallback={null}>
               {(item) => (
-                <Menu.Item key={item.value} asChild value={item.value} css={menuItemCss}>
+                <Menu.Item
+                  key={item.value}
+                  asChild
+                  value={item.value}
+                  css={menuItemCss}
+                >
                   <Link to={`/${item.value}` as ToOptions['to']}>
                     {item.label}
                   </Link>

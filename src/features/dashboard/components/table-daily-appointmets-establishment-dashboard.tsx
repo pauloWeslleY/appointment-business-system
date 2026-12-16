@@ -57,7 +57,8 @@ const TableDailyBookingsEstablishmentDashboard = ({
               <Table.Row bg="transparent">
                 <For each={['Cliente', 'Data', 'Serviço', 'Status']}>
                   {(header) => (
-                    <Table.ColumnHeader key={header}
+                    <Table.ColumnHeader
+                      key={header}
                       color={{ _light: 'sea.600', _dark: 'sea.500' }}
                       borderBottomColor={{
                         _light: 'slate.200',

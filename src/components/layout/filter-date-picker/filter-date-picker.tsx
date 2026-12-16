@@ -146,7 +146,8 @@ const FilterDatePicker = ({
                   ]}
                 >
                   {({ label, value }) => (
-                    <Button key={label}
+                    <Button
+                      key={label}
                       w="full"
                       rounded="lg"
                       onClick={() => handleSelectDateFilter(value)}
