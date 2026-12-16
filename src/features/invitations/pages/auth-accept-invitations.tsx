@@ -156,7 +156,7 @@ const AuthAcceptInvitation = ({ invitationId }: AuthAcceptInvitationProps) => {
             ]}
           >
             {({ title, value, icon }) => (
-              <DataList.Item>
+              <DataList.Item key={title}>
                 <DataList.ItemLabel>{title}</DataList.ItemLabel>
                 <DataList.ItemValue>
                   <Icon as={icon} boxSize="4" mr="2" />

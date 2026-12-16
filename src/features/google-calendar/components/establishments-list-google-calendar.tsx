@@ -55,7 +55,7 @@ const EstablishmentsListGoogleCalendar = () => {
                 ]}
               >
                 {(header) => (
-                  <Table.ColumnHeader {...tableColumnsCss}>
+                  <Table.ColumnHeader key={header} {...tableColumnsCss}>
                     {header}
                   </Table.ColumnHeader>
                 )}

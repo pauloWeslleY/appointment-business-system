@@ -46,7 +46,7 @@ const FinancialRevenueRankingTable = ({
                 )
 
                 return (
-                  <Table.ColumnHeader
+                  <Table.ColumnHeader key={columnLabel}
                     css={tableColumnsCss}
                     w={columnLabel === 'Participação' ? '200px' : 'inherit'}
                     textAlign={!isSpecialColumn ? 'end' : 'inherit'}
