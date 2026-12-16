@@ -1,4 +1,4 @@
-import { Box, Flex, HStack, Separator } from '@chakra-ui/react'
+import { Box, Flex, HStack } from '@chakra-ui/react'
 import { type PropsWithChildren, type ReactElement } from 'react'
 
 import type { EstablishmentSlugApiResponse } from '@/features/establishment/types/get-establishment-api.response.type'
@@ -37,17 +37,12 @@ const SidebarHeader = ({
       <Flex align="center" flexShrink="0" gap={{ base: '1', md: '4' }}>
         {select && (
           <Flex
-            align="center"
-            gap={{ base: '1', md: '4' }}
-            display={{ base: 'none', lg: 'flex' }}
+            display={{
+              base: 'none',
+              lg: 'flex',
+            }}
           >
             {select}
-
-            <Separator
-              h="8"
-              orientation="vertical"
-              borderColor={{ _light: 'gray.200', _dark: 'gray.500' }}
-            />
           </Flex>
         )}
 
