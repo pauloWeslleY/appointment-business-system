@@ -50,12 +50,25 @@ const CardServiceEstablishment = ({
         }}
       >
         <HStack gap="2" align="center" minW="0" flexWrap="wrap">
-          <Text overflowWrap="anywhere">{service.name}</Text>
+          <Tooltip content={service.name} showArrow>
+            <Text
+              overflowWrap="anywhere"
+              truncate
+              maxW={{
+                base: '3xs',
+              }}
+            >
+              {service.name}
+            </Text>
+          </Tooltip>
 
           <Separator
             orientation="vertical"
             height="6"
-            borderColor={{ _light: 'gray.200', _dark: 'secondary.500/20' }}
+            borderColor={{
+              _light: 'gray.200',
+              _dark: 'secondary.500/20',
+            }}
           />
 
           <StatusServiceEstablishment status={service.status} color="color" />
@@ -102,15 +115,8 @@ const CardServiceEstablishment = ({
 
         <VStack align="start" gap="1" minW="0" overflowWrap="anywhere">
           <ServiceCategoryBadge serviceCategory={service.category} />
-          <Tooltip content={service.description}>
-            <Text
-              fontSize="sm"
-              fontWeight="normal"
-              overflow="hidden"
-              textOverflow="ellipsis"
-              whiteSpace="nowrap"
-              maxW="full"
-            >
+          <Tooltip content={service.description} showArrow>
+            <Text fontSize="sm" fontWeight="normal" maxW="full" truncate>
               {service.description}
             </Text>
           </Tooltip>

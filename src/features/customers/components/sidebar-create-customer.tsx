@@ -1,4 +1,11 @@
-import { Button, CloseButton, Drawer, Icon, Portal } from '@chakra-ui/react'
+import {
+  Button,
+  CloseButton,
+  Drawer,
+  Fieldset,
+  Icon,
+  Portal,
+} from '@chakra-ui/react'
 import { PlusIcon } from 'lucide-react'
 
 import { contentCss } from '@/theme/styles/global-styles'
@@ -22,14 +29,16 @@ const SidebarCreateCustomer = () => {
         </Button>
       </Drawer.Trigger>
       <Portal>
-        <Drawer.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
+        £<Drawer.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
         <Drawer.Positioner>
           <Drawer.Content css={contentCss}>
             <Drawer.Header>
               <Drawer.Title>Novo Cliente</Drawer.Title>
             </Drawer.Header>
             <Drawer.Body>
-              <FieldsCustomer form={formCreateCustomer} />
+              <Fieldset.Root disabled={isPendingCreateCustomer}>
+                <FieldsCustomer form={formCreateCustomer} />
+              </Fieldset.Root>
             </Drawer.Body>
             <Drawer.Footer flexWrap="wrap" gap="2">
               <Drawer.ActionTrigger asChild>

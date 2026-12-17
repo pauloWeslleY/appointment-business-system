@@ -61,7 +61,10 @@ const CategoriesListPage = ({
 
       {!isCategoriesTableViewMode && (
         <Box
-          maxH={{ base: '70vh', lg: '42rem' }}
+          maxH={{
+            base: '70vh',
+            lg: '42rem',
+          }}
           overflowY="auto"
           px="1.5"
           py="4"

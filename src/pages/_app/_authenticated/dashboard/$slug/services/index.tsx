@@ -51,7 +51,6 @@ export const Route = createFileRoute(
 
 function ServicesPage() {
   const { establishment } = dashboardSlugRoute.useLoaderData()
-  const navigateFromServicesList = Route.useNavigate()
   const {
     services,
     totalServices,
@@ -64,15 +63,25 @@ function ServicesPage() {
     isServicesTableViewMode,
     changeServiceEstablishmentViewMode,
   } = useServicePage(establishment.id)
+  const navigateFromServicesList = Route.useNavigate()
 
   const navigateToCreateService = () =>
     navigateFromServicesList({
       to: '/dashboard/$slug/services/new',
-      params: { slug: establishment.slug },
+      params: {
+        slug: establishment.slug,
+      },
     })
 
   return (
-    <Box key={servicesScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
+    <Box
+      key={servicesScopeKey}
+      spaceY={{
+        base: '4',
+        lg: '6',
+      }}
+      pb="4"
+    >
       <Header.Root justify="space-between" align="center">
         <HStack align="center">
           <Header.Icon icon={BriefcaseBusiness} />
@@ -96,7 +105,10 @@ function ServicesPage() {
             align="center"
             gap="2"
             flexWrap="wrap"
-            w={{ base: 'full', md: 'auto' }}
+            w={{
+              base: 'full',
+              md: 'auto',
+            }}
           >
             <SearchPage resetPagination />
             <FilterServicesEstablishmentStatus />
@@ -129,7 +141,10 @@ function ServicesPage() {
                   key={item}
                   height="60px"
                   rounded="lg"
-                  bg={{ base: 'gray.200', _dark: 'gray.700/70' }}
+                  bg={{
+                    _light: 'gray.200',
+                    _dark: 'gray.700/70',
+                  }}
                 />
               )}
             </For>

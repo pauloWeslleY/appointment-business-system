@@ -22,20 +22,26 @@ export function categoriesListQueryOptions(
 ) {
   const { userId, organizationId, establishmentId } = categoriesScope
 
+  async function listAllCategoriesService(
+    pageParam: number,
+    signal: AbortSignal,
+  ) {
+    return await listCategoriesService(
+      {
+        establishmentId,
+        page: pageParam,
+        pageSize: 5,
+        ...categoriesListFilters,
+      },
+      signal,
+    )
+  }
+
   return infiniteQueryOptions({
     queryKey: categoryQueryKeys.list(categoriesScope, categoriesListFilters),
     queryFn:
       userId && organizationId
-        ? ({ pageParam, signal }) =>
-            listCategoriesService(
-              {
-                establishmentId,
-                page: pageParam,
-                pageSize: 5,
-                ...categoriesListFilters,
-              },
-              signal,
-            )
+        ? ({ pageParam, signal }) => listAllCategoriesService(pageParam, signal)
         : skipToken,
     initialPageParam: 1,
     getNextPageParam: (categoriesPage) => {

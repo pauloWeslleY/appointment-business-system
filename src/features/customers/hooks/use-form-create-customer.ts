@@ -19,10 +19,15 @@ export function useFormCreateCustomer() {
     defaultValues: {
       name: '',
       email: '',
-      phones: [{ phone: '', type: 'telephone' }],
       notes: '',
       birthDate: '',
       gender: [],
+      phones: [
+        {
+          phone: '',
+          type: 'telephone',
+        },
+      ],
     },
   })
 
@@ -30,10 +35,6 @@ export function useFormCreateCustomer() {
     useMutation(customersMutationOptions.create())
 
   const onSubmitCreateCustomer = formCreateCustomer.handleSubmit((data) => {
-    if (isPendingCreateCustomer) {
-      return
-    }
-
     createCustomer(
       {
         ...toCustomerRequestValues(data),

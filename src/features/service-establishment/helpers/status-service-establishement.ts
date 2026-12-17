@@ -38,13 +38,16 @@ export const isStatusServiceEstablishment = (
   )
 
 export const toActiveServiceEstablishmentFilter = (
-  status: string,
+  status?: string,
 ): boolean | undefined => {
-  const isValidServiceEstablishmentStatus =
-    isStatusServiceEstablishment(status)
+  if (!status) {
+    return
+  }
+
+  const isValidServiceEstablishmentStatus = isStatusServiceEstablishment(status)
 
   if (!isValidServiceEstablishmentStatus) {
-    return undefined
+    return
   }
 
   return status === StatusServiceEstablishment.ACTIVE

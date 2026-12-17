@@ -17,7 +17,14 @@ const FieldsServiceEstablishment = () => {
   const formFields = useFormFieldsServiceEstablishment()
 
   return (
-    <Grid templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }} gap="4">
+    <Grid
+      templateColumns={{
+        base: '1fr',
+        md: 'repeat(3, 1fr)',
+      }}
+      gap="4"
+      h="fit"
+    >
       <GridItem colSpan={1} asChild>
         <Field
           required

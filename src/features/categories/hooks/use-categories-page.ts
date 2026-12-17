@@ -11,6 +11,7 @@ import { useDeferredValue, useMemo } from 'react'
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
 import { categoriesListQueryOptions } from '../queries/category.query-options'
+import type { ListCategoriesApiResponse } from '../types/category-api.type'
 import {
   CATEGORY_STATUS_FILTERS,
   CategoryStatusFilter,
@@ -31,18 +32,21 @@ export function useCategoriesPage(establishmentId: string) {
         CategoryStatusFilter.ALL,
       ),
     },
-    { shallow: true },
+    {
+      shallow: true,
+    },
   )
   const [isOpenDialogCreateCategory, setIsOpenDialogCreateCategory] =
     useQueryState(
-      'isOpenDialogCreateCategory',
-      parseAsBoolean.withDefault(false).withOptions({ shallow: true }),
+      'is_open_dialog_create_category',
+      parseAsBoolean.withDefault(false).withOptions({
+        shallow: true,
+      }),
     )
   const { q: categoriesSearchTerm = '' } = categoriesRoute.useSearch()
   const { queryClient } = categoriesRoute.useRouteContext()
   const { data: session } = useAppSession()
   const { categoryViewMode, changeCategoryViewMode } = useCategoryViewMode()
-
   const deferredCategoryViewMode = useDeferredValue(categoryViewMode)
 
   const categoryStatusFilter = categoriesSearch.status
@@ -84,9 +88,19 @@ export function useCategoriesPage(establishmentId: string) {
       }
     }
 
+    const listCategoriesOrdering = (
+      categories: ListCategoriesApiResponse['categories'],
+    ) => {
+      return categories.toSorted((a, b) =>
+        a.name.localeCompare(b.name, 'pt-BR', {
+          sensitivity: 'base',
+        }),
+      )
+    }
+
     return {
-      categories: categoriesPagesData.pages.flatMap(
-        (categoriesPage) => categoriesPage.categories,
+      categories: categoriesPagesData.pages.flatMap((categoriesPage) =>
+        listCategoriesOrdering(categoriesPage.categories),
       ),
       totalCategories: categoriesPagesData.pages[0]?.total ?? 0,
     }
@@ -94,12 +108,15 @@ export function useCategoriesPage(establishmentId: string) {
 
   const isCategoriesTableViewMode =
     deferredCategoryViewMode === CategoryViewMode.TABLE
+
   const categoriesScopeKey = `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishmentId}`
 
   const changeCategoryStatusFilter = (
     selectedCategoryStatusFilter: CategoryStatusFilterValue,
   ) => {
-    void setCategoriesSearch({ status: selectedCategoryStatusFilter })
+    void setCategoriesSearch({
+      status: selectedCategoryStatusFilter,
+    })
   }
 
   const loadMoreCategories = () => {

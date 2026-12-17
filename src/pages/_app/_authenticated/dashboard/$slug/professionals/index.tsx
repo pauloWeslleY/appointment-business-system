@@ -11,7 +11,7 @@ import {
   Stack,
 } from '@chakra-ui/react'
 import { createFileRoute } from '@tanstack/react-router'
-import { Plus, UsersRound } from 'lucide-react'
+import { PlusIcon, UsersRoundIcon } from 'lucide-react'
 
 import Header from '@/components/layout/header'
 import PaginationTable from '@/components/layout/pagination-table'
@@ -47,6 +47,9 @@ export const Route = createFileRoute(
 
 function ProfessionalsPage() {
   const {
+    hasNoVisibleProfessionals,
+    hasProfessionalsPagination,
+    hasNoRegisteredProfessionals,
     visibleProfessionals,
     filteredProfessionalsCount,
     professionalsSummary,
@@ -59,14 +62,12 @@ function ProfessionalsPage() {
     openProfessionalEditor,
     closeProfessionalEditor,
     professionalsScopeKey,
+    isSoloEstablishment,
   } = useProfessionalsPage()
   const navigateFromProfessionalsList = Route.useNavigate()
-  const slug = Route.useParams({ select: (params) => params.slug })
-
-  const hasNoVisibleProfessionals = visibleProfessionals.length === 0
-  const hasNoRegisteredProfessionals = (professionalsSummary?.total ?? 0) === 0
-  const hasProfessionalsPagination =
-    filteredProfessionalsCount > professionalsPagination.page_size
+  const slug = Route.useParams({
+    select: (params) => params.slug,
+  })
 
   const navigateToCreateProfessional = () =>
     navigateFromProfessionalsList({
@@ -77,26 +78,38 @@ function ProfessionalsPage() {
   const navigateToProfessionalPortfolio = (professionalId: string) =>
     navigateFromProfessionalsList({
       to: '/dashboard/$slug/professionals/$professionalId',
-      params: { slug, professionalId },
+      params: {
+        slug,
+        professionalId,
+      },
     })
 
   return (
-    <Box key={professionalsScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
+    <Box
+      key={professionalsScopeKey}
+      spaceY={{
+        base: '4',
+        lg: '6',
+      }}
+      pb="4"
+    >
       <Header.Root justify="space-between" align="center">
         <HStack align="center">
-          <Header.Icon icon={UsersRound} />
+          <Header.Icon icon={UsersRoundIcon} />
           <Header.Title>Profissionais</Header.Title>
         </HStack>
 
-        <Button
-          colorPalette="brand"
-          rounded="lg"
-          size="xs"
-          onClick={navigateToCreateProfessional}
-        >
-          <Icon as={Plus} boxSize="5" />
-          Cadastrar profissional
-        </Button>
+        {!isSoloEstablishment && (
+          <Button
+            colorPalette="brand"
+            rounded="lg"
+            size="xs"
+            onClick={navigateToCreateProfessional}
+          >
+            <Icon as={PlusIcon} boxSize="5" />
+            Cadastrar profissional
+          </Button>
+        )}
       </Header.Root>
 
       <Box spaceY="4">

@@ -62,7 +62,9 @@ export function useFormActiveOrganization() {
 
   const handleActiveOrganizationProfile = handleSubmit(({ organizationId }) => {
     if (!isDirty) {
-      toaster.error({ title: 'Nenhuma alteração detectada' })
+      toaster.error({
+        title: 'Nenhuma alteração detectada',
+      })
       return
     }
 

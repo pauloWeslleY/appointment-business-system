@@ -9,6 +9,7 @@ const SoloStaffingModeAlert = () => {
     from: '/_app/_authenticated/dashboard/$slug',
     select: (params) => params.slug,
   })
+
   const { isSoloEstablishment, canSwitchEstablishmentToTeam } =
     useEstablishmentStaffingMode()
 

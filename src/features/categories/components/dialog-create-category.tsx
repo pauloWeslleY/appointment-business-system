@@ -2,6 +2,7 @@ import {
   Button,
   CloseButton,
   Dialog,
+  Fieldset,
   Icon,
   Portal,
   Text,
@@ -34,7 +35,11 @@ const DialogCreateCategory = ({
 
   return (
     <Dialog.Root
-      size={{ smDown: 'full', smToLg: 'sm', lg: 'md' }}
+      size={{
+        smDown: 'full',
+        smToLg: 'sm',
+        lg: 'md',
+      }}
       motionPreset="slide-in-bottom"
       placement="center"
       open={open}
@@ -50,18 +55,23 @@ const DialogCreateCategory = ({
               <Dialog.Title>Nova categoria</Dialog.Title>
               <Text
                 fontSize="sm"
-                color={{ _light: 'gray.600', _dark: 'gray.400' }}
+                color={{
+                  _light: 'gray.600',
+                  _dark: 'gray.400',
+                }}
               >
                 Agrupe serviços semelhantes para organizar o catálogo.
               </Text>
             </Dialog.Header>
 
             <Dialog.Body>
-              <CategoryFormFields
-                control={control}
-                register={register}
-                errors={errors}
-              />
+              <Fieldset.Root disabled={isPendingCreateCategory}>
+                <CategoryFormFields
+                  control={control}
+                  register={register}
+                  errors={errors}
+                />
+              </Fieldset.Root>
             </Dialog.Body>
 
             <Dialog.Footer flexWrap="wrap" gap="2">

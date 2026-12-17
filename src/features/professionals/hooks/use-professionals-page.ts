@@ -4,6 +4,7 @@ import { parseAsInteger, useQueryStates } from 'nuqs'
 import { useState } from 'react'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
+import { useEstablishmentStaffingMode } from '@/features/establishment/hooks/use-establishment-staffing-mode'
 import { usePagination } from '@/shared/hooks/use-pagination'
 
 import { professionalPageQueryOptions } from '../queries/professional-page.query-options'
@@ -20,6 +21,7 @@ export function useProfessionalsPage() {
     professionalId: string
     professionalsScopeKey: string
   } | null>(null)
+
   const [{ page: currentPage, page_size: pageSize }] = useQueryStates({
     page: parseAsInteger.withDefault(1),
     page_size: parseAsInteger.withDefault(10),
@@ -59,13 +61,23 @@ export function useProfessionalsPage() {
     handlePaginationChange: handleProfessionalsPageChange,
   } = usePagination(professionals, filteredProfessionalsCount)
 
+  const { isSoloEstablishment } = useEstablishmentStaffingMode()
+
   const openProfessionalEditor = (professionalId: string) =>
     setProfessionalEditorState({ professionalId, professionalsScopeKey })
 
   const closeProfessionalEditor = () => setProfessionalEditorState(null)
   const retryProfessionals = () => refetchProfessionals()
 
+  const hasNoVisibleProfessionals = visibleProfessionals.length === 0
+  const hasNoRegisteredProfessionals = (professionalsSummary?.total ?? 0) === 0
+  const hasProfessionalsPagination =
+    filteredProfessionalsCount > professionalsPagination.page_size
+
   return {
+    hasNoVisibleProfessionals,
+    hasProfessionalsPagination,
+    hasNoRegisteredProfessionals,
     professionals,
     visibleProfessionals,
     filteredProfessionalsCount,
@@ -79,5 +91,6 @@ export function useProfessionalsPage() {
     openProfessionalEditor,
     closeProfessionalEditor,
     professionalsScopeKey,
+    isSoloEstablishment,
   }
 }

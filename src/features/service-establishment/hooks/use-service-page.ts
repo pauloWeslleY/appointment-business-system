@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
-import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
@@ -14,17 +13,16 @@ const servicesRoute = getRouteApi(
 )
 
 export function useServicePage(establishmentId: string) {
-  const { q: servicesSearchTerm = '' } = servicesRoute.useSearch()
-  const [search] = useQueryStates({
-    page: parseAsInteger.withDefault(1),
-    page_size: parseAsInteger.withDefault(12),
-    status: parseAsString.withDefault(''),
-    category: parseAsString,
-  })
+  const {
+    q: servicesSearchTerm = '',
+    page,
+    page_size,
+    status,
+    category,
+  } = servicesRoute.useSearch()
   const { data: session } = useAppSession()
-  const isActiveServicesFilter = toActiveServiceEstablishmentFilter(
-    search.status,
-  )
+  const { serviceEstablishmentViewMode, changeServiceEstablishmentViewMode } =
+    useServiceEstablishmentViewMode()
 
   const {
     data: servicesPageData,
@@ -35,24 +33,28 @@ export function useServicePage(establishmentId: string) {
     ...servicePageQueryOptions(
       {
         establishmentId,
-        page: search.page,
-        pageSize: search.page_size,
+        page,
+        pageSize: page_size,
         q: servicesSearchTerm,
-        active: isActiveServicesFilter,
-        categoryId: search.category ?? undefined,
+        active: toActiveServiceEstablishmentFilter(status),
+        categoryId: category,
       },
       session?.user.id,
       session?.session.activeOrganizationId,
     ),
   })
 
-  const services = servicesPageData?.services ?? []
+  const services = (servicesPageData?.services ?? []).toSorted((a, b) =>
+    a.name.localeCompare(b.name, 'pt-BR', {
+      sensitivity: 'base',
+    }),
+  )
+
   const totalServices = servicesPageData?.total ?? 0
   const servicesSummary = servicesPageData?.summary
+
   const servicesScopeKey = `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishmentId}`
 
-  const { serviceEstablishmentViewMode, changeServiceEstablishmentViewMode } =
-    useServiceEstablishmentViewMode()
   const isServicesTableViewMode =
     serviceEstablishmentViewMode === ServiceEstablishmentViewMode.TABLE
 
