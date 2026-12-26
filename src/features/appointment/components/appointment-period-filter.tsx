@@ -29,7 +29,7 @@ const AppointmentPeriodFilter = ({
       to: parseAsString.withDefault(initialTo ?? ''),
       page: parseAsInteger.withDefault(1),
     },
-    { shallow: true },
+    { shallow: true, clearOnDefault: false },
   )
 
   const selectAppointmentPeriod = (periodRange: AppointmentPeriodRange) => {
@@ -77,8 +77,8 @@ const AppointmentPeriodFilter = ({
               key={appointmentPeriodOption.period}
               size="xs"
               rounded="lg"
-              variant={isPeriodSelected ? 'subtle' : 'outline'}
-              colorPalette={isPeriodSelected ? 'teal' : 'secondary'}
+              variant={isPeriodSelected ? 'subtle' : 'surface'}
+              colorPalette={isPeriodSelected ? 'brand' : 'tertiary'}
               aria-pressed={isPeriodSelected}
               onClick={() => selectAppointmentPeriod(periodRange)}
             >

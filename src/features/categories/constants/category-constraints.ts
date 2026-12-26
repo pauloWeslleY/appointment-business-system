@@ -1,0 +1,4 @@
+export const CATEGORY_CONSTRAINTS = {
+  NAME_MAX_LENGTH: 100,
+  DESCRIPTION_MAX_LENGTH: 500,
+} as const

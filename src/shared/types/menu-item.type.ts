@@ -7,3 +7,10 @@ export interface MenuNavigationItemProps {
   readonly path: NavigateOptions['to']
   readonly type?: 'header' | 'link'
 }
+
+export interface SidebarNavigation {
+  readonly menu: MenuNavigationItemProps[]
+  readonly shortcuts: MenuNavigationItemProps[]
+  readonly activePath: (path?: string) => boolean
+  readonly onNavigate: (path?: string) => void
+}

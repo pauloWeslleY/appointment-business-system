@@ -17,7 +17,7 @@ export interface AppointmentPeriodRange {
   to: string
 }
 
-const formatPeriodRange = (
+export const formatPeriodRange = (
   periodStart: Dayjs,
   periodEnd: Dayjs,
 ): AppointmentPeriodRange => ({
@@ -25,37 +25,64 @@ const formatPeriodRange = (
   to: periodEnd.format('YYYY-MM-DD'),
 })
 
+export const periodRangeFilter = (establishmentTimezone: string) => {
+  const today = dayjs().tz(establishmentTimezone).utc(true).locale('pt-br')
+  const thisMonday = today.startOf('isoWeek')
+  const nextMonday = thisMonday.add(1, 'week')
+  const nextMonthStart = today.add(1, 'month').startOf('month')
+
+  const dateResetFilterPicker = formatPeriodRange(today, today.add(1, 'month'))
+  const filterDateCurrentMonth = formatPeriodRange(
+    today.startOf('month'),
+    today.endOf('month'),
+  )
+  const filterDateThisWeek = formatPeriodRange(
+    thisMonday,
+    thisMonday.add(6, 'days'),
+  )
+  const filterDateNextWeek = formatPeriodRange(
+    nextMonday,
+    nextMonday.add(6, 'days'),
+  )
+  const filterDateNextSevenDays = formatPeriodRange(today, today.add(6, 'days'))
+  const filterDateNextThirtyDays = formatPeriodRange(
+    today,
+    today.add(29, 'days'),
+  )
+  const filterDateNextMonth = formatPeriodRange(
+    nextMonthStart,
+    nextMonthStart.endOf('month'),
+  )
+
+  return {
+    today,
+    dateResetFilterPicker,
+    filterDateCurrentMonth,
+    filterDateThisWeek,
+    filterDateNextWeek,
+    filterDateNextSevenDays,
+    filterDateNextThirtyDays,
+    filterDateNextMonth,
+  }
+}
+
 export function appointmentPeriodRange(
   period: AppointmentPeriodType,
   establishmentTimezone: string,
 ): AppointmentPeriodRange {
-  const establishmentToday = dayjs().tz(establishmentTimezone)
+  const { today, filterDateThisWeek, filterDateNextThirtyDays } =
+    periodRangeFilter(establishmentTimezone)
 
-  switch (period) {
-    case AppointmentPeriod.TODAY: {
-      return formatPeriodRange(establishmentToday, establishmentToday)
-    }
+  const tomorrow = today.add(1, 'day')
 
-    case AppointmentPeriod.TOMORROW: {
-      const establishmentTomorrow = establishmentToday.add(1, 'day')
-
-      return formatPeriodRange(establishmentTomorrow, establishmentTomorrow)
-    }
-
-    case AppointmentPeriod.THIS_WEEK: {
-      return formatPeriodRange(
-        establishmentToday.startOf('isoWeek'),
-        establishmentToday.endOf('isoWeek'),
-      )
-    }
-
-    case AppointmentPeriod.NEXT_THIRTY_DAYS: {
-      return formatPeriodRange(
-        establishmentToday,
-        establishmentToday.add(29, 'day'),
-      )
-    }
+  const periodsRange: Record<AppointmentPeriodType, AppointmentPeriodRange> = {
+    [AppointmentPeriod.TODAY]: formatPeriodRange(today, today),
+    [AppointmentPeriod.TOMORROW]: formatPeriodRange(tomorrow, tomorrow),
+    [AppointmentPeriod.THIS_WEEK]: filterDateThisWeek,
+    [AppointmentPeriod.NEXT_THIRTY_DAYS]: filterDateNextThirtyDays,
   }
+
+  return periodsRange[period]
 }
 
 export function isAppointmentPeriodSelected(

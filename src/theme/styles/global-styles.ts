@@ -76,3 +76,10 @@ export const avatarRingCss = defineStyle({
   outlineOffset: '2px',
   outlineStyle: 'solid',
 })
+
+export const imgThumbnailCss = defineStyle({
+  rounded: 'lg',
+  outlineOffset: '2px',
+  outline: '2px solid',
+  outlineColor: 'slate.500/30',
+})

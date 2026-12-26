@@ -1,6 +1,7 @@
 import { mutationOptions, type QueryClient } from '@tanstack/react-query'
 
 import { establishmentQueryKeys } from '@/features/establishment/queries/establishment.query-key'
+import { onboardingQueryKeys } from '@/features/onboarding/queries/onboarding.query-key'
 
 import {
   createAddressService,
@@ -13,6 +14,7 @@ const invalidateAddressQueries = async (client: QueryClient): Promise<void> => {
   await Promise.all([
     client.invalidateQueries({ queryKey: addressQueryKeys.all }),
     client.invalidateQueries({ queryKey: establishmentQueryKeys.all }),
+    client.invalidateQueries({ queryKey: onboardingQueryKeys.all }),
   ])
 }
 

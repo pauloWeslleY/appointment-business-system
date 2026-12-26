@@ -18,7 +18,7 @@ const DialogDisconnectGoogleCalendar = ({
 
   return (
     <Dialog.Root
-      size="sm"
+      size={{ lgDown: 'xs', lg: 'sm' }}
       open={isOpen}
       onOpenChange={(e) => onOpen(e.open)}
       placement="center"
@@ -26,7 +26,7 @@ const DialogDisconnectGoogleCalendar = ({
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
-        <Dialog.Positioner>
+        <Dialog.Positioner px={{ smDown: '3' }}>
           <Dialog.Content
             {...contentCss}
           >

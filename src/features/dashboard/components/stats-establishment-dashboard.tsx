@@ -7,7 +7,6 @@ import {
   Icon,
   SimpleGrid,
   Skeleton,
-  Stack,
   Text,
 } from '@chakra-ui/react'
 import { getRouteApi } from '@tanstack/react-router'
@@ -17,10 +16,9 @@ import {
   DollarSignIcon,
   UserIcon,
 } from 'lucide-react'
-import { useMemo } from 'react'
 
 import { colorDefaultTheme } from '@/shared/constants/color-default-theme'
-import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
+import { skeletonCss } from '@/theme/styles/global-styles'
 
 import { useGetStatsEstablishmentDashboard } from '../hooks/use-get-stats-establishment-dashboard'
 
@@ -35,57 +33,23 @@ const StatsEstablishmentDashboard = (
   props: StatsEstablishmentDashboardProps,
 ) => {
   const { establishment } = dashboardSlugRoute.useLoaderData()
-
   const {
-    data: statsEstablishmentDashboard,
-    error: errorStatsEstablishmentDashboard,
-    isLoading: isLoadingStatsEstablishmentDashboard,
+    loadStatsEstablishmentDashboard,
+    errorStatsEstablishmentDashboard,
+    isLoadingStatsEstablishmentDashboard,
   } = useGetStatsEstablishmentDashboard({
     establishmentId: establishment.id,
     from: props.from,
     to: props.to,
   })
 
-  const getStatsEstablishmentDashboard = useMemo(
-    () => [
-      {
-        title: 'Faturamento',
-        value: formatCurrencyInCents(
-          statsEstablishmentDashboard?.totalRevenue ?? 0,
-        ),
-        icon: DollarSignIcon,
-      },
-      {
-        title: 'Agendamentos',
-        value: (statsEstablishmentDashboard?.totalAppointments ?? 0).toString(),
-        icon: CalendarIcon,
-      },
-      {
-        title: 'Clientes',
-        value: (statsEstablishmentDashboard?.totalClients ?? 0).toString(),
-        icon: UserIcon,
-      },
-      {
-        title: 'Serviços',
-        value: (statsEstablishmentDashboard?.totalServices ?? 0).toString(),
-        icon: BriefcaseBusinessIcon,
-      },
-    ],
-    [statsEstablishmentDashboard],
-  )
-
   if (isLoadingStatsEstablishmentDashboard) {
     return (
-      <Stack gap="2" w="full">
-        {getStatsEstablishmentDashboard.slice(0, 2).map((_, index) => (
-          <Skeleton
-            key={`stat-skeleton-${index}`}
-            height="50px"
-            rounded="xl"
-            bg={{ base: 'gray.300', _dark: 'gray.700/50' }}
-          />
+      <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} gap="4" w="full">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <Skeleton key={`stat-skeleton-${index}`} h="80px" css={skeletonCss} />
         ))}
-      </Stack>
+      </SimpleGrid>
     )
   }
 
@@ -105,16 +69,39 @@ const StatsEstablishmentDashboard = (
 
       {!errorStatsEstablishmentDashboard && (
         <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} gap="4" w="full">
-          <For each={getStatsEstablishmentDashboard}>
+          <For
+            each={[
+              {
+                title: 'Faturamento',
+                value: loadStatsEstablishmentDashboard.totalRevenue,
+                icon: DollarSignIcon,
+              },
+              {
+                title: 'Agendamentos',
+                value: loadStatsEstablishmentDashboard.totalAppointments,
+                icon: CalendarIcon,
+              },
+              {
+                title: 'Clientes',
+                value: loadStatsEstablishmentDashboard.totalClients,
+                icon: UserIcon,
+              },
+              {
+                title: 'Serviços',
+                value: loadStatsEstablishmentDashboard.totalServices,
+                icon: BriefcaseBusinessIcon,
+              },
+            ]}
+          >
             {(stat, index) => (
               <Card.Root
                 key={`stat-${index}`}
                 rounded="xl"
                 shadow="xs"
-                bg={{ base: 'primary.100/40', _dark: 'gray.950/40' }}
+                bg={{ _light: 'primary.100/40', _dark: 'gray.950/40' }}
                 outlineStyle="solid"
-                outlineWidth="1px"
-                outlineColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
+                outlineWidth="2px"
+                outlineColor={{ _light: 'gray.200', _dark: 'secondary.500/20' }}
                 border="none"
                 borderLeft="4px solid"
                 borderColor={`${colorDefaultTheme}.500`}
@@ -128,7 +115,7 @@ const StatsEstablishmentDashboard = (
                 >
                   <Flex
                     bg={{
-                      base: `${colorDefaultTheme}.600/20`,
+                      _light: `${colorDefaultTheme}.600/20`,
                       _dark: `${colorDefaultTheme}.400/20`,
                     }}
                     boxSize="8"
@@ -140,7 +127,7 @@ const StatsEstablishmentDashboard = (
                       as={stat.icon}
                       boxSize="4"
                       color={{
-                        base: `${colorDefaultTheme}.600`,
+                        _light: `${colorDefaultTheme}.600`,
                         _dark: `${colorDefaultTheme}.400`,
                       }}
                     />
@@ -148,7 +135,7 @@ const StatsEstablishmentDashboard = (
 
                   <Card.Title
                     color={{
-                      base: `${colorDefaultTheme}.600`,
+                      _light: `${colorDefaultTheme}.600`,
                       _dark: `${colorDefaultTheme}.400`,
                     }}
                     fontSize="lg"
@@ -162,7 +149,7 @@ const StatsEstablishmentDashboard = (
                     fontSize="2xl"
                     fontWeight="bold"
                     color={{
-                      base: `${colorDefaultTheme}.800/70`,
+                      _light: `${colorDefaultTheme}.800/70`,
                       _dark: `${colorDefaultTheme}.300/50`,
                     }}
                   >

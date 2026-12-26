@@ -21,6 +21,10 @@ import {
   CreateServiceFormApiRequestSchema,
   UpdateServiceFormApiRequestSchema,
 } from '../schemas/service-establishment-form-api-request.schema'
+import {
+  ServicePageApiRequestSchema,
+  ServicePageApiResponseSchema,
+} from '../schemas/service-page-api.schema'
 import type { CreateServiceEstablishmentRequest } from '../types/create-service-establishment-request.type'
 import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
 import type { ServiceEstablishmentModel } from '../types/service-establishment.model'
@@ -28,17 +32,39 @@ import type {
   StatusServiceEstablishmentRequest,
   UpdateServiceEstablishmentRequest,
 } from '../types/service-establishment-api-request.type'
-import type { ServiceEstablishmentDetailsModel } from '../types/service-establishment-details.model'
+import type { ServiceEstablishmentDetailsApiResponse } from '../types/service-establishment-details-api-response'
 import type {
   CreateServiceFormRequest,
   UpdateServiceFormRequest,
 } from '../types/service-establishment-form-api-request.type'
+import type {
+  ServicePageApiRequest,
+  ServicePageApiResponse,
+} from '../types/service-page-api.type'
+
+export const getServicePageService = async (
+  input: ServicePageApiRequest,
+  signal?: AbortSignal,
+): Promise<ServicePageApiResponse> => {
+  const { establishmentId, ...params } =
+    ServicePageApiRequestSchema.parse(input)
+  const { api, validate } = httpDependencies<ServicePageApiResponse>()
+  const response = await api.request({
+    method: HttpMethod.GET,
+    url: `/admin/service/establishment/establishments/${establishmentId}/page`,
+    params,
+    signal,
+  })
+
+  return ServicePageApiResponseSchema.parse(validate.errors(response))
+}
 
 export const getServiceEstablishmentDetailService = async (
   serviceEstablishmentId: string,
-): Promise<ServiceEstablishmentDetailsModel> => {
+): Promise<ServiceEstablishmentDetailsApiResponse> => {
   const serviceId = z.uuid().parse(serviceEstablishmentId)
-  const { api, validate } = httpDependencies<ServiceEstablishmentDetailsModel>()
+  const { api, validate } =
+    httpDependencies<ServiceEstablishmentDetailsApiResponse>()
   const response = await api.request({
     method: HttpMethod.GET,
     url: `/admin/service/establishment/details/${serviceId}`,

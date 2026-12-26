@@ -24,7 +24,7 @@ const DialogConnectGoogleCalendar = ({
 
   return (
     <Dialog.Root
-      size="md"
+      size={{ smDown: 'full', smToLg: 'sm', lg: 'md' }}
       open={isOpen}
       onOpenChange={(e) => onOpen(e.open)}
       placement="center"

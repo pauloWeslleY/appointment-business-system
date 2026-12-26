@@ -1,4 +1,5 @@
 import {
+  Badge,
   Box,
   Button,
   Container,
@@ -88,22 +89,39 @@ const Plans = () => {
           </Heading>
           <For each={planBenefits}>
             {(planBenefit) => (
-              <HStack key={planBenefit.title} gap="3">
+              <HStack
+                key={planBenefit.title}
+                gap="3"
+                {...(planBenefit.isHighlighted && {
+                  p: '3',
+                  rounded: 'xl',
+                  borderWidth: '1px',
+                  borderColor: 'sea.200',
+                  bg: 'sea.50',
+                })}
+              >
                 <Flex
                   align="center"
                   justify="center"
                   boxSize="11"
                   flexShrink="0"
                   rounded="full"
-                  bg="sea.50"
+                  bg={planBenefit.isHighlighted ? 'sea.100' : 'sea.50'}
                   color="sea.800"
                 >
                   <Icon as={planBenefit.icon} boxSize="5" />
                 </Flex>
                 <Box>
-                  <Text color="brand.navy" fontWeight="semibold">
-                    {planBenefit.title}
-                  </Text>
+                  <HStack gap="2" wrap="wrap">
+                    <Text color="brand.navy" fontWeight="semibold">
+                      {planBenefit.title}
+                    </Text>
+                    {planBenefit.isHighlighted && (
+                      <Badge bg="sea.100" color="sea.900" rounded="full" px="2">
+                        Novo
+                      </Badge>
+                    )}
+                  </HStack>
                   <Text fontSize="sm" color="brand.slate">
                     {planBenefit.description}
                   </Text>

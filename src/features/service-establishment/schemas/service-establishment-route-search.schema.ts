@@ -7,5 +7,6 @@ export const ServiceEstablishmentRouteSearchSchema = z.object({
   page_size: z.number().int().min(1).max(100).optional().default(12),
   q: z.string().max(200).optional(),
   status: z.string().optional(),
+  category: z.uuid().optional().catch(undefined),
   view: ServiceEstablishmentViewModeSchema.optional().catch(undefined),
 })

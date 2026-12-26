@@ -6,7 +6,10 @@ import Sidebar from '@/components/layout/sidebar'
 
 import CardHeaderEstablishmentDetail from '../components/card-header-establishment-detail'
 import SelectEstablishmentsByOrganization from '../components/select-establishments-by-organization'
-import { loadMenuDashboardEstablishment } from '../constants/menu-dashboard-establishment'
+import {
+  loadBottomNavigationDashboardEstablishment,
+  loadMenuDashboardEstablishment,
+} from '../constants/menu-dashboard-establishment'
 import { useEstablishmentLayout } from '../hooks/use-establishment-layout'
 import type { EstablishmentSlugApiResponse } from '../types/get-establishment-api.response.type'
 
@@ -28,6 +31,13 @@ const EstablishmentLayout = ({
     activePathEstablishmentLayout,
     handleNavigationEstablishmentLayout,
   } = useEstablishmentLayout(establishment)
+
+  const establishmentNavigation = {
+    menu: loadMenuDashboardEstablishment,
+    shortcuts: loadBottomNavigationDashboardEstablishment,
+    activePath: activePathEstablishmentLayout,
+    onNavigate: handleNavigationEstablishmentLayout,
+  }
 
   if (isEstablishmentRootPath) {
     return (
@@ -76,11 +86,6 @@ const EstablishmentLayout = ({
               organizationId={organizationId}
             />
           }
-          navigation={{
-            menu: loadMenuDashboardEstablishment,
-            activePath: activePathEstablishmentLayout,
-            onNavigate: handleNavigationEstablishmentLayout,
-          }}
         >
           {isLoadingEstablishmentLayout && (
             <Skeleton
@@ -109,6 +114,13 @@ const EstablishmentLayout = ({
             {children}
           </Box>
         </Sidebar.Body>
+
+        <Sidebar.BottomNavigation
+          navigation={establishmentNavigation}
+          establishment={establishment}
+        >
+          <SelectEstablishmentsByOrganization organizationId={organizationId} />
+        </Sidebar.BottomNavigation>
       </Sidebar.Content>
     </Sidebar.Root>
   )

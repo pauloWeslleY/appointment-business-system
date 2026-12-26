@@ -113,8 +113,11 @@ const FormCreateOrganizationProfile = () => {
         >
           <Group
             w="full"
-            flexDirection={{ base: 'column', md: 'row' }}
             alignItems="center"
+            flexDirection={{
+              base: 'column',
+              md: 'row',
+            }}
           >
             <InputField
               {...register('name')}

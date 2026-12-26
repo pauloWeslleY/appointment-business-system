@@ -26,6 +26,33 @@ export const verifyStatusServiceEstablishment = (
     : StatusServiceEstablishment.INACTIVE
 }
 
+export const STATUSES_SERVICE_ESTABLISHMENT = Object.values(
+  StatusServiceEstablishment,
+)
+
+export const isStatusServiceEstablishment = (
+  status: string,
+): status is StatusServiceEstablishmentType =>
+  STATUSES_SERVICE_ESTABLISHMENT.some(
+    (serviceEstablishmentStatus) => serviceEstablishmentStatus === status,
+  )
+
+export const toActiveServiceEstablishmentFilter = (
+  status?: string,
+): boolean | undefined => {
+  if (!status) {
+    return
+  }
+
+  const isValidServiceEstablishmentStatus = isStatusServiceEstablishment(status)
+
+  if (!isValidServiceEstablishmentStatus) {
+    return
+  }
+
+  return status === StatusServiceEstablishment.ACTIVE
+}
+
 export const mapLabelStatusServiceEstablishment = (
   status: StatusServiceEstablishmentType,
 ): string => {

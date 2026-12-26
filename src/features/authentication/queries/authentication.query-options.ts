@@ -2,7 +2,6 @@ import { queryOptions } from '@tanstack/react-query'
 
 import { authClient } from '@/lib/auth'
 
-import { AUTHENTICATION_CACHE_POLICY } from '../constants/authentication-cache'
 import { getAuthenticatedContextService } from '../services/authenticated-context.service'
 import {
   authenticatedContextQueryKey,
@@ -23,7 +22,8 @@ export const authenticationSessionQueryOptions = () => {
 
       return data
     },
-    ...AUTHENTICATION_CACHE_POLICY,
+    gcTime: 5 * 60_000,
+    staleTime: 60_000,
     retry: false,
   })
 }

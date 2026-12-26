@@ -1,4 +1,4 @@
-import { Box, For, Icon, Tabs } from '@chakra-ui/react'
+import { Box, defineStyle, For, Icon, Tabs } from '@chakra-ui/react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import {
   ClipboardIcon,
@@ -8,6 +8,7 @@ import {
   PencilIcon,
   Settings2,
   UploadCloud,
+  UsersRoundIcon,
 } from 'lucide-react'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import z from 'zod'
@@ -21,6 +22,7 @@ import {
 } from '@/features/establishment/constants/menu-tab-establishment-update'
 import EstablishmentColorsSettingsPage from '@/features/establishment/pages/establishment-colors-settings.page'
 import EstablishmentLinksSettingsPage from '@/features/establishment/pages/establishment-links-settings.page'
+import EstablishmentStaffingModeSettingsPage from '@/features/establishment/pages/establishment-staffing-mode-settings.page'
 import FormUpdateEstablishmentPage from '@/features/establishment/pages/form-update-establishment.page'
 import FormUpdateEstablishmentAddressPage from '@/features/establishment/pages/form-update-establishment-address.page'
 import UploadImageEstablishment from '@/features/establishment/pages/upload-image-establishment.page'
@@ -49,6 +51,12 @@ export const Route = createFileRoute(
       },
     ],
   }),
+})
+
+const tabsContentStyle = defineStyle({
+  w: 'full',
+  border: '1px solid',
+  ...cardSectionCss,
 })
 
 function EstablishmentSettingsPage() {
@@ -117,6 +125,11 @@ function EstablishmentSettingsPage() {
                 value: MenuSettingsEstablishment.ADDRESS,
                 icon: MapPin,
               },
+              {
+                label: 'Operação',
+                value: MenuSettingsEstablishment.STAFFING_MODE,
+                icon: UsersRoundIcon,
+              },
             ]}
           >
             {(item) => (
@@ -137,68 +150,67 @@ function EstablishmentSettingsPage() {
           </For>
         </Tabs.List>
 
-        <Tabs.Content
-          value={MenuSettingsEstablishment.SUMMARY}
-          w="full"
-          border="1px solid"
-          {...cardSectionCss}
+        <For
+          each={[
+            {
+              key: MenuSettingsEstablishment.SUMMARY,
+              content: <SummaryEstablishment />,
+            },
+            {
+              key: MenuSettingsEstablishment.EDIT,
+              content: (
+                <FormUpdateEstablishmentPage
+                  establishmentSlug={establishmentSlug}
+                />
+              ),
+            },
+            {
+              key: MenuSettingsEstablishment.UPLOAD,
+              content: (
+                <UploadImageEstablishment
+                  establishmentSlug={establishmentSlug}
+                />
+              ),
+            },
+            {
+              key: MenuSettingsEstablishment.LINKS,
+              content: (
+                <EstablishmentLinksSettingsPage
+                  establishmentSlug={establishmentSlug}
+                  memberContext={member.memberContext}
+                />
+              ),
+            },
+            {
+              key: MenuSettingsEstablishment.COLORS,
+              content: (
+                <EstablishmentColorsSettingsPage
+                  establishmentSlug={establishmentSlug}
+                  memberContext={member.memberContext}
+                />
+              ),
+            },
+            {
+              key: MenuSettingsEstablishment.ADDRESS,
+              content: (
+                <FormUpdateEstablishmentAddressPage
+                  establishmentSlug={establishmentSlug}
+                  member={member.memberContext}
+                />
+              ),
+            },
+            {
+              key: MenuSettingsEstablishment.STAFFING_MODE,
+              content: <EstablishmentStaffingModeSettingsPage />,
+            },
+          ]}
         >
-          <SummaryEstablishment />
-        </Tabs.Content>
-
-        <Tabs.Content
-          value={MenuSettingsEstablishment.EDIT}
-          w="full"
-          border="1px solid"
-          {...cardSectionCss}
-        >
-          <FormUpdateEstablishmentPage establishmentSlug={establishmentSlug} />
-        </Tabs.Content>
-
-        <Tabs.Content
-          value={MenuSettingsEstablishment.UPLOAD}
-          w="full"
-          border="1px solid"
-          {...cardSectionCss}
-        >
-          <UploadImageEstablishment establishmentSlug={establishmentSlug} />
-        </Tabs.Content>
-
-        <Tabs.Content
-          value={MenuSettingsEstablishment.ADDRESS}
-          w="full"
-          border="1px solid"
-          {...cardSectionCss}
-        >
-          <FormUpdateEstablishmentAddressPage
-            establishmentSlug={establishmentSlug}
-            member={member.memberContext}
-          />
-        </Tabs.Content>
-
-        <Tabs.Content
-          value={MenuSettingsEstablishment.LINKS}
-          w="full"
-          border="1px solid"
-          {...cardSectionCss}
-        >
-          <EstablishmentLinksSettingsPage
-            establishmentSlug={establishmentSlug}
-            memberContext={member.memberContext}
-          />
-        </Tabs.Content>
-
-        <Tabs.Content
-          value={MenuSettingsEstablishment.COLORS}
-          w="full"
-          border="1px solid"
-          {...cardSectionCss}
-        >
-          <EstablishmentColorsSettingsPage
-            establishmentSlug={establishmentSlug}
-            memberContext={member.memberContext}
-          />
-        </Tabs.Content>
+          {(item) => (
+            <Tabs.Content key={item.key} value={item.key} {...tabsContentStyle}>
+              {item.content}
+            </Tabs.Content>
+          )}
+        </For>
       </Tabs.Root>
     </Box>
   )

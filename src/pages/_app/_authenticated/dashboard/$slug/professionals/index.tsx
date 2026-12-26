@@ -11,15 +11,17 @@ import {
   Stack,
 } from '@chakra-ui/react'
 import { createFileRoute } from '@tanstack/react-router'
-import { Plus, UsersRound } from 'lucide-react'
+import { PlusIcon, UsersRoundIcon } from 'lucide-react'
 
 import Header from '@/components/layout/header'
 import PaginationTable from '@/components/layout/pagination-table'
 import SearchPage from '@/components/search-page'
 import ProfessionalEditor from '@/features/professionals/components/professional-editor'
 import ProfessionalTable from '@/features/professionals/components/professional-table'
+import SoloStaffingModeAlert from '@/features/professionals/components/solo-staffing-mode-alert'
 import StatInfoProfessionals from '@/features/professionals/components/stat-info-professionals'
 import { useProfessionalsPage } from '@/features/professionals/hooks/use-professionals-page'
+import { ProfessionalRouteSearchSchema } from '@/features/professionals/schemas/professional-route-search.schema'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
 import { validateRoutePermission } from '@/shared/validations/validate-route-permission'
 import { cardSectionCss } from '@/theme/styles/global-styles'
@@ -32,6 +34,7 @@ export const Route = createFileRoute(
       resource: RESOURCES.PROFESSIONAL,
       action: PERMISSION_ACTIONS.READ,
     }),
+  validateSearch: ProfessionalRouteSearchSchema,
   component: ProfessionalsPage,
   head: () => ({
     meta: [
@@ -44,6 +47,9 @@ export const Route = createFileRoute(
 
 function ProfessionalsPage() {
   const {
+    hasNoVisibleProfessionals,
+    hasProfessionalsPagination,
+    hasNoRegisteredProfessionals,
     visibleProfessionals,
     filteredProfessionalsCount,
     professionalsSummary,
@@ -56,14 +62,12 @@ function ProfessionalsPage() {
     openProfessionalEditor,
     closeProfessionalEditor,
     professionalsScopeKey,
+    isSoloEstablishment,
   } = useProfessionalsPage()
   const navigateFromProfessionalsList = Route.useNavigate()
-  const slug = Route.useParams({ select: (params) => params.slug })
-
-  const hasNoVisibleProfessionals = visibleProfessionals.length === 0
-  const hasNoRegisteredProfessionals = (professionalsSummary?.total ?? 0) === 0
-  const hasProfessionalsPagination =
-    filteredProfessionalsCount > professionalsPagination.page_size
+  const slug = Route.useParams({
+    select: (params) => params.slug,
+  })
 
   const navigateToCreateProfessional = () =>
     navigateFromProfessionalsList({
@@ -71,29 +75,49 @@ function ProfessionalsPage() {
       params: { slug },
     })
 
+  const navigateToProfessionalPortfolio = (professionalId: string) =>
+    navigateFromProfessionalsList({
+      to: '/dashboard/$slug/professionals/$professionalId',
+      params: {
+        slug,
+        professionalId,
+      },
+    })
+
   return (
-    <Box key={professionalsScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
+    <Box
+      key={professionalsScopeKey}
+      spaceY={{
+        base: '4',
+        lg: '6',
+      }}
+      pb="4"
+    >
       <Header.Root justify="space-between" align="center">
         <HStack align="center">
-          <Header.Icon icon={UsersRound} />
+          <Header.Icon icon={UsersRoundIcon} />
           <Header.Title>Profissionais</Header.Title>
         </HStack>
 
-        <Button
-          colorPalette="brand"
-          rounded="lg"
-          size="xs"
-          onClick={navigateToCreateProfessional}
-        >
-          <Icon as={Plus} boxSize="5" />
-          Cadastrar profissional
-        </Button>
+        {!isSoloEstablishment && (
+          <Button
+            colorPalette="brand"
+            rounded="lg"
+            size="xs"
+            onClick={navigateToCreateProfessional}
+          >
+            <Icon as={PlusIcon} boxSize="5" />
+            Cadastrar profissional
+          </Button>
+        )}
       </Header.Root>
 
       <Box spaceY="4">
         <Flex align="center" gap="2" flexWrap="wrap">
           <SearchPage resetPagination />
         </Flex>
+
+        <SoloStaffingModeAlert />
 
         {professionalsError && (
           <Alert.Root status="error" rounded="lg">
@@ -140,6 +164,7 @@ function ProfessionalsPage() {
                 <ProfessionalTable
                   professionals={visibleProfessionals}
                   onEdit={openProfessionalEditor}
+                  onOpenPortfolio={navigateToProfessionalPortfolio}
                 />
               )}
             </Card.Root>

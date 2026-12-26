@@ -1,5 +1,4 @@
 import {
-  Badge,
   Box,
   Card,
   Flex,
@@ -17,13 +16,14 @@ import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
 import { cardCss } from '@/theme/styles/global-styles'
 
 import { mapColorStatusServiceEstablishment } from '../helpers/status-service-establishement'
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import { type ServicePageItemModel } from '../types/service-page-api.type'
 import { formattedDurationInMinutesService } from '../utils/formatted-duration-in-minutes-service'
 import MenuActionServicesTable from './menu-action-services-table'
+import ServiceCategoryBadge from './service-category-badge'
 import StatusServiceEstablishment from './status-service-establishment'
 
 interface CardServiceEstablishmentProps {
-  service: ListServicesEstablishmentModel
+  service: ServicePageItemModel
 }
 
 const CardServiceEstablishment = ({
@@ -50,12 +50,25 @@ const CardServiceEstablishment = ({
         }}
       >
         <HStack gap="2" align="center" minW="0" flexWrap="wrap">
-          <Text overflowWrap="anywhere">{service.name}</Text>
+          <Tooltip content={service.name} showArrow>
+            <Text
+              overflowWrap="anywhere"
+              truncate
+              maxW={{
+                base: '3xs',
+              }}
+            >
+              {service.name}
+            </Text>
+          </Tooltip>
 
           <Separator
             orientation="vertical"
             height="6"
-            borderColor={{ _light: 'gray.200', _dark: 'secondary.500/20' }}
+            borderColor={{
+              _light: 'gray.200',
+              _dark: 'secondary.500/20',
+            }}
           />
 
           <StatusServiceEstablishment status={service.status} color="color" />
@@ -101,36 +114,30 @@ const CardServiceEstablishment = ({
         </Box>
 
         <VStack align="start" gap="1" minW="0" overflowWrap="anywhere">
-          <Tooltip content={service.description}>
-            <Text
-              fontSize="sm"
-              fontWeight="normal"
-              overflow="hidden"
-              textOverflow="ellipsis"
-              whiteSpace="nowrap"
-              maxW="full"
-            >
+          <ServiceCategoryBadge serviceCategory={service.category} />
+          <Tooltip content={service.description} showArrow>
+            <Text fontSize="sm" fontWeight="normal" maxW="full" truncate>
               {service.description}
             </Text>
           </Tooltip>
-          <Flex align="center" gap="1">
-            <Icon
-              as={ClockIcon}
-              boxSize="4"
-              color={{ _light: 'sea.700', _dark: 'sea.400' }}
-            />
-            <Text
-              lineHeight="1.8"
-              fontSize="sm"
-              letterSpacing="wide"
-              color={{ _light: 'gray.700', _dark: 'gray.400' }}
-            >
+          <Flex
+            align="center"
+            gap="1"
+            color={{ _light: 'gray.700', _dark: 'gray.400' }}
+          >
+            <Icon as={ClockIcon} boxSize="4" />
+            <Text lineHeight="1.8" fontSize="sm" letterSpacing="wide">
               {formattedDuration}
             </Text>
           </Flex>
-          <Badge size="sm" variant="surface" colorPalette="emerald">
+
+          <Text
+            fontSize="sm"
+            letterSpacing="wide"
+            color={{ _light: 'gray.700', _dark: 'gray.400' }}
+          >
             {formatCurrencyInCents(service.servicePriceInCents)}
-          </Badge>
+          </Text>
         </VStack>
       </Card.Body>
     </Card.Root>

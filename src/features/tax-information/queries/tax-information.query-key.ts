@@ -1,5 +1,3 @@
-import type { QueryParamsListTaxInformationApiType } from '../types/tax-information-api-response.type'
-
 export const taxInformationQueryKeys = {
   all: ['tax-information'] as const,
 
@@ -9,13 +7,19 @@ export const taxInformationQueryKeys = {
   summary: (id?: string) =>
     [...taxInformationQueryKeys.all, 'summary', id] as const,
 
-  list: (queryString: Partial<QueryParamsListTaxInformationApiType>) =>
+  lists: (organizationId?: string | null) =>
+    [...taxInformationQueryKeys.all, 'list', organizationId] as const,
+
+  list: (
+    organizationId: string | null,
+    userId: string | undefined,
+    limit: number,
+  ) =>
     [
-      ...taxInformationQueryKeys.all,
-      'list',
+      ...taxInformationQueryKeys.lists(organizationId),
       {
-        limit: queryString.limit || null,
-        cursor: queryString.cursor || null,
+        userId: userId ?? null,
+        limit,
       },
     ] as const,
 } as const

@@ -4,7 +4,7 @@ import { PencilLine } from 'lucide-react'
 import { z } from 'zod'
 
 import Header from '@/components/layout/header'
-import PageLoader from '@/components/page-loader'
+import Loader from '@/components/loader'
 import { MENU_UPDATE_ESTABLISHMENT } from '@/features/establishment/constants/menu-tab-establishment-update'
 import MenuUpdateEstablishmentPage from '@/features/establishment/pages/menu-update-establishment.page'
 import { establishmentAdminSlugQueryOptions } from '@/features/establishment/queries/establishment.query-options'
@@ -28,7 +28,7 @@ export const Route = createFileRoute(
       establishmentAdminSlugQueryOptions(params.establishmentSlug),
     ),
   component: EditEstablishmentPage,
-  pendingComponent: PageLoader,
+  pendingComponent: Loader,
   head: () => ({
     meta: [
       {

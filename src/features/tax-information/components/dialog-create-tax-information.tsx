@@ -54,7 +54,7 @@ const DialogFormCreateTaxInformation = () => {
       onOpenChange={(e) => handleDialogCreateTaxInformation(e.open)}
       placement="center"
       motionPreset="slide-in-bottom"
-      size="lg"
+      size={{ smDown: 'full', smToMd: 'sm', mdToLg: 'md', lg: 'lg' }}
     >
       <Dialog.Trigger asChild>
         <Button rounded="lg" colorPalette="brand" size="sm">

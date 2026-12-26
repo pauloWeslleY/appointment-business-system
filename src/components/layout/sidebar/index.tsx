@@ -1,5 +1,6 @@
 import SidebarAside from './sidebar-aside'
 import SidebarBody from './sidebar-body'
+import SidebarBottomNavigation from './sidebar-bottom-navigation'
 import SidebarContent from './sidebar-content'
 import SidebarHeader from './sidebar-header'
 import SidebarItem from './sidebar-item'
@@ -14,6 +15,7 @@ const Sidebar = {
   Aside: SidebarAside,
   Header: SidebarHeader,
   Nav: SidebarItem,
+  BottomNavigation: SidebarBottomNavigation,
 }
 
 export default Sidebar

@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 export const CreateServiceEstablishmentApiRequestSchema = z.object({
   establishmentId: z.uuid(),
+  categoryId: z.uuid(),
   name: z.string().min(1),
   description: z.string().min(1),
   imageUrl: z.union([z.url(), z.null()]),
@@ -15,7 +16,10 @@ export const CreateServiceEstablishmentApiRequestSchema = z.object({
 export const UpdateServiceEstablishmentApiRequestSchema =
   CreateServiceEstablishmentApiRequestSchema.omit({
     establishmentId: true,
-  }).extend({ id: z.uuid() })
+  }).extend({
+    id: z.uuid(),
+  })
+
 export const StatusServiceEstablishmentApiRequestSchema = z.object({
   id: z.uuid(),
   status: z.boolean(),

@@ -14,10 +14,13 @@ import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 import { BriefcaseBusiness, Plus } from 'lucide-react'
 
 import Header from '@/components/layout/header'
+import ViewModeToggle from '@/components/layout/view-mode-toggle/view-mode-toggle'
 import SearchPage from '@/components/search-page'
+import FilterServiceCategoryTag from '@/features/service-establishment/components/filter-service-category-tag'
+import FilterServicesCategory from '@/features/service-establishment/components/filter-services-category'
 import FilterServicesEstablishmentStatus from '@/features/service-establishment/components/filter-services-status'
-import ServiceEstablishmentViewModeToggle from '@/features/service-establishment/components/service-establishment-view-mode-toggle'
 import StatInfoServiceEstablishment from '@/features/service-establishment/components/stat-info-service-establishment'
+import { SERVICE_ESTABLISHMENT_VIEW_MODE_OPTIONS } from '@/features/service-establishment/constants/service-establishment-view-mode-options'
 import { useServicePage } from '@/features/service-establishment/hooks/use-service-page'
 import ServicesListPage from '@/features/service-establishment/pages/services.page'
 import { ServiceEstablishmentRouteSearchSchema } from '@/features/service-establishment/schemas/service-establishment-route-search.schema'
@@ -48,7 +51,6 @@ export const Route = createFileRoute(
 
 function ServicesPage() {
   const { establishment } = dashboardSlugRoute.useLoaderData()
-  const navigateFromServicesList = Route.useNavigate()
   const {
     services,
     totalServices,
@@ -61,15 +63,25 @@ function ServicesPage() {
     isServicesTableViewMode,
     changeServiceEstablishmentViewMode,
   } = useServicePage(establishment.id)
+  const navigateFromServicesList = Route.useNavigate()
 
   const navigateToCreateService = () =>
     navigateFromServicesList({
       to: '/dashboard/$slug/services/new',
-      params: { slug: establishment.slug },
+      params: {
+        slug: establishment.slug,
+      },
     })
 
   return (
-    <Box key={servicesScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
+    <Box
+      key={servicesScopeKey}
+      spaceY={{
+        base: '4',
+        lg: '6',
+      }}
+      pb="4"
+    >
       <Header.Root justify="space-between" align="center">
         <HStack align="center">
           <Header.Icon icon={BriefcaseBusiness} />
@@ -89,16 +101,25 @@ function ServicesPage() {
 
       <Box spaceY="4">
         <Flex align="center" justify="space-between" gap="2" flexWrap="wrap">
-          <Flex align="center" gap="2" flexWrap="wrap">
+          <Flex
+            align="center"
+            gap="2"
+            flexWrap="wrap"
+            w={{
+              base: 'full',
+              md: 'auto',
+            }}
+          >
             <SearchPage resetPagination />
             <FilterServicesEstablishmentStatus />
+            <FilterServicesCategory establishmentId={establishment.id} />
+            <FilterServiceCategoryTag establishmentId={establishment.id} />
           </Flex>
 
-          <ServiceEstablishmentViewModeToggle
-            serviceEstablishmentViewMode={serviceEstablishmentViewMode}
-            onServiceEstablishmentViewModeChange={
-              changeServiceEstablishmentViewMode
-            }
+          <ViewModeToggle
+            options={SERVICE_ESTABLISHMENT_VIEW_MODE_OPTIONS}
+            value={serviceEstablishmentViewMode}
+            onValueChange={changeServiceEstablishmentViewMode}
           />
         </Flex>
 
@@ -120,7 +141,10 @@ function ServicesPage() {
                   key={item}
                   height="60px"
                   rounded="lg"
-                  bg={{ base: 'gray.200', _dark: 'gray.700/70' }}
+                  bg={{
+                    _light: 'gray.200',
+                    _dark: 'gray.700/70',
+                  }}
                 />
               )}
             </For>

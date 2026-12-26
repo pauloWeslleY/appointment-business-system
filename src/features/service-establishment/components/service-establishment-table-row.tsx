@@ -10,15 +10,16 @@ import {
 } from '@chakra-ui/react'
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react'
 
-import { tableRowsCss } from '@/theme/styles/global-styles'
+import { imgThumbnailCss, tableRowsCss } from '@/theme/styles/global-styles'
 
 import { useServiceEstablishmentTableRow } from '../hooks/use-service-establishment-table-row'
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 import MenuActionServicesTable from './menu-action-services-table'
+import ServiceCategoryBadge from './service-category-badge'
 import StatusServiceEstablishment from './status-service-establishment'
 
 interface ServiceEstablishmentTableRowProps {
-  service: ListServicesEstablishmentModel
+  service: ServicePageItemModel
   serviceDetailsId: string
   isServiceExpanded: boolean
   onToggleServiceDetails: (serviceId: string) => void
@@ -51,7 +52,12 @@ export default function ServiceEstablishmentTableRow({
 
       <Table.Cell>
         <HStack gap="3">
-          <Avatar.Root size="sm" shape="rounded" colorPalette="primary">
+          <Avatar.Root
+            size="sm"
+            shape="rounded"
+            css={imgThumbnailCss}
+            colorPalette="primary"
+          >
             {service.imageUrl && (
               <Avatar.Image src={service.imageUrl} alt="Imagem do serviço" />
             )}
@@ -70,6 +76,10 @@ export default function ServiceEstablishmentTableRow({
             </Text>
           </Stack>
         </HStack>
+      </Table.Cell>
+
+      <Table.Cell>
+        <ServiceCategoryBadge serviceCategory={service.category} />
       </Table.Cell>
 
       <Table.Cell>

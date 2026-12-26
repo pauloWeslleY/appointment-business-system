@@ -21,45 +21,44 @@ export function SubscriptionCancellation() {
     !subscription?.cancellationRequested
 
   return (
-    <>
-      {showCancellationSection && (
-        <SubscriptionSection>
-          <Heading size="md">Cancelar a próxima renovação</Heading>
-          <Text mt="2" mb="4">
-            Sem multa. O acesso continua até o fim do período pago. O
-            cancelamento não gera reembolso proporcional automático.
-          </Text>
+    showCancellationSection && (
+      <SubscriptionSection>
+        <Heading size="md">Cancelar a próxima renovação</Heading>
 
-          {!isCancellationConfirmationOpen ? (
+        <Text mt="2" mb="4">
+          Sem multa. O acesso continua até o fim do período pago. O cancelamento
+          não gera reembolso proporcional automático.
+        </Text>
+
+        {!isCancellationConfirmationOpen ? (
+          <Button
+            variant="outline"
+            rounded="lg"
+            colorPalette="red"
+            onClick={handleRequestCancellation}
+          >
+            Solicitar cancelamento
+          </Button>
+        ) : (
+          <HStack flexWrap="wrap">
             <Button
-              variant="outline"
               rounded="lg"
               colorPalette="red"
-              onClick={handleRequestCancellation}
+              disabled={subscriptionCommandMutation.isPending}
+              onClick={handleConfirmCancellation}
             >
-              Solicitar cancelamento
+              Confirmar cancelamento da renovação
             </Button>
-          ) : (
-            <HStack flexWrap="wrap">
-              <Button
-                rounded="lg"
-                colorPalette="red"
-                disabled={subscriptionCommandMutation.isPending}
-                onClick={handleConfirmCancellation}
-              >
-                Confirmar cancelamento da renovação
-              </Button>
-              <Button
-                rounded="lg"
-                variant="ghost"
-                onClick={handleDismissCancellation}
-              >
-                Voltar
-              </Button>
-            </HStack>
-          )}
-        </SubscriptionSection>
-      )}
-    </>
+            <Button
+              rounded="lg"
+              variant="ghost"
+              onClick={handleDismissCancellation}
+            >
+              Voltar
+            </Button>
+          </HStack>
+        )}
+      </SubscriptionSection>
+    )
   )
 }

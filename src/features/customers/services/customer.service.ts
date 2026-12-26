@@ -7,18 +7,13 @@ import { HttpMethod } from '@/shared/protocols'
 import {
   CreateCustomerApiRequestSchema,
   CustomerIdApiRequestSchema,
-  CustomersEstablishmentApiRequestSchema,
   UpdateCustomerApiRequestSchema,
 } from '../schemas/customer-request.api.schema'
-import {
-  CustomerApiResponseSchema,
-  CustomersApiResponseSchema,
-} from '../schemas/customer-response.api.schema'
+import { CustomerApiResponseSchema } from '../schemas/customer-response.api.schema'
 import { UpdateStatusCustomerApiRequestSchema } from '../schemas/update-status-customer.api.schema'
 import type { CreateCustomerApiRequest } from '../types/create-customer.api.type'
 import type {
   CustomerApiResponse,
-  CustomersApiResponse,
   UpdateStatusCustomerApiRequest,
 } from '../types/customer-response.api.type'
 import type { UpdateCustomerApiRequest } from '../types/update-customer.api.type'
@@ -85,22 +80,4 @@ export async function getCustomerByIdService(
   })
 
   return parseCustomerResponse(validate.errors(response))
-}
-
-export async function getCustomersService(
-  establishmentId: string,
-): Promise<CustomersApiResponse> {
-  const id = CustomersEstablishmentApiRequestSchema.parse(establishmentId)
-  const { api, validate } = httpDependencies<CustomersApiResponse>()
-  const response = await api.request({
-    method: HttpMethod.GET,
-    url: '/admin/customers/establishment/' + id,
-  })
-
-  const parsed = CustomersApiResponseSchema.safeParse(validate.errors(response))
-  if (!parsed.success) {
-    throw new BadRequestError(z.prettifyError(parsed.error))
-  }
-
-  return parsed.data
 }

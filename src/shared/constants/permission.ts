@@ -15,6 +15,7 @@ export const RESOURCES = {
   ADDRESS: 'address',
   APPOINTMENT: 'appointment',
   SERVICE: 'service',
+  CATEGORY: 'category',
   CUSTOMER: 'customer',
   ESTABLISHMENT: 'establishment',
   OPENING_HOURS: 'openingHours',
@@ -29,6 +30,8 @@ export const PERMISSION_ACTIONS = {
   DELETE: 'delete',
   CANCEL: 'cancel',
   CONCLUDE: 'conclude',
+  CHANGE_STATUS: 'changeStatus',
+  CHANGE_VISIBILITY: 'changeVisibility',
 } as const
 
 export type PermissionActionType =
@@ -51,6 +54,7 @@ export const mapLabelResource: Record<ResourceType, string> = {
   [RESOURCES.ADDRESS]: 'Endereços',
   [RESOURCES.APPOINTMENT]: 'Agendamentos',
   [RESOURCES.SERVICE]: 'Serviços',
+  [RESOURCES.CATEGORY]: 'Categorias',
   [RESOURCES.CUSTOMER]: 'Clientes',
   [RESOURCES.ESTABLISHMENT]: 'Estabelecimentos',
   [RESOURCES.OPENING_HOURS]: 'Horários de funcionamento',
@@ -64,6 +68,8 @@ export const mapLabelActions = (actions: string[]) => {
     delete: 'Excluir',
     cancel: 'Cancelar',
     conclude: 'Concluir',
+    changeStatus: 'Alterar status',
+    changeVisibility: 'Alterar visibilidade',
   }
   const labeledActions = actions.map(
     (action) => mapLabelAction[action] ?? action,

@@ -15,6 +15,7 @@ export const MenuSettingsEstablishment = Object.assign(
     LINKS: 'links',
     COLORS: 'colors',
     SUMMARY: 'summary',
+    STAFFING_MODE: 'staffing-mode',
   } as const,
 )
 

@@ -6,12 +6,18 @@ export function useSubscriptionSelect(
   selectItems: SubscriptionSelectItem[],
   onSelectionChange: (selectedValue: string) => void,
 ) {
-  const selectCollection = createListCollection({ items: selectItems })
+  const selectCollection = createListCollection({
+    items: selectItems,
+  })
+
   const handleSelectValueChange = (selectedValues: string[]) => {
     if (selectedValues[0]) {
       onSelectionChange(selectedValues[0])
     }
   }
 
-  return { selectCollection, handleSelectValueChange }
+  return {
+    selectCollection,
+    handleSelectValueChange,
+  }
 }

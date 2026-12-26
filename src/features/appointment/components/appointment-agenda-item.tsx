@@ -1,20 +1,20 @@
 import {
   Badge,
   Button,
-  For,
-  // Flex,
   Grid,
   HStack,
   Icon,
   SimpleGrid,
   Stack,
   Text,
+  VStack,
 } from '@chakra-ui/react'
-import { Check, SmartphoneIcon, UserCircle2Icon } from 'lucide-react'
+import { CheckIcon } from 'lucide-react'
 
 import { useAppointmentAgendaItem } from '../hooks/use-appointment-agenda-item'
 import { appointmentStatusLabel } from '../types/appointment-status.type'
 import type { GetAppointmentByEstablishmentModel } from '../types/get-appointment-by-establishment.model'
+import AppointmentCustomerInfo from './appointment-customer-info'
 import MenuCardAppointment from './menu-card-appointment'
 
 interface AppointmentAgendaItemProps {
@@ -27,9 +27,7 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
     appointmentStatusColor,
     appointmentStartTime,
     appointmentDuration,
-    detailedCustomer,
-    detailedProfessional,
-    detailedServiceAppointment,
+    appointmentSummary,
     isUpdatingAppointmentStatus,
     applyAppointmentStatusAction,
   } = useAppointmentAgendaItem(appointment)
@@ -50,10 +48,18 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
         gap="0"
         color={{ _light: 'gray.700', _dark: 'gray.200' }}
         pe={{ base: '0', md: '6' }}
-        borderRightWidth={{ base: '0', md: '1px' }}
-        borderColor={{ _light: 'gray.300', _dark: 'secondary.500/20' }}
+        borderRightWidth={{ base: '0', md: '3px' }}
+        borderColor={{
+          _light: `${appointmentStatusColor}.300`,
+          _dark: `${appointmentStatusColor}.500`,
+        }}
       >
-        <Text fontSize="xl" fontWeight="bold" lineHeight="short">
+        <Text
+          fontSize="xl"
+          fontWeight="bold"
+          lineHeight="short"
+          color={{ _light: 'primary.600', _dark: 'primary.200' }}
+        >
           {appointmentStartTime}
         </Text>
         <Text fontSize="sm" color={{ _light: 'gray.500', _dark: 'gray.400' }}>
@@ -63,84 +69,58 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
 
       <SimpleGrid
         flex="1"
-        columns={{ base: 1, md: detailedProfessional ? 4 : 3 }}
+        columns={{ base: 1, md: 3 }}
         alignItems="center"
         gap="0"
+        css={{
+          '& .service-info': {
+            spaceY: 1.5,
+          },
+        }}
       >
-        <div>
+        <div className="service-info">
           <Text
             truncate
             fontWeight="semibold"
-            color={{ _light: 'sea.700', _dark: 'sea.200' }}
+            color={{ _light: 'sea.700', _dark: 'sea.400' }}
           >
-            {detailedServiceAppointment?.name ?? appointment.serviceName}
+            {appointmentSummary.service.name}
           </Text>
-          <Badge size="sm" rounded="md" variant="outline" colorPalette="gray">
-            {detailedServiceAppointment?.price}
-          </Badge>
+
+          <Text fontSize="sm" color={{ _light: 'gray.500', _dark: 'gray.400' }}>
+            {appointmentSummary.service.price}
+          </Text>
         </div>
 
-        <div>
-          <For
-            each={[
-              {
-                icon: UserCircle2Icon,
-                name: detailedCustomer?.name ?? appointment.customerName,
-                field: 'name',
-              },
-              {
-                icon: SmartphoneIcon,
-                name: detailedCustomer?.phoneNumber ?? 'N/A',
-                field: 'phoneNumber',
-              },
-            ]}
-          >
-            {(customer) => (
-              <HStack gap="2">
-                <Icon
-                  as={customer.icon}
-                  boxSize="4"
-                  color={{ _light: 'primary.700', _dark: 'primary.300' }}
-                />
-                <Text
-                  fontWeight="medium"
-                  truncate
-                  color={
-                    customer.field === 'name'
-                      ? { _light: 'sea.700', _dark: 'sea.200' }
-                      : { _light: 'gray.400', _dark: 'gray.500/70' }
-                  }
-                >
-                  {customer.name}
-                </Text>
-              </HStack>
-            )}
-          </For>
-        </div>
+        <VStack align="flex-start" gap="2">
+          <AppointmentCustomerInfo
+            name={appointmentSummary.customer.name}
+            phoneNumber={appointmentSummary.customer.phoneNumber}
+          />
 
-        {detailedProfessional && (
           <Text
             css={{
               '& strong': {
+                fontSize: 'sm',
                 letterSpacing: 'wider',
                 fontWeight: 'medium',
-                color: { _light: 'sea.700', _dark: 'sea.200' },
+                color: { _light: 'sea.700', _dark: 'sea.400' },
               },
             }}
           >
-            <strong>Profissional(a)</strong>
+            <strong>Profissional(a):</strong>
             <Text
               as="span"
-              display="block"
               fontSize="xs"
               fontWeight="semibold"
               letterSpacing="wider"
-              color={{ _light: 'navy.700', _dark: 'navy.200' }}
+              ml="1.5"
+              color={{ _light: 'gray.700', _dark: 'gray.200' }}
             >
-              {detailedProfessional.name ?? 'N/A'}
+              {appointmentSummary.professionalName}
             </Text>
           </Text>
-        )}
+        </VStack>
 
         <HStack
           justify="flex-end"
@@ -148,30 +128,32 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
           flexShrink="0"
           ms={{ base: 'auto', md: '0' }}
         >
-          <Badge
-            px="3"
-            size="sm"
-            rounded="lg"
-            variant="subtle"
-            colorPalette={appointmentStatusColor}
-          >
-            {appointmentStatusLabel[appointment.status]}
-          </Badge>
-
-          {appointmentStatusAction && (
-            <Button
-              colorPalette={appointmentStatusAction.color}
-              size="2xs"
-              variant="ghost"
-              rounded="lg"
-              minW="28"
-              loading={isUpdatingAppointmentStatus}
-              onClick={applyAppointmentStatusAction}
+          <Stack justify="center" align="center">
+            <Badge
+              px="3"
+              size="sm"
+              rounded="md"
+              variant="surface"
+              colorPalette={appointmentStatusColor}
             >
-              <Icon as={Check} boxSize="4" />
-              {appointmentStatusAction.label}
-            </Button>
-          )}
+              {appointmentStatusLabel[appointment.status]}
+            </Badge>
+
+            {appointmentStatusAction && (
+              <Button
+                colorPalette={appointmentStatusAction.color}
+                size="2xs"
+                variant="ghost"
+                rounded="lg"
+                minW="28"
+                loading={isUpdatingAppointmentStatus}
+                onClick={applyAppointmentStatusAction}
+              >
+                <Icon as={CheckIcon} boxSize="4" />
+                {appointmentStatusAction.label}
+              </Button>
+            )}
+          </Stack>
 
           <MenuCardAppointment appointment={appointment} />
         </HStack>

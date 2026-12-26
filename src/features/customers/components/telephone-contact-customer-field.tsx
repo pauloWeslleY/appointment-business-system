@@ -1,30 +1,12 @@
 import { Flex, Icon, IconButton } from '@chakra-ui/react'
 import { Phone, Smartphone, Trash2 } from 'lucide-react'
-import { useController, useFormContext } from 'react-hook-form'
 import { PatternFormat } from 'react-number-format'
 
 import InputField from '@/components/input-field'
 import { Field } from '@/components/ui/field'
 import { Tooltip } from '@/components/ui/tooltip'
-import { FormatMask } from '@/shared/utils/formatted-mask'
 
-import type { CustomerFormData } from '../types/customer-form-data.type'
-
-const phoneFormats: Record<
-  CustomerFormData['phones'][number]['type'],
-  { label: string; mask: string; placeholder: string }
-> = {
-  telephone: {
-    label: 'Telefone',
-    mask: FormatMask.TELEPHONE,
-    placeholder: '(00) 0000-0000',
-  },
-  cellphone: {
-    label: 'Celular',
-    mask: FormatMask.CELLPHONE,
-    placeholder: '(00) 00000-0000',
-  },
-}
+import { useFieldTelephoneContactCustomer } from '../hooks/use-telephone-contact-customer-field'
 
 interface TelephoneContactCustomerFieldProps {
   index: number
@@ -37,25 +19,20 @@ const TelephoneContactCustomerField = ({
   canRemove,
   onRemove,
 }: TelephoneContactCustomerFieldProps) => {
-  const form = useFormContext<CustomerFormData>()
-  const { field: phone, fieldState: phoneState } = useController({
-    control: form.control,
-    name: `phones.${index}.phone`,
-    defaultValue: '',
-  })
-
-  const { field: phoneType } = useController({
-    control: form.control,
-    name: `phones.${index}.type`,
-    defaultValue: 'telephone',
-  })
-
-  const format = phoneFormats[phoneType.value]
+  const {
+    phone,
+    phoneState,
+    phoneFieldFormats,
+    isTelephoneSelected,
+    isCellphoneSelected,
+    handleSelectedTelephone,
+    handleSelectedCellphone,
+  } = useFieldTelephoneContactCustomer(index)
 
   return (
     <Flex wrap="wrap" gap="2" minW="0" maxW="full">
       <Field
-        label={format.label}
+        label={phoneFieldFormats.label}
         optionalText="*"
         invalid={!!phoneState.error}
         errorText={phoneState.error?.message}
@@ -67,8 +44,8 @@ const TelephoneContactCustomerField = ({
           aria-label="Telefone do cliente"
           value={phone.value}
           onValueChange={(values) => phone.onChange(values.value)}
-          format={format.mask}
-          placeholder={format.placeholder}
+          format={phoneFieldFormats.mask}
+          placeholder={phoneFieldFormats.placeholder}
           mask="_"
           customInput={InputField}
         />
@@ -98,8 +75,8 @@ const TelephoneContactCustomerField = ({
             alignSelf={{ base: 'center', xl: 'flex-start' }}
             size="xs"
             rounded="full"
-            variant={phoneType.value === 'telephone' ? 'subtle' : 'ghost'}
-            onClick={() => phoneType.onChange('telephone')}
+            variant={isTelephoneSelected ? 'subtle' : 'ghost'}
+            onClick={handleSelectedTelephone}
           >
             <Icon as={Phone} boxSize="4" />
           </IconButton>
@@ -111,8 +88,8 @@ const TelephoneContactCustomerField = ({
             alignSelf={{ base: 'center', xl: 'flex-start' }}
             size="xs"
             rounded="full"
-            variant={phoneType.value === 'cellphone' ? 'subtle' : 'ghost'}
-            onClick={() => phoneType.onChange('cellphone')}
+            variant={isCellphoneSelected ? 'subtle' : 'ghost'}
+            onClick={handleSelectedCellphone}
           >
             <Icon as={Smartphone} boxSize="4" />
           </IconButton>

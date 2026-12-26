@@ -1,19 +1,30 @@
 import {
   Box,
   Button,
+  defineStyle,
   Flex,
   For,
+  HStack,
+  Icon,
   Stack,
   type StackProps,
   Text,
+  Timeline,
 } from '@chakra-ui/react'
+import { Link } from '@tanstack/react-router'
+import { ArrowLeftIcon } from 'lucide-react'
 
-import Logotipo from '@/components/logotipo'
-import { ColorModeButton } from '@/components/ui/color-mode'
 import { getLandingHref } from '@/shared/config/site-domains'
 
-import { GeometricBackground } from './geometric-background'
+import AppointmentDemoBannerAuth from './appointment-demo-banner-auth'
 import ItemContentAuthLayout from './item-content-auth-layout'
+
+const colorTextCss = defineStyle({
+  color: {
+    _light: 'navy.800',
+    _dark: 'sea.100',
+  },
+})
 
 const BannerAuth = (props: StackProps) => {
   const landingHref = getLandingHref()
@@ -21,82 +32,105 @@ const BannerAuth = (props: StackProps) => {
   return (
     <Stack
       {...props}
-      display={{ base: 'none', xl: 'flex' }}
-      gap={{ base: '4', lg: '12' }}
       backdropFilter="blur(16px) saturate(160%)"
-      bg={{ _light: 'slate.200/40', _dark: 'navy.600/20' }}
-      p="10"
+      display={{
+        base: 'none',
+        xl: 'flex',
+      }}
+      bg={{
+        _light: 'slate.200/40',
+        _dark: 'navy.600/20',
+      }}
+      p={{
+        base: '4',
+        lg: '6',
+        '2xl': '10',
+      }}
       h="full"
       minH="2xl"
-      pos="relative"
       overflow="hidden"
     >
-      <GeometricBackground zIndex="-1" />
-
-      <Box
-        pos="absolute"
-        top="2"
-        right="2"
-        display={{ base: 'none', xl: 'block' }}
-      >
-        <ColorModeButton rounded="full" variant="ghost" />
-      </Box>
-
       {/* Logo and system name */}
-      <a href={landingHref}>
-        <Flex px="4" py="5" justify="flex-start">
-          <Logotipo
-            variant="horizontal"
-            w="38"
-            h="14"
-            objectFit="contain"
-            flexShrink="0"
-          />
-        </Flex>
-      </a>
+      <HStack justify="flex-end" w="full">
+        <Button
+          asChild
+          variant="plain"
+          size="xs"
+          rounded="xl"
+          transition="all 0.2s ease-in-out"
+          bg={{
+            _light: 'slate.300/40',
+            _dark: 'navy.900/20',
+          }}
+          color={{
+            _light: 'navy.700',
+            _dark: 'slate.200',
+          }}
+          _hover={{
+            color: {
+              _light: 'navy.500',
+              _dark: 'sea.500',
+            },
+          }}
+          className="group"
+        >
+          <Link to={landingHref}>
+            <Icon
+              as={ArrowLeftIcon}
+              _groupHover={{ transform: 'translateX(-2px)' }}
+            />
+            Voltar para o site
+          </Link>
+        </Button>
+      </HStack>
 
       {/* Main content: heading, description, and features list */}
-      <Flex flexDir="column" gap={{ base: '2', lg: '20' }}>
+      <Flex
+        flexDir="column"
+        justify="space-between"
+        h={{
+          base: 'auto',
+          xl: 'full',
+        }}
+      >
         <Box spaceY="4" maxW="xl">
           <Text
             as="h1"
-            fontSize={{ base: '2xl', lg: '5xl' }}
+            fontSize={{
+              base: '2xl',
+              lg: '5xl',
+            }}
             fontWeight="extrabold"
             fontFamily="heading"
             lineHeight="shorter"
             letterSpacing="short"
-            color="navy.700"
+            {...colorTextCss}
           >
             Sua agenda, seus clientes e seu negócio{' '}
-            <Text as="span" color={{ _light: 'sea.800', _dark: 'sea.100' }}>
+            <Text
+              as="span"
+              color={{
+                _light: 'sea.800',
+                _dark: 'sea.600',
+              }}
+            >
               em um só lugar.
             </Text>
           </Text>
 
-          <div>
-            <Text
-              fontWeight="medium"
-              fontSize="lg"
-              lineHeight="short"
-              letterSpacing="wider"
-              color="navy.700"
-            >
-              Organize horários, clientes e serviços com facilidade e faça o seu
-              negócio crescer.
-            </Text>
-
-            <Button asChild variant="plain" size="xs">
-              <a href={landingHref}>Voltar para o site</a>
-            </Button>
-          </div>
+          <Text
+            fontWeight="medium"
+            fontSize="lg"
+            lineHeight="short"
+            letterSpacing="wider"
+            {...colorTextCss}
+          >
+            Organize horários, clientes e serviços com facilidade e faça o seu
+            negócio crescer.
+          </Text>
         </Box>
 
-        <Box
-          w="full"
-          display="grid"
-          gridTemplateColumns="minmax(0, 1fr)"
-          gap={{ base: '2', lg: '6' }}
-        >
+        <Timeline.Root placeSelf="center" size="xl">
           <For
             each={[
               {
@@ -119,7 +153,9 @@ const BannerAuth = (props: StackProps) => {
               <ItemContentAuthLayout key={index} index={index} item={item} />
             )}
           </For>
-        </Box>
+        </Timeline.Root>
+
+        <AppointmentDemoBannerAuth />
       </Flex>
     </Stack>
   )

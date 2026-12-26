@@ -61,7 +61,7 @@ const ListInvitesSendPage = () => {
             <Table.Row {...tableRowsCss}>
               <For each={['E-mail', 'Papel', 'Status', 'Data de expiração']}>
                 {(column) => (
-                  <Table.ColumnHeader {...tableColumnsCss}>
+                  <Table.ColumnHeader key={column} {...tableColumnsCss}>
                     {column}
                   </Table.ColumnHeader>
                 )}

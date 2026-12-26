@@ -15,6 +15,7 @@ export function useDeleteOpeningHours(
   const { data: session } = useAppSession()
   const { mutate: deleteOpeningHours, isPending: isPendingDeleteOpeningHours } =
     useMutation(openingHoursMutationOptions.delete())
+
   const {
     data: openingHoursDataSummary,
     error: openingHoursErrorSummary,

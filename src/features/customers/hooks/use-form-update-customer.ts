@@ -21,10 +21,11 @@ export function useFormUpdateCustomer(customer: CustomerApiResponse) {
   const { isDirty: hasCustomerChanges, dirtyFields: changedCustomerFields } =
     formUpdateCustomer.formState
 
-  const { mutateAsync: updateCustomer, isPending: isPendingUpdateCustomer } =
+  const { mutate: updateCustomer, isPending: isPendingUpdateCustomer } =
     useMutation(customersMutationOptions.update())
+
   const onSubmitUpdateCustomer = formUpdateCustomer.handleSubmit(
-    async (data) => {
+    (customerFormData) => {
       if (isPendingUpdateCustomer) {
         return
       }
@@ -34,25 +35,28 @@ export function useFormUpdateCustomer(customer: CustomerApiResponse) {
         return
       }
 
-      try {
-        const updatedCustomer = await updateCustomer({
-          ...toCustomerRequestValues(data),
+      updateCustomer(
+        {
+          ...toCustomerRequestValues(customerFormData),
           gender: changedCustomerFields.gender
-            ? (data.gender?.[0] ?? null)
+            ? (customerFormData.gender?.[0] ?? null)
             : customer.gender,
           id: customer.id,
           userId: customer.userId,
-        })
-
-        formUpdateCustomer.reset(toCustomerFormValues(updatedCustomer))
-        toaster.success({ title: 'Cliente atualizado com sucesso' })
-      } catch (error) {
-        toaster.error({
-          title: 'Erro ao atualizar cliente',
-          description:
-            error instanceof Error ? error.message : 'Tente novamente',
-        })
-      }
+        },
+        {
+          onSuccess: (updatedCustomer) => {
+            formUpdateCustomer.reset(toCustomerFormValues(updatedCustomer))
+            toaster.success({ title: 'Cliente atualizado com sucesso' })
+          },
+          onError: (updateCustomerError) => {
+            toaster.error({
+              title: 'Erro ao atualizar cliente',
+              description: updateCustomerError.message || 'Tente novamente',
+            })
+          },
+        },
+      )
     },
   )
 

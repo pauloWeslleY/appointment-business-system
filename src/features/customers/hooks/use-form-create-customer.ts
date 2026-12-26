@@ -19,39 +19,46 @@ export function useFormCreateCustomer() {
     defaultValues: {
       name: '',
       email: '',
-      phones: [{ phone: '', type: 'telephone' }],
       notes: '',
       birthDate: '',
       gender: [],
+      phones: [
+        {
+          phone: '',
+          type: 'telephone',
+        },
+      ],
     },
   })
 
-  const { mutateAsync: createCustomer, isPending: isPendingCreateCustomer } =
+  const { mutate: createCustomer, isPending: isPendingCreateCustomer } =
     useMutation(customersMutationOptions.create())
-  const onSubmitCreateCustomer = formCreateCustomer.handleSubmit(
-    async (data) => {
-      if (isPendingCreateCustomer) {
-        return
-      }
 
-      try {
-        await createCustomer({
-          ...toCustomerRequestValues(data),
-          establishmentId: establishment.id,
-          userId: null,
-        })
+  const onSubmitCreateCustomer = formCreateCustomer.handleSubmit((data) => {
+    createCustomer(
+      {
+        ...toCustomerRequestValues(data),
+        establishmentId: establishment.id,
+        userId: null,
+      },
+      {
+        onSuccess: () => {
+          formCreateCustomer.reset()
+          toaster.success({ title: 'Cliente cadastrado com sucesso' })
+        },
+        onError: (error) => {
+          toaster.error({
+            title: 'Erro ao cadastrar cliente',
+            description: error.message || 'Tente novamente',
+          })
+        },
+      },
+    )
+  })
 
-        formCreateCustomer.reset()
-        toaster.success({ title: 'Cliente cadastrado com sucesso' })
-      } catch (error) {
-        toaster.error({
-          title: 'Erro ao cadastrar cliente',
-          description:
-            error instanceof Error ? error.message : 'Tente novamente',
-        })
-      }
-    },
-  )
-
-  return { formCreateCustomer, onSubmitCreateCustomer, isPendingCreateCustomer }
+  return {
+    formCreateCustomer,
+    onSubmitCreateCustomer,
+    isPendingCreateCustomer,
+  }
 }

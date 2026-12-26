@@ -2,20 +2,44 @@ import { parseAsInteger, useQueryState } from 'nuqs'
 
 import { toaster } from '@/components/ui/toaster'
 
+import { CREATE_ESTABLISHMENT_STEP } from '../constants/create-establishment-step'
 import { storageEstablishment } from '../helpers/storage-establishment'
+import { establishmentStaffingModeLabel } from '../types/establishment-staffing-mode.type'
+import { useEstablishmentStaffingModeSelection } from './use-establishment-staffing-mode-selection'
 
 export function useStepCreateEstablishment() {
   const [stepCreateEstablishment, setStepCreateEstablishment] = useQueryState(
     'step',
-    parseAsInteger.withDefault(0),
+    parseAsInteger.withDefault(CREATE_ESTABLISHMENT_STEP.STAFFING_MODE),
   )
-  const query = new URLSearchParams(window.location.search)
-  const hasCreatedAddress = query.get('address_create')
-  const hasCreatedOpeningHours = query.get('opening_hours_create')
+  const {
+    hasSelectedEstablishmentStaffingMode,
+    selectedEstablishmentStaffingMode: selectedOnboardingStaffingMode,
+  } = useEstablishmentStaffingModeSelection()
   const createdEstablishment = storageEstablishment.get()
 
+  const labelSelectedOnboardingStaffingMode = selectedOnboardingStaffingMode
+    ? establishmentStaffingModeLabel[selectedOnboardingStaffingMode]
+    : 'Selecionar modo de atendimento'
+
   const onChangeStepCreateEstablishment = (step: number) => {
-    if (!createdEstablishment?.created) {
+    const requiresEstablishmentStaffingMode =
+      step >= CREATE_ESTABLISHMENT_STEP.ESTABLISHMENT
+    const requiresCreatedEstablishment =
+      step >= CREATE_ESTABLISHMENT_STEP.ADDRESS
+
+    if (
+      requiresEstablishmentStaffingMode &&
+      !hasSelectedEstablishmentStaffingMode
+    ) {
+      toaster.warning({
+        title: 'Para prosseguir',
+        description: 'Escolha o modo de atendimento do estabelecimento.',
+      })
+      return
+    }
+
+    if (requiresCreatedEstablishment && !createdEstablishment?.created) {
       toaster.warning({
         title: 'Para prosseguir',
         description: 'Você precisa concluir o cadastro do estabelecimento.',
@@ -23,23 +47,11 @@ export function useStepCreateEstablishment() {
       return
     }
 
-    if (!hasCreatedAddress) {
-      toaster.warning({
-        title: 'Para prosseguir',
-        description: 'Você precisa cadastrar um endereço.',
-      })
-      return
-    }
-
-    if (!hasCreatedOpeningHours) {
-      toaster.warning({
-        title: 'Para prosseguir',
-        description: 'Você precisa cadastrar o horário de funcionamento.',
-      })
-      return
-    }
-
     setStepCreateEstablishment(step)
+  }
+
+  const goToCreateEstablishmentForm = () => {
+    void setStepCreateEstablishment(CREATE_ESTABLISHMENT_STEP.ESTABLISHMENT)
   }
 
   const nextStepCreateEstablishment = () => {
@@ -53,8 +65,10 @@ export function useStepCreateEstablishment() {
   return {
     createdEstablishment,
     stepCreateEstablishment,
+    goToCreateEstablishmentForm,
     nextStepCreateEstablishment,
     prevStepCreateEstablishment,
     onChangeStepCreateEstablishment,
+    labelSelectedOnboardingStaffingMode,
   }
 }

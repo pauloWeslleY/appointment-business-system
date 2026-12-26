@@ -11,4 +11,5 @@ const defaultOverviewDateRange = {
 export const DashboardOverviewRouteSearchSchema = z.object({
   to: z.string().optional().default(defaultOverviewDateRange.to),
   from: z.string().optional().default(defaultOverviewDateRange.from),
+  status_table: z.string().optional(),
 })

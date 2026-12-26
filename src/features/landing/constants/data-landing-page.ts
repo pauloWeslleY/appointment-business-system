@@ -2,43 +2,22 @@ import {
   CalendarCheck,
   ChartNoAxesCombined,
   ClipboardList,
-  Heart,
-  LockKeyhole,
   UserRound,
-  Zap,
 } from 'lucide-react'
 
-const landingWhatsAppBaseUrl = 'https://wa.me/5511958908360'
+import { setupHelpWhatsAppText } from '@/shared/helpers/link-whatsapp'
 
-export const landingWhatsAppHref = `${landingWhatsAppBaseUrl}?text=${encodeURIComponent('Olá! Gostaria de mais informações.')}`
-export const landingSetupHelpWhatsAppHref = `${landingWhatsAppBaseUrl}?text=${encodeURIComponent('Olá! Quero ajuda para configurar a agenda na Agendros. Meu negócio é ___ e fica em ___.')}`
+export const landingWhatsAppHref = setupHelpWhatsAppText(
+  'Olá! Gostaria de mais informações.',
+)
+
+export const landingSetupHelpWhatsAppHref = setupHelpWhatsAppText(
+  'Olá! Quero ajuda para configurar a agenda na Agendros. Meu negócio é ___ e fica em ___.',
+)
 
 export const backToTopScrollThreshold = 480
 
-export const benefits = [
-  {
-    icon: Zap,
-    title: 'Receba pedidos de agendamento online',
-    text: 'Compartilhe seu link para que os clientes vejam os horários disponíveis.',
-  },
-  {
-    icon: Heart,
-    title: 'Consulte o histórico do cliente',
-    text: 'Veja os atendimentos anteriores antes da próxima visita.',
-  },
-  {
-    icon: ChartNoAxesCombined,
-    title: 'Acompanhe os resultados',
-    text: 'Consulte os indicadores do negócio no painel.',
-  },
-  {
-    icon: LockKeyhole,
-    title: 'Solicite sinal nas reservas',
-    text: 'Mostre aos clientes os dados de pagamento cadastrados pelo seu estabelecimento.',
-  },
-]
-
-export const steps = [
+export const stepsSessionInfo = [
   {
     icon: UserRound,
     title: 'Crie a conta e ative o teste',
@@ -85,7 +64,7 @@ export const testimonials = [
   },
 ]
 
-export const questions = [
+export const questionsLandingPage = [
   {
     title: 'Como começo o teste grátis?',
     answer:
@@ -133,10 +112,8 @@ export const questions = [
   },
 ]
 
-export const navigation = [
+export const navigationLandingPage = [
   ['Recursos', '#recursos'],
   ['Planos', '#planos'],
   ['Dúvidas', '#duvidas'],
 ]
-
-export const reference = '/Landing Page SaaS de Agendamentos Moderno.png'

@@ -3,7 +3,7 @@ import { createFileRoute, Outlet, useLocation } from '@tanstack/react-router'
 import { MailsIcon, Users2 } from 'lucide-react'
 
 import Header from '@/components/layout/header'
-import PageLoader from '@/components/page-loader'
+import Loader from '@/components/loader'
 import { listInvitationsQueryOptions } from '@/features/invitations/queries/invitations.query-options'
 import StatsSummaryMembers from '@/features/members/pages/stats-summary-members'
 import { listMembersQueryOptions } from '@/features/members/queries/member.query-options'
@@ -28,7 +28,7 @@ export const Route = createFileRoute(
         invitationsResult?.invitations?.length.toString() ?? '0',
     }
   },
-  pendingComponent: PageLoader,
+  pendingComponent: Loader,
   component: RouteComponent,
   head: () => ({
     meta: [

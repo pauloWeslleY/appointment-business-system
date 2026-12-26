@@ -38,12 +38,16 @@ const StatInfoServiceEstablishment = ({
   ]
 
   return (
-    <SimpleGrid columns={{ base: 1, md: 2, xl: 3, '2xl': 5 }} gap="4" w="full">
+    <SimpleGrid
+      columns={{ base: 2, xl: 3, '2xl': 5 }}
+      gap={{ base: '2', md: '4' }}
+      w="full"
+    >
       <For each={getStatServiceEstablishment}>
         {(statService) => (
           <Stat.Root
             key={statService.title}
-            p="4"
+            p={{ base: '3', md: '4' }}
             shadow="xs"
             rounded="xl"
             bg={{ base: 'white', _dark: 'gray.950/40' }}
@@ -53,8 +57,12 @@ const StatInfoServiceEstablishment = ({
             borderLeftWidth="5px"
             borderLeftColor={`${statService.color}.500`}
           >
-            <Stat.Label>{statService.title}</Stat.Label>
-            <Stat.ValueText>{statService.value}</Stat.ValueText>
+            <Stat.Label fontSize={{ base: 'xs', md: 'sm' }}>
+              {statService.title}
+            </Stat.Label>
+            <Stat.ValueText fontSize={{ base: 'lg', md: '2xl' }}>
+              {statService.value}
+            </Stat.ValueText>
           </Stat.Root>
         )}
       </For>

@@ -17,10 +17,10 @@ import { getBadgeAppointmentColor } from '@/features/appointment/constants/get-b
 import { appointmentStatusLabel } from '@/features/appointment/types/appointment-status.type'
 import { formattedDateAndHours } from '@/shared/utils/formatted-date'
 
-import type { ServiceEstablishmentDetailsModel } from '../types/service-establishment-details.model'
+import type { ServiceEstablishmentDetailsApiResponse } from '../types/service-establishment-details-api-response'
 
 interface HistoryBookingServiceTableProps {
-  servicesBookings: ServiceEstablishmentDetailsModel['appointments']
+  servicesBookings: ServiceEstablishmentDetailsApiResponse['appointments']
 }
 
 const HistoryBookingServiceTable = ({

@@ -1,5 +1,10 @@
 import type { ProfessionalAvailabilityApiRequest } from '../types/professional-api.type'
 import type { ProfessionalPageApiRequest } from '../types/professional-page-api.type'
+import type {
+  ProfessionalAppointmentsFilters,
+  ProfessionalCustomersFilters,
+  ProfessionalPortfolioQueryScope,
+} from '../types/professional-portfolio-api.type'
 
 export const professionalsQueryKeys = {
   all: ['professionals'] as const,
@@ -40,5 +45,41 @@ export const professionalsQueryKeys = {
       'availability',
       userId ?? null,
       availabilityRequest,
+    ] as const,
+  portfolio: (professionalPortfolioScope: ProfessionalPortfolioQueryScope) =>
+    [
+      'professionals',
+      'portfolio',
+      {
+        userId: professionalPortfolioScope.userId ?? null,
+        organizationId: professionalPortfolioScope.organizationId ?? null,
+        establishmentId: professionalPortfolioScope.establishmentId,
+        professionalId: professionalPortfolioScope.professionalId,
+      },
+    ] as const,
+  portfolioMetrics: (
+    professionalPortfolioScope: ProfessionalPortfolioQueryScope,
+  ) =>
+    [
+      ...professionalsQueryKeys.portfolio(professionalPortfolioScope),
+      'metrics',
+    ] as const,
+  portfolioCustomers: (
+    professionalPortfolioScope: ProfessionalPortfolioQueryScope,
+    professionalCustomersFilters: ProfessionalCustomersFilters,
+  ) =>
+    [
+      ...professionalsQueryKeys.portfolio(professionalPortfolioScope),
+      'customers',
+      professionalCustomersFilters,
+    ] as const,
+  portfolioAppointments: (
+    professionalPortfolioScope: ProfessionalPortfolioQueryScope,
+    professionalAppointmentsFilters: ProfessionalAppointmentsFilters,
+  ) =>
+    [
+      ...professionalsQueryKeys.portfolio(professionalPortfolioScope),
+      'appointments',
+      professionalAppointmentsFilters,
     ] as const,
 }

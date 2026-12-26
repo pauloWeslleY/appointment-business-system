@@ -1,9 +1,29 @@
-import { Box, Flex, For, Grid, GridItem, VStack } from '@chakra-ui/react'
+import {
+  Box,
+  Container,
+  defineStyle,
+  Flex,
+  Grid,
+  GridItem,
+  VStack,
+} from '@chakra-ui/react'
 
 import { ColorModeButton } from '@/components/ui/color-mode'
 
 import BannerAuth from '../components/banner-auth'
-import { GEOMETRICS_LAYOUT } from '../constants/geometrics-layout'
+import FooterAuthLayout from '../components/footer-auth-layout'
+import GeometricBackground from '../components/geometric-background'
+import GeometricForm from '../components/geometric-form'
+
+const sectionAuthLayoutCss = defineStyle({
+  shadow: 'xs',
+  rounded: '4xl',
+  border: '1px solid',
+  borderColor: {
+    _light: 'slate.200',
+    _dark: 'slate.400/30',
+  },
+})
 
 const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -11,65 +31,101 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
       align="center"
       isolation="isolate"
       minH="dvh"
-      p={{ base: '4', md: '8' }}
-      bgGradient="to-tl"
-      gradientFrom={{ _light: 'navy.300', _dark: 'brand.navy' }}
-      gradientTo={{ _light: 'app.accent', _dark: 'app.primary' }}
+      p={{
+        base: '4',
+        md: '8',
+      }}
+      bgGradient="to-bl"
+      gradientFrom={{
+        _light: 'navy.300',
+        _dark: 'primary.400',
+      }}
+      gradientTo={{
+        _light: 'app.accent',
+        _dark: 'slate.950',
+      }}
+      pos="relative"
     >
       <Box
-        zIndex="1"
-        position="absolute"
-        inset="0"
-        overflow="hidden"
-        pointerEvents="none"
-        aria-hidden="true"
+        pos="absolute"
+        top="2"
+        right="2"
+        display={{
+          base: 'none',
+          xl: 'block',
+        }}
       >
-        <For each={GEOMETRICS_LAYOUT}>
-          {({ name, ...shapeProps }) => (
-            <Box key={name} position="absolute" {...shapeProps} />
-          )}
-        </For>
+        <ColorModeButton size="2xs" rounded="full" variant="ghost" />
       </Box>
+
+      <GeometricBackground
+        zIndex="-1"
+        display={{
+          base: 'none',
+          xl: 'block',
+        }}
+      />
+
+      <GeometricForm
+        zIndex="-1"
+        display={{
+          base: 'block',
+          xl: 'none',
+        }}
+      />
 
       <Grid
         zIndex="2"
-        templateColumns={{ base: '1fr', xl: '1fr 600px' }}
+        templateColumns={{
+          base: '1fr',
+          lg: 'repeat(2, 1fr)',
+        }}
         gap="2"
         w="full"
         h="full"
         flex="1"
       >
-        <BannerAuth
-          shadow="xs"
-          border="1px solid"
-          borderColor={{ _light: 'slate.200', _dark: 'slate.400/30' }}
-          rounded="4xl"
-        />
+        <BannerAuth css={sectionAuthLayoutCss} />
 
         <GridItem
-          colSpan={1}
-          shadow="xs"
           minW="0"
-          rounded="4xl"
-          border="1px solid"
-          borderColor={{ _light: 'slate.200', _dark: 'slate.400/30' }}
-          p={{ base: '4', md: '8' }}
-          bg={{ _light: 'slate.100/40', _dark: 'slate.900/40' }}
-          backdropFilter="blur(3px) saturate(160%)"
-          asChild
+          colSpan={{
+            base: 1,
+            lg: 2,
+            xl: 1,
+          }}
+          display="flex"
+          flexDir="column"
+          justifyContent="center"
         >
-          <Flex flexDir="column" justify="center" pos="relative">
+          <Flex
+            flexDir="column"
+            justify="center"
+            align="center"
+            pos="relative"
+            px={{
+              base: '4',
+              lg: '6',
+              '2xl': '40',
+            }}
+            flex="1"
+          >
             <Box
               pos="absolute"
               top="2"
               right="2"
-              display={{ base: 'block', xl: 'none' }}
+              display={{
+                base: 'block',
+                xl: 'none',
+              }}
             >
               <ColorModeButton rounded="full" variant="ghost" />
             </Box>
 
-            {children}
+            <Container maxW="breakpoint-md">{children}</Container>
           </Flex>
+
+          <FooterAuthLayout />
         </GridItem>
       </Grid>
     </VStack>

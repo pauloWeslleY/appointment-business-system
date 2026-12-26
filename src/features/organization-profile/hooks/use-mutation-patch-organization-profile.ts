@@ -9,7 +9,6 @@ import { organizationProfileQueryKeys } from '../queries/organization-profile-qu
 export function useMutationPatchOrganizationProfile() {
   return useMutation({
     ...organizationProfileMutationOptions.update(),
-
     onSuccess: async (_response, _variables, _result, context) => {
       await Promise.all([
         context.client.invalidateQueries({

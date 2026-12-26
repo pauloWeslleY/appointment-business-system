@@ -1,4 +1,3 @@
-import { createListCollection } from '@chakra-ui/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
@@ -6,24 +5,21 @@ import { type DefaultValues, useForm } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
 
+import { sessionStorageSelectedLegalEntity } from '../helpers/tax-information-session-storage'
 import { taxInformationMutationOptions } from '../queries/tax-information.mutation-options'
 import { taxInformationSummaryQueryOptions } from '../queries/tax-information.query-options'
 import { UpdateTaxInformationFormSchema } from '../schemas/update-tax-information-api.schema'
-import {
-  LEGAL_ENTITY_STATUSES,
-  mapStatusLegalEntity,
-} from '../types/tax-information-status.type'
 import type { UpdateTaxInformationFormType } from '../types/update-tax-information-api.type'
 
 export function useFormUpdateTaxInformation(
   onCloseDialogCreateTaxInformation: (open: boolean) => void,
 ) {
-  const selectedLegalEntityId =
-    sessionStorage.getItem('selected_legal_entity_id') ?? ''
+  const selectedLegalEntityId = sessionStorageSelectedLegalEntity.get()
   const {
     data: taxInformationSummary,
     isLoading: isLoadingTaxInformationSummary,
-  } = useQuery(taxInformationSummaryQueryOptions(selectedLegalEntityId))
+  } = useQuery(taxInformationSummaryQueryOptions(selectedLegalEntityId ?? ''))
+
   const formDefaultValueUpdateTaxInformation = useMemo<
     DefaultValues<UpdateTaxInformationFormType>
   >(
@@ -59,16 +55,9 @@ export function useFormUpdateTaxInformation(
     }
   }, [taxInformationSummary, reset, formDefaultValueUpdateTaxInformation])
 
-  const loadSelectStatusTaxtInformationFormSendInvite = createListCollection({
-    items: Object.values(LEGAL_ENTITY_STATUSES).map((taxStatus) => ({
-      label: mapStatusLegalEntity(taxStatus).label,
-      value: taxStatus,
-    })),
-  })
-
   const handleDialogUpdateTaxInformation = (open: boolean) => {
     onCloseDialogCreateTaxInformation(open)
-    sessionStorage.removeItem('selected_legal_entity_id')
+    sessionStorageSelectedLegalEntity.remove()
   }
 
   const handleUpdateTaxInformation = handleSubmit((data) => {
@@ -125,6 +114,5 @@ export function useFormUpdateTaxInformation(
     control,
     isPendingUpdateTaxInformation,
     isLoadingTaxInformationSummary,
-    loadSelectStatusTaxtInformationFormSendInvite,
   }
 }

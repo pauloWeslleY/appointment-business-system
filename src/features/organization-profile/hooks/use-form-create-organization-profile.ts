@@ -8,7 +8,8 @@ import {
 import { type DefaultValues, useForm, useWatch } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
-import { memberMutationOptions } from '@/features/members/queries/member.mutation-options'
+import { useAppSession } from '@/features/authentication/hooks/use-app-session'
+import { onboardingMutationOptions } from '@/features/onboarding/queries/onboarding.mutation-options'
 import { createSlug } from '@/shared/utils/create-slug'
 import {
   generateIdempotencyKey,
@@ -31,7 +32,10 @@ const formDefaultValues =
   })
 
 export function useFormCreateOrganizationProfile() {
-  const organizationSelection = useMutation(memberMutationOptions.create())
+  const { mutate: activateOnboardingOrganization } = useMutation(
+    onboardingMutationOptions.activateOrganization(),
+  )
+  const { refetch: refetchAppSession } = useAppSession()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const {
@@ -116,7 +120,7 @@ export function useFormCreateOrganizationProfile() {
         idempotencyKey: key,
       },
       {
-        onSuccess: async (organizationProfile) => {
+        onSuccess: (organizationProfile) => {
           idempotencyKeyStorage.deleteKey()
           reset(data)
 
@@ -125,19 +129,20 @@ export function useFormCreateOrganizationProfile() {
             return
           }
 
-          try {
-            await organizationSelection.mutateAsync({
-              organizationId: organizationProfile.organization.id,
-            })
-            navigate({ to: '/organization', replace: true })
-          } catch (error) {
-            toaster.error({
-              title: 'Ops! Não foi possível ativar a organização.',
-              description: (error as Error).message,
-            })
-
-            return
-          }
+          activateOnboardingOrganization(
+            { organizationId: organizationProfile.organization.id },
+            {
+              onSuccess: () => {
+                void refetchAppSession()
+              },
+              onError: (activateOnboardingOrganizationError) => {
+                toaster.error({
+                  title: 'Ops! Não foi possível ativar a organização.',
+                  description: activateOnboardingOrganizationError.message,
+                })
+              },
+            },
+          )
         },
         onError: (error) => {
           setError('root', { type: 'manual', message: error.message })

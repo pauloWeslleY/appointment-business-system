@@ -1,5 +1,4 @@
 import { Alert, Button, Card, chakra, HStack, Stack } from '@chakra-ui/react'
-import { Link } from '@tanstack/react-router'
 
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
@@ -9,13 +8,13 @@ import { useFormCreateAddress } from '../hooks/use-form-create-address'
 interface FormCreateAddressPageProps {
   establishmentId?: string
   onSaved?: () => void
-  allowSkip?: boolean
+  onSkip?: () => void
 }
 
 const FormCreateAddressPage = ({
   establishmentId,
   onSaved,
-  allowSkip = false,
+  onSkip,
 }: FormCreateAddressPageProps) => {
   const {
     formCreateAddress,
@@ -48,15 +47,15 @@ const FormCreateAddressPage = ({
           </chakra.fieldset>
 
           <HStack justify="flex-end" gap="2">
-            {allowSkip && (
+            {onSkip && (
               <Button
-                asChild
                 size="sm"
                 rounded="lg"
                 colorPalette="red"
                 variant="ghost"
+                onClick={onSkip}
               >
-                <Link to="/establishment">Pular</Link>
+                Continuar depois
               </Button>
             )}
             <Button

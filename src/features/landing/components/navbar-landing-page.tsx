@@ -2,6 +2,7 @@ import {
   Button,
   Container,
   Flex,
+  For,
   HStack,
   IconButton,
   Link as ChakraLink,
@@ -16,7 +17,7 @@ import { useState } from 'react'
 import Logotipo from '@/components/logotipo'
 import { getAdminHref, getCustomerHref } from '@/shared/config/site-domains'
 
-import { navigation } from '../constants/data-landing-page'
+import { navigationLandingPage } from '../constants/data-landing-page'
 
 const NavBarLandingPage = () => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -41,17 +42,19 @@ const NavBarLandingPage = () => {
           fontSize="md"
           color="brand.slate"
         >
-          {navigation.map(([label, href]) => (
-            <ChakraLink
-              key={href}
-              href={href}
-              color="brand.slate"
-              transition="colors"
-              _hover={{ color: 'sea.700' }}
-            >
-              {label}
-            </ChakraLink>
-          ))}
+          <For each={navigationLandingPage}>
+            {([label, href]) => (
+              <ChakraLink
+                key={href}
+                href={href}
+                color="brand.slate"
+                transition="colors"
+                _hover={{ color: 'sea.700' }}
+              >
+                {label}
+              </ChakraLink>
+            )}
+          </For>
         </HStack>
 
         <HStack gap="3" display={{ base: 'none', lg: 'flex' }}>
@@ -118,17 +121,19 @@ const NavBarLandingPage = () => {
             align="center"
             justify="center"
           >
-            {navigation.map(([label, href]) => (
-              <ChakraLink
-                key={href}
-                href={href}
-                color="brand.slate"
-                _hover={{ color: 'sea.700' }}
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </ChakraLink>
-            ))}
+            <For each={navigationLandingPage}>
+              {([label, href]) => (
+                <ChakraLink
+                  key={href}
+                  href={href}
+                  color="brand.slate"
+                  _hover={{ color: 'sea.700' }}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                </ChakraLink>
+              )}
+            </For>
 
             <Separator w="full" my="2" borderColor="slate.200" />
 

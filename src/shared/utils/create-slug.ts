@@ -1,10 +1,20 @@
-type Result<T> = { success: true; data: T } | { success: false; error: string }
+interface CreateSlugResultSuccess<T> {
+  success: true
+  data: T
+}
+
+interface CreateSlugResultFailure {
+  success: false
+  error: string
+}
+
+type Result<T> = CreateSlugResultSuccess<T> | CreateSlugResultFailure
 
 export function createSlug(value: string): Result<string> {
   if (typeof value !== 'string' || !value.trim()) {
     return {
       success: false,
-      error: 'O nome para gerar o slug é obrigatório.',
+      error: 'Informe o nome para gerar o slug é obrigatório.',
     }
   }
 

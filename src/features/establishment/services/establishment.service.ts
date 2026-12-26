@@ -18,6 +18,10 @@ import {
 } from '../schemas/get-opening-hours.schema'
 import { UpdateEstablishmentRequestSchema } from '../schemas/update-establishment.api.schema'
 import {
+  UpdateEstablishmentStaffingModeApiRequestSchema,
+  UpdateEstablishmentStaffingModeApiResponseSchema,
+} from '../schemas/update-establishment-staffing-mode.api.schema'
+import {
   UploadImageEstablishmentInputSchema,
   UploadImageEstablishmentRequestSchema,
 } from '../schemas/upload-image-establishment.schema'
@@ -33,6 +37,10 @@ import type {
 import type { GetOpeningHoursRequest } from '../types/opening-hours-request.type'
 import type { GetOpeningHoursResponse } from '../types/opening-hours-response.type'
 import type { UpdateEstablishmentRequest } from '../types/update-establishment-request.type'
+import type {
+  UpdateEstablishmentStaffingModeApiRequest,
+  UpdateEstablishmentStaffingModeApiResponse,
+} from '../types/update-establishment-staffing-mode.api.type'
 import type {
   UploadImageEstablishmentInput,
   UploadImageEstablishmentRequestParams,
@@ -236,4 +244,29 @@ export async function uploadEstablishmentImage(
     establishmentId: input.id,
     imageUrl: uploaded.key,
   })
+}
+
+export const updateEstablishmentStaffingModeService = async (
+  data: UpdateEstablishmentStaffingModeApiRequest,
+): Promise<UpdateEstablishmentStaffingModeApiResponse> => {
+  const { establishmentId, staffingMode } =
+    UpdateEstablishmentStaffingModeApiRequestSchema.parse(data)
+  const { api, validate } =
+    httpDependencies<UpdateEstablishmentStaffingModeApiResponse>()
+  const response = await api.request({
+    method: HttpMethod.PATCH,
+    url: `/admin/establishments/${establishmentId}/staffing-mode`,
+    body: { staffingMode },
+  })
+
+  const parsedResponse =
+    UpdateEstablishmentStaffingModeApiResponseSchema.safeParse(
+      validate.errors(response),
+    )
+
+  if (!parsedResponse.success) {
+    throw new BadRequestError(z.prettifyError(parsedResponse.error))
+  }
+
+  return parsedResponse.data
 }

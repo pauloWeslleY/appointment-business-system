@@ -16,7 +16,10 @@ export const GEOMETRICS_LAYOUT: GeometricShapeLayout[] = [
     opacity: 0.4,
     backgroundImage:
       'repeating-radial-gradient(circle, transparent 0 14px, var(--chakra-colors-brand-sea) 14px 20px)',
-    display: { base: 'none', md: 'block' },
+    display: {
+      base: 'none',
+      md: 'block',
+    },
   },
 
   // Meio anel
@@ -49,8 +52,8 @@ export const GEOMETRICS_LAYOUT: GeometricShapeLayout[] = [
   // Listras diagonais
   {
     name: 'diagonal-stripes',
-    top: '12%',
-    left: '62%',
+    top: '22%',
+    left: '92%',
     w: '140px',
     h: '140px',
     borderRadius: 'full',
@@ -107,7 +110,10 @@ export const GEOMETRICS_LAYOUT: GeometricShapeLayout[] = [
     bg: 'brand.sea',
     clipPath: 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)',
     opacity: 0.55,
-    display: { base: 'none', md: 'block' },
+    display: {
+      base: 'none',
+      md: 'block',
+    },
   },
 
   // Estrela
@@ -127,7 +133,7 @@ export const GEOMETRICS_LAYOUT: GeometricShapeLayout[] = [
   {
     name: 'zigzag',
     top: '82%',
-    left: '44%',
+    left: '74%',
     w: '160px',
     h: '24px',
     opacity: 0.6,
@@ -178,8 +184,8 @@ export const GEOMETRICS_LAYOUT: GeometricShapeLayout[] = [
   // Pontos extras
   {
     name: 'small-dot-center',
-    top: '48%',
-    left: '36%',
+    top: '98%',
+    left: '76%',
     w: '14px',
     h: '14px',
     borderRadius: 'full',
@@ -198,7 +204,7 @@ export const GEOMETRICS_LAYOUT: GeometricShapeLayout[] = [
   {
     name: 'small-dot-bottom-left',
     bottom: '6%',
-    left: '6%',
+    left: '86%',
     w: '18px',
     h: '18px',
     borderRadius: 'full',

@@ -17,7 +17,11 @@ import { useLogout } from '@/shared/hooks/use-logout'
 
 export const Route = createFileRoute('/business-access-required/')({
   head: () => ({
-    meta: [{ title: 'Acesso empresarial necessário | Agendros' }],
+    meta: [
+      {
+        title: 'Acesso empresarial necessário | Agendros',
+      },
+    ],
   }),
   component: BusinessAccessRequired,
 })

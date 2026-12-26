@@ -7,9 +7,10 @@ export const validateSearchDashboardQuery = (
     establishmentId: params?.establishmentId,
     from: params?.from,
     to: params?.to,
-  }).every(Boolean)
+  })
+  const validateParams = hasRequiredFilters.every(Boolean)
 
-  if (!hasRequiredFilters) {
+  if (!validateParams) {
     throw new Error('Missing required filters')
   }
 

@@ -37,6 +37,23 @@ A segregação obrigatória é: **route page (`src/pages`) → `feature/pages` �
 - `feature/pages` contém blocos de tela (ex.: `customers-table.page.tsx`) que servem para ser chamados dentro do componente da rota; não são telas completas nem são registrados diretamente como `component` de rota.
 - `feature/components` contém os componentes visuais usados por `feature/pages` e pelo componente da rota.
 
+### Prop drilling
+
+- Evite ao máximo o prop drilling. Um componente ou bloco de tela recebe no máximo **3 props**. Ultrapassar esse limite é aceitável somente em raras exceções, justificadas na revisão; repassar dados, estados e callbacks entre as camadas da tela não é exceção.
+- Não receba por props valores que o componente pode obter sozinho. Filtros, abas, paginação e seções leem e alteram o estado da URL (nuqs e `route.useSearch()`) e os dados remotos (TanStack Query) pelos hooks da feature, como `FilterCustomerStatus`, que não recebe props.
+- Cada componente chama o hook do comportamento que consome. O hook da tela (`use<Feature>Page`) expõe somente o que o componente da rota usa diretamente; não concentre nele os dados de todos os filhos para repassá-los.
+- Prefira composição com `children` ou slots (`ReactNode`) a fazer um componente intermediário receber dados apenas para encaminhá-los.
+- Estado compartilhado que não pertence à URL nem ao cache do TanStack Query deve ser exposto por um hook de contexto da feature, como `use-subscription-workspace-context.ts`, em vez de ser repassado por vários níveis.
+- Não agrupe props em objetos apenas para contornar o limite.
+
+### Tamanho e extração de componentes
+
+- Não extraia pequenos trechos de JSX para componentes separados. Mantenha o trecho no componente que o consome.
+- Antes de criar um componente, avalie o tamanho do trecho. **Componentes com menos de 25 linhas de código não devem ficar em arquivo próprio: mova o trecho para o componente que o chama.** Isso vale principalmente para botões, ações, wrappers de `Button`, filtros que só repassam props e listas simples.
+- Exemplo proibido: `CustomerAppointmentHistoryLoadMore`, um arquivo que apenas chamava novamente `useCustomerAppointmentHistory` e renderizava um `Button` "Carregar mais" dentro de um `Flex`. Esse `Button` deve ficar em `customer-appointment-history.page.tsx`, usando os valores do hook que a página já consome.
+- Separe em outro componente somente quando o trecho for extenso, tiver responsabilidade própria ou for reutilizado em mais de um lugar.
+- Não crie um componente só para chamar novamente um hook que o componente pai já consome. Use no pai os valores que ele já obteve.
+
 - `components`: componentes visuais da feature.
 - `pages`: blocos de tela chamados pelo componente da rota.
 - `hooks`: coordenação do comportamento da interface.
@@ -60,9 +77,11 @@ Não crie diretórios vazios nem uma arquitetura paralela para uma funcionalidad
 
 ### Desestruturação de `useMutation`
 
+**Regra primordial: execute mutations exclusivamente com `mutate`. É proibido usar `mutateAsync`, inclusive em handlers, effects, funções auxiliares e hooks de coordenação.** Trate sucesso, erro e finalização pelos callbacks `onSuccess`, `onError` e `onSettled`, passados nas options da mutation ou na chamada de `mutate`. Não aguarde o resultado com `await` nem encadeie `.then()`/`.catch()` sobre uma mutation.
+
 - Sempre desestruture o retorno de `useMutation` e de hooks que o retornam, como `useSaveEstablishmentSettings`. Não use `const mutation = useMutation(...)` seguido de `mutation.mutate` ou `mutation.isPending`.
-- Declare `mutate` primeiro e `isPending` em seguida. Desestruture `mutateAsync`, `error`, `data` ou `reset` somente quando forem usados.
-- Nomeie os aliases com a operação e o domínio, sem termos redundantes como `New`, `Mutation` ou `Data`: `mutate: createAppointment`, `isPending: isPendingCreateAppointment`, `error: createAppointmentError`, `reset: resetCreateAppointment`. Use `mutateAsync` somente quando o resultado precisar ser aguardado, com o mesmo padrão de nome.
+- Declare `mutate` primeiro e `isPending` em seguida. Desestruture `error`, `data` ou `reset` somente quando forem usados.
+- Nomeie os aliases com a operação e o domínio, sem termos redundantes como `New`, `Mutation` ou `Data`: `mutate: createAppointment`, `isPending: isPendingCreateAppointment`, `error: createAppointmentError`, `reset: resetCreateAppointment`.
 
 ```ts
 const { mutate: createAppointment, isPending: isPendingCreateAppointment } =

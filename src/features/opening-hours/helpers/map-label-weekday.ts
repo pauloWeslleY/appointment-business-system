@@ -1,20 +1,22 @@
+import type { ListOpeningHoursSummaryApiResponse } from '../types/opening-hours-response.api.type'
+
+type IntervalsType = ListOpeningHoursSummaryApiResponse['intervals']
+
 export const mapLabelWeekday = (weekday: number) => {
   const labels: Record<number, string> = {
+    0: 'Domingo',
     1: 'Segunda-feira',
     2: 'Terça-feira',
     3: 'Quarta-feira',
     4: 'Quinta-feira',
     5: 'Sexta-feira',
     6: 'Sábado',
-    7: 'Domingo',
   }
 
   return labels[weekday] ?? weekday
 }
 
-export const mapLabelOpeningHoursIntervals = (
-  intervals: { open: string; close: string }[],
-) => {
+export const mapLabelOpeningHoursIntervals = (intervals: IntervalsType) => {
   const formattedIntervals = intervals.map(
     (interval) => `${interval.open} - ${interval.close}`,
   )
@@ -23,9 +25,9 @@ export const mapLabelOpeningHoursIntervals = (
 }
 
 export const mapLabelOpeningHoursIntervalsSummary = (
-  intervals: { open: string; close: string }[],
+  intervals: IntervalsType,
 ) => {
-  return intervals.reduce<{ open: string; close: string }>(
+  return intervals.reduce<IntervalsType[number]>(
     (summary, interval) => {
       summary.open += `Aberto: ${interval.open}`
       summary.close += `Fechado: ${interval.close}`

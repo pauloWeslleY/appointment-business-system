@@ -1,6 +1,5 @@
 import {
   Alert,
-  Box,
   Button,
   chakra,
   HStack,
@@ -15,11 +14,11 @@ import {
 import { Link, useLocation } from '@tanstack/react-router'
 import { LogIn } from 'lucide-react'
 
-import Logotipo from '@/components/logotipo'
 import { Field } from '@/components/ui/field'
 import { PasswordInput } from '@/components/ui/password-input'
 import { inputFieldCss } from '@/theme/styles/global-styles'
 
+import FormHeaderAuthentication from '../components/form-header-authentication'
 import LegalDocumentsReference from '../components/legal-documents-reference'
 import { useLoginPage } from '../hooks/use-login-page'
 
@@ -40,6 +39,8 @@ const FormLoginPage = () => {
 
   return (
     <chakra.form
+      autoComplete="off"
+      noValidate
       onSubmit={handleSubmit(onSubmitLogin)}
       h="full"
       w="full"
@@ -47,38 +48,11 @@ const FormLoginPage = () => {
       flexDirection="column"
       justifyContent="center"
       gap={{ base: '4', md: '8' }}
-      autoComplete="off"
     >
-      <Stack gap={{ base: '4', md: '8' }}>
-        {/* Logo and system name */}
-        <Box asChild display={{ base: 'block', md: 'none' }}>
-          <Link to="/">
-            <div>
-              <Logotipo
-                variant="horizontal"
-                w="38"
-                h="14"
-                objectFit="contain"
-                flexShrink="0"
-              />
-            </div>
-          </Link>
-        </Box>
-
-        <div>
-          <Text
-            as="h2"
-            fontSize={{ base: '2xl', md: '3xl' }}
-            fontWeight="semibold"
-            color={{ _light: 'navy.800', _dark: 'sea.200' }}
-          >
-            Bem-vindo de volta
-          </Text>
-          <Text color={{ _light: 'gray.500', _dark: 'gray.400' }}>
-            Insira suas informações para continuar.
-          </Text>
-        </div>
-      </Stack>
+      <FormHeaderAuthentication
+        title="Bem-vindo de volta"
+        description="Insira suas informações para continuar."
+      />
 
       {hasRedirectToLogin && (
         <Alert.Root status="info" rounded="lg">
@@ -127,7 +101,12 @@ const FormLoginPage = () => {
             size="sm"
             px="0"
             transition="colors"
-            _hover={{ color: 'colorPalette.500' }}
+            _hover={{
+              color: {
+                _light: 'sea.600',
+                _dark: 'sea.300',
+              },
+            }}
           >
             <Link to="/forgot-password">Esqueçeu sua senha?</Link>
           </Button>
@@ -137,7 +116,6 @@ const FormLoginPage = () => {
           type="submit"
           w="full"
           rounded="lg"
-          variant="surface"
           loading={isSubmitting}
           loadingText="Processando..."
           colorPalette="brand"
@@ -174,30 +152,6 @@ const FormLoginPage = () => {
           </Button>
         </Stack>
 
-        <HStack
-          align="baseline"
-          flexWrap="wrap"
-          justify="flex-start"
-          alignSelf="flex-start"
-          gap="1"
-          fontSize="sm"
-        >
-          <Text>Ainda não tem uma conta?</Text>
-          <Button
-            rounded="lg"
-            asChild
-            variant="plain"
-            size="sm"
-            px="0"
-            transition="colors"
-            color={{ _light: 'sea.600', _dark: 'sea.400' }}
-            _hover={{ color: { _light: 'sea.900', _dark: 'sea.700' } }}
-          >
-            <Link to="/register" params={{ step: '0' }}>
-              Cadastre-se agora
-            </Link>
-          </Button>
-        </HStack>
         <LegalDocumentsReference />
       </VStack>
 

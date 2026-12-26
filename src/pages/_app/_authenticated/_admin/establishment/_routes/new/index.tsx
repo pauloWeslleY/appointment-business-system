@@ -4,6 +4,7 @@ import { z } from 'zod'
 
 import Header from '@/components/layout/header'
 import StepCreateEstablishmentPage from '@/features/establishment/pages/step-create-establishment.page'
+import { EstablishmentStaffingModeSchema } from '@/features/establishment/types/establishment-staffing-mode.type'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
 import { validateRoutePermission } from '@/shared/validations/validate-route-permission'
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute(
     }),
   validateSearch: z.object({
     step: z.coerce.number().optional().default(0),
+    staffing_mode: EstablishmentStaffingModeSchema.optional().catch(undefined),
   }),
   component: CreateEstablishmentPage,
 })

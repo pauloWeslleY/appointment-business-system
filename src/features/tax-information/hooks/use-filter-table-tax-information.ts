@@ -1,5 +1,4 @@
 import { createListCollection } from '@chakra-ui/react'
-import { useSearch } from '@tanstack/react-router'
 import {
   parseAsArrayOf,
   parseAsInteger,
@@ -8,35 +7,33 @@ import {
 } from 'nuqs'
 
 import {
-  mapStatusLegalEntity,
   TAX_INFORMATION_STATUSES,
+  type TaxInformationStatus,
 } from '../types/tax-information-status.type'
 
-export const loadCollectionPageSizesTaxInformation = createListCollection({
+export const collectionLimitTaxInformation = createListCollection({
   items: [5, 10, 50, 100].map((page) => ({
     value: page.toString(),
     label: page.toString(),
   })),
 })
 
-export const loadCollectionStatusTaxInformation = createListCollection({
-  items: TAX_INFORMATION_STATUSES.map((status) => ({
-    value: status,
-    label: mapStatusLegalEntity(status).label,
-  })),
-})
-
-export function useFilterTableTaxInformation() {
-  const { limit } = useSearch({ from: '/_app/_authenticated/_admin/settings/' })
-  const [filterTaxInformation, setFilterTaxInformation] = useQueryStates(
+export function useFilterTableTaxInformation(
+  startTransition: React.TransitionStartFunction,
+) {
+  const [
+    { limit: limitTaxInformation, status: statusTaxInformation },
+    setFilterTaxInformation,
+  ] = useQueryStates(
     {
-      limit: parseAsInteger.withDefault(limit ?? 5),
+      limit: parseAsInteger.withDefault(5),
       status: parseAsArrayOf(
         parseAsStringLiteral(TAX_INFORMATION_STATUSES),
       ).withDefault([]),
     },
     {
       shallow: true,
+      startTransition,
     },
   )
 
@@ -50,14 +47,14 @@ export function useFilterTableTaxInformation() {
   const onChangeStatusTaxInformation = (status: string[]) => {
     setFilterTaxInformation((prev) => ({
       ...prev,
-      status: status as typeof TAX_INFORMATION_STATUSES,
+      status: status as TaxInformationStatus,
     }))
   }
 
   const clearSelectTaxInformation = (value: 'limit' | 'status') => {
     const defaultValues = {
       limit: 5,
-      status: [] as typeof TAX_INFORMATION_STATUSES,
+      status: [] as TaxInformationStatus,
     }
 
     setFilterTaxInformation((prev) => ({
@@ -67,7 +64,8 @@ export function useFilterTableTaxInformation() {
   }
 
   return {
-    filterTaxInformation,
+    limitTaxInformation,
+    statusTaxInformation,
     onChangeLimitTaxInformation,
     onChangeStatusTaxInformation,
     clearSelectTaxInformation,

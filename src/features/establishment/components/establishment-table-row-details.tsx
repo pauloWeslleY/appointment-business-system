@@ -2,6 +2,7 @@ import {
   Avatar,
   Badge,
   Box,
+  Button,
   Card,
   DataList,
   Flex,
@@ -15,8 +16,9 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react'
-import { LinkIcon, StarIcon } from 'lucide-react'
+import { CopyIcon, LinkIcon, StarIcon } from 'lucide-react'
 
+import { formattedZipCode } from '@/shared/utils/formatted-mask'
 import { cardCss } from '@/theme/styles/global-styles'
 
 import { useEstablishmentTableRowDetails } from '../hooks/use-establishment-table-row-details'
@@ -46,10 +48,11 @@ export default function EstablishmentTableRowDetails({
     establishmentOpeningHoursByDay,
     establishmentTodayLabel,
     establishmentContacts,
-    establishmentStats,
-    establishmentGeneralDetails,
-    establishmentAppointments,
+    establishmentAddress,
+    establishmentNextAppointment,
     establishmentWebsiteUrl,
+    verifyEstablishmentPhone,
+    handleCopyCustomerAreaUrlEstablishment,
   } = useEstablishmentTableRowDetails(establishment)
 
   return (
@@ -105,7 +108,22 @@ export default function EstablishmentTableRowDetails({
               borderColor={establishmentSectionBorderColor}
               textAlign="center"
             >
-              <For each={establishmentStats}>
+              <For
+                each={[
+                  {
+                    label: 'Serviços',
+                    value: establishment.totalServices,
+                  },
+                  {
+                    label: 'Colaboradores',
+                    value: establishment.totalCollaborators,
+                  },
+                  {
+                    label: 'Avaliações',
+                    value: establishment.totalReviews,
+                  },
+                ]}
+              >
                 {(establishmentStat) => (
                   <Box key={establishmentStat.label} minW="0">
                     <Text
@@ -170,6 +188,16 @@ export default function EstablishmentTableRowDetails({
                   </Link>
                 </Flex>
               )}
+
+              <Button
+                variant="ghost"
+                size="xs"
+                rounded="lg"
+                onClick={handleCopyCustomerAreaUrlEstablishment}
+              >
+                <Icon as={CopyIcon} boxSize="4" />
+                Copiar link
+              </Button>
             </Stack>
           </Card.Body>
         </Card.Root>
@@ -185,7 +213,26 @@ export default function EstablishmentTableRowDetails({
                 gridTemplateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }}
                 gap="4"
               >
-                <For each={establishmentGeneralDetails}>
+                <For
+                  each={[
+                    {
+                      label: 'Fuso horário',
+                      value: establishment.timezone,
+                    },
+                    {
+                      label: 'CEP',
+                      value: formattedZipCode(establishment.address.zipCode),
+                    },
+                    {
+                      label: 'Endereço',
+                      value: establishmentAddress,
+                    },
+                    {
+                      label: 'Contatos',
+                      value: verifyEstablishmentPhone().list,
+                    },
+                  ]}
+                >
                   {(establishmentGeneralDetail) => (
                     <DataList.Item key={establishmentGeneralDetail.label}>
                       <DataList.ItemLabel>
@@ -204,7 +251,18 @@ export default function EstablishmentTableRowDetails({
           <GridItem>
             <EstablishmentDetailsSection title="Agendamentos">
               <DataList.Root orientation="horizontal">
-                <For each={establishmentAppointments}>
+                <For
+                  each={[
+                    {
+                      label: 'Hoje',
+                      value: `${establishment.todayAppointmentsTotal} agendamentos`,
+                    },
+                    {
+                      label: 'Próximo',
+                      value: establishmentNextAppointment,
+                    },
+                  ]}
+                >
                   {(establishmentAppointment) => (
                     <DataList.Item key={establishmentAppointment.label}>
                       <DataList.ItemLabel>

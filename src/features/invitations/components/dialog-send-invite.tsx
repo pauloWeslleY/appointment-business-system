@@ -49,7 +49,7 @@ const DialogSendInvite = () => {
       onOpenChange={(e) => handleDialogSendInvite(e.open)}
       placement="center"
       motionPreset="slide-in-bottom"
-      size="lg"
+      size={{ smDown: 'full', smToMd: 'sm', mdToLg: 'md', lg: 'lg' }}
     >
       <Dialog.Trigger asChild>
         <Button rounded="lg" size="xs">
@@ -81,7 +81,7 @@ const DialogSendInvite = () => {
                 />
               </Field>
 
-              <SimpleGrid columns={{ base: 1, md: 3 }} gap={4}>
+              <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={4}>
                 <Controller
                   control={control}
                   name="accessScope"

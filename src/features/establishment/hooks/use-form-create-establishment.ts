@@ -4,11 +4,14 @@ import { useForm } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
 import { organizationProfileSummaryQueryOptions } from '@/features/organization-profile/queries/organization-profile-query-options'
+import { createSlug } from '@/shared/utils/create-slug'
 
 import { storageEstablishment } from '../helpers/storage-establishment'
 import { establishmentMutationOptions } from '../queries/establishment.mutation-options'
 import { CreateEstablishmentFormDataSchema } from '../schemas/establishment-form.schema'
 import type { CreateEstablishmentFormData as CreateEstablishmentFormData } from '../types/establishment-form-data.type'
+import { EstablishmentStaffingMode } from '../types/establishment-staffing-mode.type'
+import { useEstablishmentStaffingModeSelection } from './use-establishment-staffing-mode-selection'
 import { useStepCreateEstablishment } from './use-step-create-establishment'
 
 export function useFormCreateEstablishment() {
@@ -16,6 +19,10 @@ export function useFormCreateEstablishment() {
   const { data: organizationProfile } = useQuery(
     organizationProfileSummaryQueryOptions(),
   )
+  const {
+    selectedEstablishmentStaffingMode: preselectedStaffingMode,
+    hasSelectedEstablishmentStaffingMode: isStaffingModePreselected,
+  } = useEstablishmentStaffingModeSelection()
 
   const formCreateEstablishment = useForm<CreateEstablishmentFormData>({
     resolver: zodResolver(CreateEstablishmentFormDataSchema),
@@ -25,7 +32,13 @@ export function useFormCreateEstablishment() {
       description: '',
       email: '',
       timezone: 'America/Sao_Paulo',
-      phones: [{ phone: '', type: 'telephone' }],
+      phones: [
+        {
+          phone: '',
+          type: 'telephone',
+        },
+      ],
+      staffingMode: preselectedStaffingMode ?? EstablishmentStaffingMode.TEAM,
     },
   })
 
@@ -33,6 +46,25 @@ export function useFormCreateEstablishment() {
     mutate: createEstablishment,
     isPending: isPendingCreateEstablishment,
   } = useMutation(establishmentMutationOptions.create())
+
+  function handleGenerateUrlCreateEstablishment() {
+    const slugResult = createSlug(formCreateEstablishment.getValues('name'))
+
+    if (!slugResult.success) {
+      toaster.error({
+        title: 'Digite o caminho da URL',
+        description: slugResult.error,
+      })
+      formCreateEstablishment.setError('name', {
+        type: 'manual',
+        message: 'Preencha o nome para gerar a URL',
+      })
+      return
+    }
+
+    formCreateEstablishment.clearErrors('name')
+    formCreateEstablishment.setValue('websiteUrl', slugResult.data)
+  }
 
   const handleCreateEstablishment = (data: CreateEstablishmentFormData) => {
     if (!organizationProfile) {
@@ -49,11 +81,14 @@ export function useFormCreateEstablishment() {
         imageUrl: null,
         email: data.email,
         timezone: data.timezone,
+        staffingMode: preselectedStaffingMode ?? data.staffingMode,
       },
       {
         onSuccess: (establishment) => {
           formCreateEstablishment.reset()
-          toaster.success({ title: 'Estabelecimento cadastrado' })
+          toaster.success({
+            title: 'Estabelecimento cadastrado',
+          })
           storageEstablishment.set({
             id: establishment.id,
             slug: establishment.slug,
@@ -73,7 +108,9 @@ export function useFormCreateEstablishment() {
 
   return {
     formCreateEstablishment,
+    isStaffingModePreselected,
     isPendingCreateEstablishment,
     handleCreateEstablishment,
+    handleGenerateUrlCreateEstablishment,
   }
 }

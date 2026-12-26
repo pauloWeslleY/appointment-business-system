@@ -1,4 +1,5 @@
 import {
+  AspectRatio,
   Box,
   Button,
   EmptyState,
@@ -40,7 +41,6 @@ const UploadImageEstablishment = ({
         md: 'repeat(2, minmax(0, 1fr))',
       }}
       gap="4"
-      mt="4"
     >
       <Fieldset.Root
         p="4"
@@ -75,7 +75,7 @@ const UploadImageEstablishment = ({
                     rounded="xl"
                     bg="gray.700/10"
                     borderColor={{
-                      base: 'gray.200',
+                      _light: 'gray.200',
                       _dark: 'secondary.500/20',
                     }}
                   >
@@ -120,16 +120,21 @@ const UploadImageEstablishment = ({
 
       <div>
         {establishment?.imageUrl ? (
-          <Image
-            border="1px solid"
-            borderColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
-            shadow="xs"
-            rounded="xl"
-            h="auto"
-            w="full"
-            fit="contain"
-            src={establishment.imageUrl}
-          />
+          <AspectRatio
+            maxW="500px"
+            ratio={4 / 3}
+            mt={{ base: 0, lg: 4 }}
+            mx="auto"
+          >
+            <Image
+              border="2px solid"
+              borderColor={{ _light: 'gray.200', _dark: 'secondary.400/20' }}
+              shadow="xs"
+              rounded="xl"
+              fit="cover"
+              src={establishment.imageUrl}
+            />
+          </AspectRatio>
         ) : (
           <EmptyState.Root h="full">
             <EmptyState.Content h="full">

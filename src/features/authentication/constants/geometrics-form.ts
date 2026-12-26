@@ -4,14 +4,11 @@ interface GeometricShape extends BoxProps {
   name: string
 }
 
-const DOT_PATTERN_SPACING = '18px'
-
 export const SHAPES: GeometricShape[] = [
-  // Formas grandes de base
   {
     name: 'top-circle',
-    top: '-180px',
-    left: '30%',
+    top: '-240px',
+    left: '46%',
     w: '420px',
     h: '420px',
     borderRadius: 'full',
@@ -24,7 +21,7 @@ export const SHAPES: GeometricShape[] = [
     w: '550px',
     h: '380px',
     borderRadius: 'full',
-    bg: 'brand.navy',
+    bg: 'brand.navy/40',
     transform: 'rotate(-35deg)',
   },
   {
@@ -44,7 +41,7 @@ export const SHAPES: GeometricShape[] = [
     w: '480px',
     h: '260px',
     borderRadius: 'full',
-    bg: 'brand.navy',
+    bg: 'brand.navy/70',
     transform: 'rotate(30deg)',
   },
 
@@ -62,8 +59,8 @@ export const SHAPES: GeometricShape[] = [
   },
   {
     name: 'center-right-ring',
-    top: '55%',
-    right: '22%',
+    top: '88%',
+    right: '52%',
     w: '120px',
     h: '120px',
     borderRadius: 'full',
@@ -72,25 +69,11 @@ export const SHAPES: GeometricShape[] = [
     display: { base: 'none', md: 'block' },
   },
 
-  // Semicírculo
-  {
-    name: 'left-half-circle',
-    top: '48%',
-    left: '12%',
-    w: '160px',
-    h: '80px',
-    borderTopRadius: 'full',
-    bg: 'brand.navy',
-    opacity: 0.8,
-    transform: 'rotate(-20deg)',
-    display: { base: 'none', md: 'block' },
-  },
-
   // Triângulo
   {
     name: 'top-right-triangle',
     top: '6%',
-    right: '28%',
+    right: '18%',
     w: '110px',
     h: '100px',
     bg: 'brand.sea',
@@ -102,70 +85,13 @@ export const SHAPES: GeometricShape[] = [
   // Losango
   {
     name: 'bottom-center-diamond',
-    bottom: '18%',
-    left: '48%',
+    bottom: '48%',
+    left: '54%',
     w: '70px',
     h: '70px',
     bg: 'brand.mint',
     transform: 'rotate(45deg)',
     borderRadius: '12px',
     opacity: 0.9,
-  },
-
-  // Grade de pontos
-  {
-    name: 'dot-grid',
-    top: '20%',
-    left: '66%',
-    w: '160px',
-    h: '120px',
-    opacity: 0.35,
-    backgroundImage:
-      'radial-gradient(var(--chakra-colors-brand-navy) 2.5px, transparent 2.5px)',
-    backgroundSize: `${DOT_PATTERN_SPACING} ${DOT_PATTERN_SPACING}`,
-    display: { base: 'none', md: 'block' },
-  },
-
-  // Pontos pequenos
-  {
-    name: 'small-dot-top',
-    top: '32%',
-    left: '48%',
-    w: '22px',
-    h: '22px',
-    borderRadius: 'full',
-    bg: 'brand.navy',
-  },
-  {
-    name: 'small-dot-bottom',
-    bottom: '30%',
-    right: '8%',
-    w: '16px',
-    h: '16px',
-    borderRadius: 'full',
-    bg: 'brand.sea',
-  },
-  {
-    name: 'small-dot-left',
-    bottom: '42%',
-    left: '26%',
-    w: '12px',
-    h: '12px',
-    borderRadius: 'full',
-    bg: 'brand.mint',
-  },
-
-  // Sinal de mais
-  {
-    name: 'plus-sign',
-    top: '68%',
-    left: '8%',
-    w: '40px',
-    h: '40px',
-    bg: 'brand.navy',
-    opacity: 0.6,
-    clipPath:
-      'polygon(38% 0, 62% 0, 62% 38%, 100% 38%, 100% 62%, 62% 62%, 62% 100%, 38% 100%, 38% 62%, 0 62%, 0 38%, 38% 38%)',
-    transform: 'rotate(15deg)',
   },
 ]

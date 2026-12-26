@@ -49,6 +49,7 @@ export function SubscriptionWorkspace() {
       <SubscriptionBilling />
 
       {subscriptions.canUpdate && <SubscriptionCancellation />}
+
       {subscriptionWorkspace.shouldShowSubscriptionNotices && (
         <SubscriptionNotices />
       )}

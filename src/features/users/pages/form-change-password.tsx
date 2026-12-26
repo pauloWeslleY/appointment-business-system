@@ -17,13 +17,13 @@ import {
 import { SaveIcon } from 'lucide-react'
 import { Controller } from 'react-hook-form'
 
+import PasswordRequirementsChecklist from '@/components/password-requirements-checklist'
 import PasswordStrengthMeter from '@/components/password-strength-meter'
 import { Field } from '@/components/ui/field'
 import { PasswordInput } from '@/components/ui/password-input'
 import { PASSWORD_MIN_LENGTH } from '@/shared/utils/regex-password-requirement'
 import { cardSectionCss, inputFieldCss } from '@/theme/styles/global-styles'
 
-import PasswordRequirementsChecklist from '../components/password-requirements-checklist'
 import { useFormChangePassword } from '../hooks/use-form-change-password'
 
 const CHANGE_PASSWORD_FORM_ID = 'change-password-form'

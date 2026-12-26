@@ -30,9 +30,14 @@ const SidebarInfoCustomer = ({
     <Dialog.Root
       placement="center"
       motionPreset="slide-in-bottom"
-      size="lg"
       open={open}
       onOpenChange={(e) => onOpen(e.open)}
+      size={{
+        smDown: 'full',
+        smToMd: 'sm',
+        mdToLg: 'md',
+        lg: 'lg',
+      }}
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
@@ -46,7 +51,10 @@ const SidebarInfoCustomer = ({
                 orientation="vertical"
                 gap="4"
                 display="grid"
-                gridTemplateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }}
+                gridTemplateColumns={{
+                  base: '1fr',
+                  md: 'repeat(2, 1fr)',
+                }}
               >
                 <For
                   each={[
@@ -95,7 +103,9 @@ const SidebarInfoCustomer = ({
                   {(item) => (
                     <DataList.Item
                       key={item.label}
-                      gridColumn={{ md: item.fullWidth ? '1 / -1' : 'auto' }}
+                      gridColumn={{
+                        md: item.fullWidth ? '1 / -1' : 'auto',
+                      }}
                     >
                       <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
                       <DataList.ItemValue>

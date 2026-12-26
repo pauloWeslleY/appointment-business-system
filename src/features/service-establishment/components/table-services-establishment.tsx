@@ -5,12 +5,12 @@ import { Fragment } from 'react'
 import { tableColumnsCss, tableRowsCss } from '@/theme/styles/global-styles'
 
 import { useTableServicesEstablishment } from '../hooks/use-table-services-establishment'
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 import ServiceEstablishmentTableRow from './service-establishment-table-row'
 import ServiceEstablishmentTableRowDetails from './service-establishment-table-row-details'
 
 interface TableServicesEstablishmentProps {
-  services: ListServicesEstablishmentModel[]
+  services: ServicePageItemModel[]
 }
 
 const TableServicesEstablishment = ({

@@ -26,9 +26,7 @@ const FormOpeningHoursFields = ({ form }: FormOpeningHoursFieldsProps) => {
             <RadioGroup.Root
               name={field.name}
               value={field.value.toString()}
-              onValueChange={({ value }) => {
-                field.onChange(value)
-              }}
+              onValueChange={({ value }) => field.onChange(value)}
             >
               <HStack gap="4" flexWrap="wrap">
                 <For
@@ -56,7 +54,15 @@ const FormOpeningHoursFields = ({ form }: FormOpeningHoursFieldsProps) => {
         )}
       />
 
-      <Flex gap="4" w="full" flexDir={{ base: 'column', sm: 'row' }}>
+      <Flex
+        gap="4"
+        w="full"
+        maxW="sm"
+        flexDir={{
+          base: 'column',
+          sm: 'row',
+        }}
+      >
         <Controller
           control={form.control}
           name="open"

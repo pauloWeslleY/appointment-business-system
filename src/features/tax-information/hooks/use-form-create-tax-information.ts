@@ -204,12 +204,14 @@ export function useFormCreateTaxInformation() {
         taxIdType: data.taxIdType[0],
       },
       {
-        onSuccess: async (_data, _variables, _result, context) => {
+        onSuccess: async (data, _variables, _result, context) => {
           reset()
           handleDialogCreateTaxInformation(false)
 
           await context.client.invalidateQueries({
-            queryKey: taxInformationQueryKeys.list({}),
+            queryKey: taxInformationQueryKeys.lists(
+              data.legalEntity.organizationId,
+            ),
           })
 
           toaster.success({

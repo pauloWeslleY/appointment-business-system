@@ -3,6 +3,7 @@ import {
   Button,
   Container,
   Flex,
+  For,
   Grid,
   Link,
   Stack,
@@ -13,7 +14,10 @@ import { ArrowRight } from 'lucide-react'
 import Logotipo from '@/components/logotipo'
 import { getAdminHref, getCustomerHref } from '@/shared/config/site-domains'
 
-import { landingWhatsAppHref, navigation } from '../constants/data-landing-page'
+import {
+  landingWhatsAppHref,
+  navigationLandingPage,
+} from '../constants/data-landing-page'
 
 const yearFooter = new Date().getFullYear()
 
@@ -66,11 +70,13 @@ const Footer = () => {
               fontSize="xs"
               align={{ base: 'center', lg: 'flex-start' }}
             >
-              {navigation.map(([label, href]) => (
-                <Link key={href} href={href} color="navy.200">
-                  {label}
-                </Link>
-              ))}
+              <For each={navigationLandingPage}>
+                {([label, href]) => (
+                  <Link key={href} href={href} color="navy.200">
+                    {label}
+                  </Link>
+                )}
+              </For>
             </Stack>
           </Box>
 

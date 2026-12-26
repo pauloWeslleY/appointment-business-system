@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
 import { establishmentByOrganizationQueryOptions } from '../queries/establishment.query-options'
+import { toEstablishmentOpeningFilter } from '../types/establishment-opening-filter.type'
 import type { EstablishmentOrganizationProfileApiResponse } from '../types/get-establishment-api.response.type'
 import { validateOpeningHoursEstablishment } from '../utils/validate-opening-hours-establishment'
 
@@ -42,7 +43,7 @@ export function useGetEstablishmentsByOrganization(
       const { establishmentOpen } =
         validateOpeningHoursEstablishment(establishment)
 
-      return String(establishmentOpen) === opening
+      return toEstablishmentOpeningFilter(establishmentOpen) === opening
     }
 
     const matchesStatusFilter = new Set(status?.split(',') ?? [])

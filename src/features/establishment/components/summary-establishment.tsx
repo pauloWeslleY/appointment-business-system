@@ -3,12 +3,15 @@ import {
   Box,
   DataList,
   defineStyle,
+  EmptyState,
   For,
   SimpleGrid,
   Stack,
   Text,
+  VStack,
 } from '@chakra-ui/react'
 import { getRouteApi } from '@tanstack/react-router'
+import { ClockIcon } from 'lucide-react'
 
 import { openingHoursEstablishmentMapper } from '../helpers/opening-hours-establishment-mapper'
 import {
@@ -21,9 +24,15 @@ const establishmentRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
 const cssSectionSummaryEstablishment = defineStyle({
   borderWidth: '1px',
-  borderColor: { base: 'gray.200', _dark: 'secondary.500/20' },
+  borderColor: { _light: 'gray.200', _dark: 'secondary.500/20' },
   rounded: 'lg',
   p: '4',
+})
+
+const cssTitleSectionSummaryEstablishment = defineStyle({
+  color: { _light: 'sea.600', _dark: 'sea.300' },
+  fontWeight: 'semibold',
+  letterSpacing: 'wider',
 })
 
 const SummaryEstablishment = () => {
@@ -38,8 +47,11 @@ const SummaryEstablishment = () => {
       <Text>Dados gerais do estabelecimento</Text>
 
       <DataList.Root
-        orientation="horizontal"
+        orientation="vertical"
         css={cssSectionSummaryEstablishment}
+        display="grid"
+        gridTemplateColumns="repeat(2, 1fr)"
+        gap="4"
       >
         <For
           each={[
@@ -71,38 +83,36 @@ const SummaryEstablishment = () => {
             },
           ]}
         >
-          {(item) => {
-            return (
-              <DataList.Item key={item.label}>
-                <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
+          {(item) => (
+            <DataList.Item key={item.label}>
+              <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
 
-                {item.label === 'Status' && (
-                  <DataList.ItemValue>
-                    <Badge
-                      size="sm"
-                      rounded="lg"
-                      variant="surface"
-                      colorPalette={statusEstablishment.color}
-                    >
-                      {statusEstablishment.label}
-                    </Badge>
-                  </DataList.ItemValue>
-                )}
+              {item.label === 'Status' && (
+                <DataList.ItemValue>
+                  <Badge
+                    size="sm"
+                    rounded="lg"
+                    variant="surface"
+                    colorPalette={statusEstablishment.color}
+                  >
+                    {statusEstablishment.label}
+                  </Badge>
+                </DataList.ItemValue>
+              )}
 
-                {item.label !== 'Status' && (
-                  <DataList.ItemValue>{item.value}</DataList.ItemValue>
-                )}
-              </DataList.Item>
-            )
-          }}
+              {item.label !== 'Status' && (
+                <DataList.ItemValue>{item.value}</DataList.ItemValue>
+              )}
+            </DataList.Item>
+          )}
         </For>
       </DataList.Root>
 
       <SimpleGrid columns={{ base: 1, md: 2 }} gap="4">
         <Box spaceY="4" css={cssSectionSummaryEstablishment}>
-          <Text>Redes sociais</Text>
+          <Text css={cssTitleSectionSummaryEstablishment}>Redes sociais</Text>
 
-          <DataList.Root orientation="horizontal">
+          <DataList.Root orientation="vertical">
             <For
               each={[
                 {
@@ -132,9 +142,9 @@ const SummaryEstablishment = () => {
         </Box>
 
         <Box spaceY="4" css={cssSectionSummaryEstablishment}>
-          <Text>Links</Text>
+          <Text css={cssTitleSectionSummaryEstablishment}>Links</Text>
 
-          <DataList.Root orientation="horizontal">
+          <DataList.Root orientation="vertical">
             <For
               each={[
                 {
@@ -161,16 +171,34 @@ const SummaryEstablishment = () => {
       </SimpleGrid>
 
       <Stack css={cssSectionSummaryEstablishment} gap="4">
-        <Text>Horário de Funcionamento</Text>
+        <Text css={cssTitleSectionSummaryEstablishment}>
+          Horário de Funcionamento
+        </Text>
 
         {openingHoursByDay.length === 0 && (
-          <Text fontSize="sm" color="gray.500">
-            Sem horários disponíveis
-          </Text>
+          <EmptyState.Root>
+            <EmptyState.Content>
+              <EmptyState.Indicator>
+                <ClockIcon />
+              </EmptyState.Indicator>
+              <VStack textAlign="center">
+                <EmptyState.Title>Sem horários disponíveis</EmptyState.Title>
+                <EmptyState.Description>
+                  Nenhum horário de funcionamento foi configurado para este
+                  estabelecimento.
+                </EmptyState.Description>
+              </VStack>
+            </EmptyState.Content>
+          </EmptyState.Root>
         )}
 
         {openingHoursByDay.length > 0 && (
-          <DataList.Root orientation="horizontal">
+          <DataList.Root
+            orientation="vertical"
+            display="grid"
+            gridTemplateColumns="repeat(auto-fit, minmax(min(170px, 100%), 1fr))"
+            gap="4"
+          >
             <For each={openingHoursByDay}>
               {(item) => (
                 <DataList.Item key={item.day}>

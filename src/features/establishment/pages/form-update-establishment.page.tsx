@@ -54,7 +54,10 @@ const FormUpdateEstablishmentPage = ({
         h="340px"
         w="full"
         rounded="lg"
-        bg={{ _light: 'gray.100', _dark: 'gray.600' }}
+        bg={{
+          _light: 'gray.100',
+          _dark: 'gray.600',
+        }}
       />
     )
   }
@@ -95,9 +98,15 @@ const FormUpdateEstablishmentPage = ({
           </Field>
 
           <GridItem
-            colSpan={{ base: 1, xl: 2 }}
+            colSpan={{
+              base: 1,
+              xl: 2,
+            }}
             display="flex"
-            flexDirection={{ base: 'column', md: 'row' }}
+            flexDirection={{
+              base: 'column',
+              md: 'row',
+            }}
             gap="4"
           >
             <Field
@@ -182,7 +191,7 @@ const FormUpdateEstablishmentPage = ({
 
           <Field
             label="Descrição"
-            gridColumn="1 / -1"
+            gridColumn="span 2"
             invalid={!!formUpdateEstablishment.formState.errors.description}
             errorText={
               formUpdateEstablishment.formState.errors.description?.message
@@ -195,8 +204,11 @@ const FormUpdateEstablishmentPage = ({
           </Field>
 
           <Flex
-            flexDir={{ base: 'column', md: 'row' }}
-            gridColumn="1 / -1"
+            flexDir={{
+              base: 'column',
+              md: 'row',
+            }}
+            gridColumn="span 2"
             align="center"
             gap="2"
           >
@@ -217,7 +229,10 @@ const FormUpdateEstablishmentPage = ({
                   size: 'sm',
                   roundedTopLeft: 'xl',
                   roundedBottomLeft: 'xl',
-                  bg: { _light: 'slate.200', _dark: 'slate.800' },
+                  bg: {
+                    _light: 'slate.200',
+                    _dark: 'slate.800',
+                  },
                 }}
                 endElement={
                   <IconButton

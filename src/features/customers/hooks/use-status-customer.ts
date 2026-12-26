@@ -9,23 +9,28 @@ export function useStatusCustomer(
   customer: CustomerApiResponse,
   onClose: () => void,
 ) {
-  const { mutate: updateStatus, isPending: isPendingStatusCustomer } =
-    useMutation({
-      ...customersMutationOptions.status(),
-      onSuccess: () => {
-        toaster.success({ title: 'Status do cliente atualizado com sucesso' })
-        onClose()
-      },
-      onError: (error) => {
-        toaster.error({
-          title: 'Erro ao atualizar status do cliente',
-          description: error.message || 'Tente novamente',
-        })
-      },
-    })
+  const { mutate: updateCustomerStatus, isPending: isPendingStatusCustomer } =
+    useMutation(customersMutationOptions.status())
 
   const handleStatusCustomer = () => {
-    updateStatus({ id: customer.id, status: !customer.status })
+    updateCustomerStatus(
+      {
+        id: customer.id,
+        status: !customer.status,
+      },
+      {
+        onSuccess: () => {
+          toaster.success({ title: 'Status do cliente atualizado com sucesso' })
+          onClose()
+        },
+        onError: (updateCustomerStatusError) => {
+          toaster.error({
+            title: 'Erro ao atualizar status do cliente',
+            description: updateCustomerStatusError.message || 'Tente novamente',
+          })
+        },
+      },
+    )
   }
 
   return {

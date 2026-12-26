@@ -1,6 +1,6 @@
-import { Box, Flex, Icon, type IconProps, Text } from '@chakra-ui/react'
-import { BuildingComplex, CalendarCheck, Users } from 'lucide-react'
-import { type ElementType } from 'react'
+import { Icon, Timeline } from '@chakra-ui/react'
+
+import { itensTimeline } from '../helpers/itens-timeline'
 
 interface ItemContentAuthLayoutProps {
   index: number
@@ -10,79 +10,43 @@ interface ItemContentAuthLayoutProps {
   }
 }
 
-interface ItemContentIconProps {
-  icon: ElementType
-  bg: IconProps['bg']
-  color: IconProps['color']
-}
-
-const iconsSummary: Record<string, ItemContentIconProps> = {
-  '0': {
-    icon: CalendarCheck,
-    bg: { base: 'green.200', _dark: 'green.900/20' },
-    color: { base: 'green.700', _dark: 'green.300' },
-  },
-  '1': {
-    icon: Users,
-    bg: { base: 'blue.200', _dark: 'blue.900/20' },
-    color: { base: 'blue.700', _dark: 'blue.300' },
-  },
-  '2': {
-    icon: BuildingComplex,
-    bg: { base: 'purple.200', _dark: 'purple.900/20' },
-    color: { base: 'purple.700', _dark: 'purple.300' },
-  },
-} as const
-
 const ItemContentAuthLayout = ({ index, item }: ItemContentAuthLayoutProps) => {
-  const icon = iconsSummary[index.toString()]
+  const { icon, colorSchema } = itensTimeline(index)
 
   return (
-    <Flex
-      h="20"
-      w="full"
-      align="center"
-      gap="4"
-      rounded="2xl"
-      py="2"
-      px="6"
-      borderWidth="1px"
-      borderColor={{ base: 'slate.500/20', _dark: 'slate.200/10' }}
-      bg={{ base: 'whiteAlpha.300', _dark: 'blackAlpha.300' }}
-    >
-      <Flex
-        align="center"
-        justify="center"
-        rounded="full"
-        bg={icon.bg}
-        boxSize="10"
-        fontSize="sm"
-        fontWeight="light"
-        p="2"
-      >
-        {icon && <Icon as={icon.icon} color={icon.color} />}
-      </Flex>
-
-      <Box spaceY="1">
-        <Text
-          fontWeight="semibold"
-          fontSize="lg"
-          lineHeight="short"
-          color={{ base: 'slate.950', _dark: 'navy.800' }}
+    <Timeline.Item colorPalette={colorSchema}>
+      <Timeline.Connector>
+        <Timeline.Separator
+          borderColor={{
+            _light: 'slate.300',
+            _dark: 'slate.800',
+          }}
+        />
+        <Timeline.Indicator
+          outlineColor={{
+            _light: 'colorPalette.400/60',
+            _dark: 'colorPalette.600/30',
+          }}
+          bg={{
+            _light: 'colorPalette.200',
+            _dark: 'colorPalette.900',
+          }}
         >
-          {item.title}
-        </Text>
-        <Text
-          fontWeight="normal"
-          fontSize="sm"
-          lineHeight="short"
-          letterSpacing="wider"
-          color={{ base: 'blackAlpha.700', _dark: 'slate.300' }}
-        >
-          {item.description}
-        </Text>
-      </Box>
-    </Flex>
+          <Icon
+            as={icon}
+            color={{
+              _light: 'colorPalette.700',
+              _dark: 'colorPalette.400',
+            }}
+            boxSize="5"
+          />
+        </Timeline.Indicator>
+      </Timeline.Connector>
+      <Timeline.Content>
+        <Timeline.Title>{item.title}</Timeline.Title>
+        <Timeline.Description>{item.description}</Timeline.Description>
+      </Timeline.Content>
+    </Timeline.Item>
   )
 }
 

@@ -1,10 +1,10 @@
 import { useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 
 export function useTableServicesEstablishment(
-  services: ListServicesEstablishmentModel[],
+  services: ServicePageItemModel[],
 ) {
   const [expandedServiceId, setExpandedServiceId] = useState<string | null>(
     null,
@@ -13,6 +13,7 @@ export function useTableServicesEstablishment(
 
   const serviceTableColumns = [
     'Serviço',
+    'Categoria',
     'Preço',
     'Duração',
     'Agendamentos',

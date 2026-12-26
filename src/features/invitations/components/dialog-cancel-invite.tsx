@@ -21,7 +21,7 @@ const DialogCancelInvite = ({
 
   return (
     <Dialog.Root
-      size="sm"
+      size={{ lgDown: 'xs', lg: 'sm' }}
       open={open}
       onOpenChange={(e) => onOpen(e.open)}
       role="alertdialog"
@@ -29,7 +29,7 @@ const DialogCancelInvite = ({
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
-        <Dialog.Positioner>
+        <Dialog.Positioner px={{ smDown: '3' }}>
           <Dialog.Content css={contentCss}>
             <Dialog.Header>
               <Dialog.Title>Cancelar convite</Dialog.Title>

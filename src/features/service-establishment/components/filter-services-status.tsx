@@ -3,11 +3,16 @@ import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
 import { contentCss, inputFieldCss } from '@/theme/styles/global-styles'
 
+import {
+  mapLabelStatusServiceEstablishment,
+  STATUSES_SERVICE_ESTABLISHMENT,
+} from '../helpers/status-service-establishement'
+
 const loadCollectionStatusActives = createListCollection({
-  items: [
-    { label: 'Ativo', value: 'active' },
-    { label: 'Inativo', value: 'inactive' },
-  ],
+  items: STATUSES_SERVICE_ESTABLISHMENT.map((serviceEstablishmentStatus) => ({
+    label: mapLabelStatusServiceEstablishment(serviceEstablishmentStatus),
+    value: serviceEstablishmentStatus,
+  })),
 })
 
 const FilterServicesEstablishmentStatus = () => {

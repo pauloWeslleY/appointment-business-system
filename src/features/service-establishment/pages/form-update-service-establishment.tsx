@@ -1,20 +1,18 @@
 import {
   Alert,
-  Box,
+  AspectRatio,
   Button,
   chakra,
-  Flex,
-  GridItem,
-  HStack,
+  Fieldset,
+  Grid,
   Icon,
   Image,
-  Separator,
   SimpleGrid,
   Spinner,
-  Text,
 } from '@chakra-ui/react'
 import { getRouteApi } from '@tanstack/react-router'
 import { SaveIcon } from 'lucide-react'
+import { FormProvider } from 'react-hook-form'
 
 import FieldsServiceEstablishment from '../components/fields-service-establishment'
 import UploadImageServiceEstablishment from '../components/upload-image-service-establishment'
@@ -26,96 +24,100 @@ const serviceEstablishmentPageRoute = getRouteApi(
 
 const FormUpdateServiceEstablishment = () => {
   const serviceEstablishment = serviceEstablishmentPageRoute.useLoaderData()
-
   const {
-    errors,
-    control,
-    register,
-    handleSubmit,
-    isUpdatingServiceEstablishment,
+    formUpdateServiceEstablishment,
+    isPendingServiceEstablishment,
     onSubmitUpdateServiceEstablishment,
   } = useFormUpdateServiceEstablishment(serviceEstablishment)
 
   return (
-    <chakra.form
-      w="full"
-      display="flex"
-      flexDirection="column"
-      gap="4"
-      onSubmit={handleSubmit(onSubmitUpdateServiceEstablishment)}
-    >
-      <SimpleGrid columns={{ base: 1, md: 2 }} gap="4" w="full">
-        <FieldsServiceEstablishment
-          control={control}
-          register={register}
-          errors={errors}
-        />
-
-        <GridItem gridColumn="1 / -1" asChild>
-          <HStack>
-            <Text flexShrink="0">Imagem do serviço</Text>
-            <Separator
-              flex="1"
-              borderColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
-            />
-          </HStack>
-        </GridItem>
-
-        <GridItem gridColumn="1 / -1">
-          <Flex gap="2" flexWrap="wrap">
-            {serviceEstablishment.imageUrl && (
-              <Box flex="1" minW={{ base: 'full', md: '0' }}>
-                <Image
-                  border="1px solid"
-                  borderColor={{
-                    base: 'gray.200',
-                    _dark: 'secondary.500/20',
-                  }}
-                  rounded="xl"
-                  w="full"
-                  h="48"
-                  fit="contain"
-                  src={serviceEstablishment.imageUrl}
-                  alt={`Imagem atual do serviço ${serviceEstablishment.name}`}
-                />
-              </Box>
-            )}
-
-            <UploadImageServiceEstablishment
-              control={control}
-              errors={errors}
-            />
-          </Flex>
-        </GridItem>
-      </SimpleGrid>
-
-      <Button
-        type="submit"
-        size="sm"
-        rounded="lg"
-        w="fit"
-        alignSelf="flex-end"
-        colorPalette="brand"
-        loading={isUpdatingServiceEstablishment}
+    <FormProvider {...formUpdateServiceEstablishment}>
+      <chakra.form
+        noValidate
+        w="full"
+        display="flex"
+        flexDirection="column"
+        gap="4"
+        onSubmit={formUpdateServiceEstablishment.handleSubmit(
+          onSubmitUpdateServiceEstablishment,
+        )}
       >
-        <Icon as={SaveIcon} boxSize="5" />
-        Salvar alterações
-      </Button>
+        <Fieldset.Root disabled={isPendingServiceEstablishment}>
+          <Fieldset.Legend>Editar dados do serviço</Fieldset.Legend>
 
-      {isUpdatingServiceEstablishment && (
-        <Alert.Root
-          borderStartWidth="3px"
-          borderStartColor="colorPalette.600"
-          mt="2"
-          role="status"
+          <Fieldset.Content>
+            <SimpleGrid
+              columns={{
+                base: 1,
+                md: 2,
+              }}
+              gap="4"
+              w="full"
+            >
+              <FieldsServiceEstablishment />
+
+              <Grid
+                gap="2"
+                templateColumns={{
+                  base: '1fr',
+                  md: serviceEstablishment.imageUrl ? 'repeat(2, 1fr)' : '1fr',
+                }}
+              >
+                {serviceEstablishment.imageUrl && (
+                  <AspectRatio
+                    order="1"
+                    maxW="400px"
+                    ratio={4 / 3}
+                    rounded="xl"
+                    borderWidth="2px"
+                    borderColor={{
+                      _light: 'gray.300',
+                      _dark: 'secondary.400/20',
+                    }}
+                  >
+                    <Image
+                      src={serviceEstablishment.imageUrl}
+                      alt={`Imagem atual do serviço ${serviceEstablishment.name}`}
+                      objectFit="cover"
+                      rounded="xl"
+                    />
+                  </AspectRatio>
+                )}
+
+                <UploadImageServiceEstablishment />
+              </Grid>
+            </SimpleGrid>
+          </Fieldset.Content>
+        </Fieldset.Root>
+
+        <Button
+          type="submit"
+          size="sm"
+          rounded="lg"
+          w="fit"
+          alignSelf="flex-end"
+          colorPalette="brand"
+          loading={isPendingServiceEstablishment}
         >
-          <Alert.Indicator>
-            <Spinner size="sm" />
-          </Alert.Indicator>
-          <Alert.Title>Atualizando serviço...</Alert.Title>
-        </Alert.Root>
-      )}
-    </chakra.form>
+          <Icon as={SaveIcon} boxSize="5" />
+          Salvar alterações
+        </Button>
+
+        {isPendingServiceEstablishment && (
+          <Alert.Root
+            borderStartWidth="3px"
+            borderStartColor="colorPalette.600"
+            mt="2"
+            role="status"
+          >
+            <Alert.Indicator>
+              <Spinner size="sm" />
+            </Alert.Indicator>
+            <Alert.Title>Atualizando serviço...</Alert.Title>
+          </Alert.Root>
+        )}
+      </chakra.form>
+    </FormProvider>
   )
 }
 

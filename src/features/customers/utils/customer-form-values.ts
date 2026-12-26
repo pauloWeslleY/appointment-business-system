@@ -1,7 +1,6 @@
 import type { CustomerFormData } from '../types/customer-form-data.type'
 import type { CustomerApiResponse } from '../types/customer-response.api.type'
 
-// Telefone fixo tem DDD + 8 dígitos; os demais números são tratados como celular.
 const TELEPHONE_DIGITS_LENGTH = 10
 
 type CustomerPhoneType = CustomerFormData['phones'][number]['type']
@@ -20,6 +19,7 @@ export function toCustomerFormValues(
   customer: CustomerApiResponse,
 ): CustomerFormData {
   let gender: CustomerFormData['gender'] = []
+
   if (
     customer.gender === 'male' ||
     customer.gender === 'female' ||
@@ -27,6 +27,7 @@ export function toCustomerFormValues(
   ) {
     gender = [customer.gender]
   }
+
   return {
     name: customer.name,
     email: customer.email,
@@ -40,12 +41,10 @@ export function toCustomerFormValues(
   }
 }
 
-export function toCustomerRequestValues(data: CustomerFormData) {
-  return {
-    ...data,
-    phones: data.phones.map(({ phone }) => phone),
-    gender: data.gender?.[0] ?? null,
-    notes: data.notes || null,
-    birthDate: data.birthDate || null,
-  }
-}
+export const toCustomerRequestValues = (data: CustomerFormData) => ({
+  ...data,
+  phones: data.phones.map(({ phone }) => phone),
+  gender: data.gender?.[0] ?? null,
+  notes: data.notes || null,
+  birthDate: data.birthDate || null,
+})

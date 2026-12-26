@@ -7,3 +7,8 @@ export const formatCurrencyInCents = (amount: number) => {
 
   return formattedPrice.format(price)
 }
+
+export const convertCentsToCurrency = (amount?: number) => (amount ?? 0) / 100
+
+export const convertCurrencyToCents = (amount: number) =>
+  Math.round(amount * 100)

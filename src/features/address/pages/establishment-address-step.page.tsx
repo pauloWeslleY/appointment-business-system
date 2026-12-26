@@ -52,7 +52,7 @@ const EstablishmentAddressStepPage = ({
       <FormCreateAddressPage
         establishmentId={establishmentId}
         onSaved={onContinue}
-        allowSkip
+        onSkip={onContinue}
       />
     )
   }

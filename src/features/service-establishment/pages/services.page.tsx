@@ -15,10 +15,10 @@ import Loader from '@/components/loader'
 import CardServiceEstablishment from '../components/card-service-establishment'
 import TableServicesEstablishment from '../components/table-services-establishment'
 import { useServicesListPage } from '../hooks/use-services-list-page'
-import type { ListServicesEstablishmentModel } from '../types/list-services-establishment.model'
+import type { ServicePageItemModel } from '../types/service-page-api.type'
 
 interface ServicesListPageProps {
-  services: ListServicesEstablishmentModel[]
+  services: ServicePageItemModel[]
   totalServices: number
   isServicesTableViewMode: boolean
 }
@@ -63,7 +63,12 @@ const ServicesListPage = ({
 
       {!isChangingServicesPage && !isServicesTableViewMode && (
         <SimpleGrid
-          columns={{ base: 1, md: 2, xl: 3, '2xl': 4 }}
+          columns={{
+            base: 1,
+            md: 2,
+            xl: 3,
+            '2xl': 4,
+          }}
           gap="2"
           w="full"
         >
@@ -94,11 +99,11 @@ const ServicesListPage = ({
           />
         </Flex>
 
-        <Box>
+        <div>
           <Text fontSize="sm" color="gray.400">
             {visibleServicesCountLabel}
           </Text>
-        </Box>
+        </div>
       </HStack>
     </Box>
   )

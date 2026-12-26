@@ -1,7 +1,15 @@
 import { useChart } from '@chakra-ui/charts'
 import dayjs from 'dayjs'
-import { useMemo } from 'react'
+import { type ReactNode, useMemo } from 'react'
+import type { RenderableText, TooltipPayload } from 'recharts'
+import type { Payload } from 'recharts/types/component/DefaultTooltipContent'
 
+import { formatCurrencyInCents } from '@/shared/utils/formatted-price'
+
+import {
+  ChartBarName,
+  type ChartBarNameType,
+} from '../helpers/chart-bar-name-dashboard'
 import type { RevenueDashboardApiResponse } from '../types/get-revenue-dashboard.api.type'
 
 export function useRevenueEstablishmentCharts(
@@ -34,9 +42,39 @@ export function useRevenueEstablishmentCharts(
     return typeof value === 'number' ? value : 0
   }
 
+  function chartTooltipFormatter(value: any, name: any) {
+    const chartBar: Record<ChartBarNameType, string> = {
+      [ChartBarName.REVENUE]: formatCurrencyInCents(
+        typeof value === 'number' ? value : Number(value ?? 0),
+      ),
+      [ChartBarName.APPOINTMENTS]: String(value),
+    }
+
+    return chartBar[name as ChartBarNameType]
+  }
+
+  function formatterLabelChartTooltip(
+    label: ReactNode,
+    payload: TooltipPayload | readonly Payload<string | number, string>[],
+  ) {
+    const full = payload?.[0]?.payload?.fullDate
+    return full ? dayjs(full).format('DD/MM/YYYY') : label
+  }
+
+  function formattedLabelList(
+    label: RenderableText,
+    name?: 'date' | 'revenue' | 'appointments' | 'fullDate',
+  ) {
+    const revenue = typeof label === 'number' ? label : Number(label ?? 0)
+    return name === 'revenue' ? formatCurrencyInCents(revenue) : String(revenue)
+  }
+
   return {
     chartRevenue,
-    verifyNumber,
     revenueIfExists,
+    verifyNumber,
+    chartTooltipFormatter,
+    formatterLabelChartTooltip,
+    formattedLabelList,
   }
 }

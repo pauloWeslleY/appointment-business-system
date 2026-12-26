@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
-import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
+import { parseAsInteger, useQueryStates } from 'nuqs'
 import { useState } from 'react'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
-import { useDebouncedSearch } from '@/shared/hooks/use-debounced-search'
+import { useEstablishmentStaffingMode } from '@/features/establishment/hooks/use-establishment-staffing-mode'
 import { usePagination } from '@/shared/hooks/use-pagination'
 
 import { professionalPageQueryOptions } from '../queries/professional-page.query-options'
@@ -12,21 +12,23 @@ import { professionalPageQueryOptions } from '../queries/professional-page.query
 const establishmentDashboardRoute = getRouteApi(
   '/_app/_authenticated/dashboard/$slug',
 )
+const professionalsRoute = getRouteApi(
+  '/_app/_authenticated/dashboard/$slug/professionals/',
+)
 
 export function useProfessionalsPage() {
   const [professionalEditorState, setProfessionalEditorState] = useState<{
     professionalId: string
     professionalsScopeKey: string
   } | null>(null)
-  const [{ q: professionalsSearch, page: currentPage, page_size: pageSize }] =
-    useQueryStates({
-      q: parseAsString.withDefault(''),
-      page: parseAsInteger.withDefault(1),
-      page_size: parseAsInteger.withDefault(10),
-    })
+
+  const [{ page: currentPage, page_size: pageSize }] = useQueryStates({
+    page: parseAsInteger.withDefault(1),
+    page_size: parseAsInteger.withDefault(10),
+  })
+  const { q: professionalsSearchTerm = '' } = professionalsRoute.useSearch()
   const { establishment } = establishmentDashboardRoute.useLoaderData()
   const { data: session } = useAppSession()
-  const debouncedProfessionalsSearch = useDebouncedSearch(professionalsSearch)
   const professionalsScopeKey = `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishment.id}`
   const {
     data: professionalsPageData,
@@ -39,12 +41,11 @@ export function useProfessionalsPage() {
         establishmentId: establishment.id,
         page: currentPage,
         pageSize,
-        q: debouncedProfessionalsSearch,
+        q: professionalsSearchTerm,
       },
       session?.user.id,
       session?.session.activeOrganizationId,
     ),
-    enabled: debouncedProfessionalsSearch === professionalsSearch,
   })
   const professionals = professionalsPageData?.professionals ?? []
   const filteredProfessionalsCount = professionalsPageData?.total ?? 0
@@ -60,20 +61,29 @@ export function useProfessionalsPage() {
     handlePaginationChange: handleProfessionalsPageChange,
   } = usePagination(professionals, filteredProfessionalsCount)
 
+  const { isSoloEstablishment } = useEstablishmentStaffingMode()
+
   const openProfessionalEditor = (professionalId: string) =>
     setProfessionalEditorState({ professionalId, professionalsScopeKey })
 
   const closeProfessionalEditor = () => setProfessionalEditorState(null)
   const retryProfessionals = () => refetchProfessionals()
 
+  const hasNoVisibleProfessionals = visibleProfessionals.length === 0
+  const hasNoRegisteredProfessionals = (professionalsSummary?.total ?? 0) === 0
+  const hasProfessionalsPagination =
+    filteredProfessionalsCount > professionalsPagination.page_size
+
   return {
+    hasNoVisibleProfessionals,
+    hasProfessionalsPagination,
+    hasNoRegisteredProfessionals,
     professionals,
     visibleProfessionals,
     filteredProfessionalsCount,
     professionalsSummary,
     professionalsPagination,
     handleProfessionalsPageChange,
-    professionalsSearch,
     isLoadingProfessionals,
     professionalsError,
     retryProfessionals,
@@ -81,5 +91,6 @@ export function useProfessionalsPage() {
     openProfessionalEditor,
     closeProfessionalEditor,
     professionalsScopeKey,
+    isSoloEstablishment,
   }
 }
