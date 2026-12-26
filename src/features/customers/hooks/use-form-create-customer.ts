@@ -49,8 +49,7 @@ export function useFormCreateCustomer() {
         onError: (error) => {
           toaster.error({
             title: 'Erro ao cadastrar cliente',
-            description:
-              error instanceof Error ? error.message : 'Tente novamente',
+            description: error.message || 'Tente novamente',
           })
         },
       },

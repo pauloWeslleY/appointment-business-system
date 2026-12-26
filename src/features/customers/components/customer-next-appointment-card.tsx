@@ -16,8 +16,14 @@ const CustomerNextAppointmentCard = () => {
       p="4"
       rounded="xl"
       borderWidth="1px"
-      borderColor={{ _light: 'teal.200', _dark: 'teal.500/30' }}
-      bg={{ _light: 'teal.50', _dark: 'teal.500/10' }}
+      borderColor={{
+        _light: 'teal.200',
+        _dark: 'teal.500/30',
+      }}
+      bg={{
+        _light: 'teal.50',
+        _dark: 'teal.500/10',
+      }}
     >
       <Stack
         gap="0"
@@ -26,8 +32,14 @@ const CustomerNextAppointmentCard = () => {
         minW="16"
         py="2"
         rounded="lg"
-        bg={{ _light: 'teal.500', _dark: 'teal.400' }}
-        color={{ _light: 'white', _dark: 'gray.950' }}
+        bg={{
+          _light: 'teal.500',
+          _dark: 'teal.400',
+        }}
+        color={{
+          _light: 'white',
+          _dark: 'gray.950',
+        }}
       >
         <Text textStyle="xs" fontWeight="semibold">
           {customerNextAppointmentCard.monthLabel}

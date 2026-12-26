@@ -13,6 +13,7 @@ import { ColorModeButton } from '@/components/ui/color-mode'
 import BannerAuth from '../components/banner-auth'
 import FooterAuthLayout from '../components/footer-auth-layout'
 import GeometricBackground from '../components/geometric-background'
+import GeometricForm from '../components/geometric-form'
 
 const sectionAuthLayoutCss = defineStyle({
   shadow: 'xs',
@@ -49,12 +50,29 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
         pos="absolute"
         top="2"
         right="2"
-        display={{ base: 'none', xl: 'block' }}
+        display={{
+          base: 'none',
+          xl: 'block',
+        }}
       >
         <ColorModeButton size="2xs" rounded="full" variant="ghost" />
       </Box>
 
-      <GeometricBackground zIndex="-1" />
+      <GeometricBackground
+        zIndex="-1"
+        display={{
+          base: 'none',
+          xl: 'block',
+        }}
+      />
+
+      <GeometricForm
+        zIndex="-1"
+        display={{
+          base: 'block',
+          xl: 'none',
+        }}
+      />
 
       <Grid
         zIndex="2"
@@ -71,7 +89,11 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
 
         <GridItem
           minW="0"
-          colSpan={{ base: 1, lg: 2, xl: 1 }}
+          colSpan={{
+            base: 1,
+            lg: 2,
+            xl: 1,
+          }}
           display="flex"
           flexDir="column"
           justifyContent="center"
