@@ -13,7 +13,6 @@ import { ColorModeButton } from '@/components/ui/color-mode'
 import BannerAuth from '../components/banner-auth'
 import FooterAuthLayout from '../components/footer-auth-layout'
 import GeometricBackground from '../components/geometric-background'
-import GeometricForm from '../components/geometric-form'
 
 const sectionAuthLayoutCss = defineStyle({
   shadow: 'xs',
@@ -63,14 +62,6 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
         display={{
           base: 'none',
           xl: 'block',
-        }}
-      />
-
-      <GeometricForm
-        zIndex="-1"
-        display={{
-          base: 'block',
-          xl: 'none',
         }}
       />
 

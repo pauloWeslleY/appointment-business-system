@@ -89,7 +89,13 @@ function AppointmentPage() {
 
       <Box spaceY="4">
         <Card.Root variant="outline" css={cardSectionCss}>
-          <Stack gap="4">
+          <Stack
+            gap="4"
+            direction={{
+              base: 'column',
+              md: 'row',
+            }}
+          >
             <Flex align="center" gap="2" flexWrap="wrap">
               <SearchPage
                 resetPagination
@@ -98,18 +104,12 @@ function AppointmentPage() {
                   md: '200px',
                   xl: '450px',
                 }}
-                flex={{
-                  base: '1 1 auto',
-                }}
               />
 
               <FilterAppointmentsService
                 w={{
                   base: 'auto',
                   md: '250px',
-                }}
-                flex={{
-                  base: '1 1 auto',
                 }}
               />
             </Flex>

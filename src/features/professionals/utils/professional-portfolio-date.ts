@@ -5,12 +5,8 @@ import utc from 'dayjs/plugin/utc'
 dayjs.extend(utc)
 dayjs.extend(timezone)
 
-const PROFESSIONAL_PORTFOLIO_DATE_LOCALE = 'pt-br'
-
 function toEstablishmentDate(isoDate: string, establishmentTimezone: string) {
-  return dayjs(isoDate)
-    .tz(establishmentTimezone)
-    .locale(PROFESSIONAL_PORTFOLIO_DATE_LOCALE)
+  return dayjs(isoDate).tz(establishmentTimezone).locale('pt-br')
 }
 
 function capitalizeFirstLetter(text: string): string {
@@ -30,6 +26,7 @@ export function formatProfessionalCustomerLastVisit(
 ): string {
   const lastVisitDate = toEstablishmentDate(isoDate, establishmentTimezone)
   const today = dayjs().tz(establishmentTimezone)
+
   const daysSinceLastVisit = today
     .startOf('day')
     .diff(lastVisitDate.startOf('day'), 'day')
@@ -39,7 +36,6 @@ export function formatProfessionalCustomerLastVisit(
   }
 
   const daysLabel = daysSinceLastVisit === 1 ? 'dia' : 'dias'
-
   return `${lastVisitDate.format('DD MMM')} · há ${daysSinceLastVisit} ${daysLabel}`
 }
 
