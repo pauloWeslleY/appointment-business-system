@@ -1,4 +1,4 @@
-import { ESTABLISHMENT_WEBSITE_BASE } from '../constants/establishment-website'
+import { env } from '@/shared/config/env'
 
 export function getEstablishmentWebsitePath(value?: string | null): string {
   const website = value?.trim() ?? ''
@@ -12,12 +12,12 @@ export function getEstablishmentWebsitePath(value?: string | null): string {
     return website.slice(legacyBase.length)
   }
 
-  if (website === ESTABLISHMENT_WEBSITE_BASE) {
+  if (website === env.VITE_CUSTOMER_AREA_URL) {
     return '/'
   }
 
-  if (website.startsWith(`${ESTABLISHMENT_WEBSITE_BASE}/`)) {
-    return website.slice(ESTABLISHMENT_WEBSITE_BASE.length)
+  if (website.startsWith(`${env.VITE_CUSTOMER_AREA_URL}/`)) {
+    return website.slice(env.VITE_CUSTOMER_AREA_URL.length)
   }
 
   return website
@@ -32,5 +32,5 @@ export function buildEstablishmentWebsite(
     return null
   }
 
-  return `${ESTABLISHMENT_WEBSITE_BASE}/${path.replace(/^\/+/, '')}`
+  return `${env.VITE_CUSTOMER_AREA_URL}/${path.replace(/^\/+/, '')}`
 }

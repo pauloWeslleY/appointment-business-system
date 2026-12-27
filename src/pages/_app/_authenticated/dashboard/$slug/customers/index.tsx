@@ -69,8 +69,18 @@ function CustomersPage() {
       <Box spaceY="4">
         <Flex align="center" gap="2" flexWrap="wrap">
           <SearchPage resetPagination />
-          <FilterCustomerStatus />
-          <FilterCustomerSex />
+
+          <Stack
+            direction="row"
+            gap="2"
+            w={{
+              base: 'full',
+              md: 'auto',
+            }}
+          >
+            <FilterCustomerStatus />
+            <FilterCustomerSex />
+          </Stack>
         </Flex>
 
         {customersError && (
@@ -91,7 +101,7 @@ function CustomersPage() {
                   key={item}
                   height="60px"
                   rounded="lg"
-                  bg={{ base: 'gray.200', _dark: 'gray.700/70' }}
+                  bg={{ _light: 'gray.200', _dark: 'gray.700/70' }}
                 />
               )}
             </For>

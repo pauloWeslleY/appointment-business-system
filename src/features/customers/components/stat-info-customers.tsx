@@ -8,22 +8,22 @@ interface StatInfoCustomersProps {
 
 const StatInfoCustomers = ({ summary }: StatInfoCustomersProps) => {
   return (
-    <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="4" w="full">
+    <SimpleGrid columns={{ base: 1, md: 3 }} gap="4" w="full">
       <For
         each={[
           {
             title: 'Total de clientes',
-            value: String(summary.total),
+            value: summary.total.toString(),
             color: 'cyan',
           },
           {
             title: 'Total de clientes ativos',
-            value: String(summary.active),
+            value: summary.active.toString(),
             color: 'green',
           },
           {
             title: 'Total de clientes inativos',
-            value: String(summary.inactive),
+            value: summary.inactive.toString(),
             color: 'red',
           },
         ]}
@@ -34,10 +34,10 @@ const StatInfoCustomers = ({ summary }: StatInfoCustomersProps) => {
             p="4"
             shadow="xs"
             rounded="xl"
-            bg={{ base: 'white', _dark: 'gray.950/40' }}
+            bg={{ _light: 'white', _dark: 'gray.950/40' }}
             outlineWidth="1px"
             outlineStyle="solid"
-            outlineColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
+            outlineColor={{ _light: 'gray.200', _dark: 'secondary.500/20' }}
             borderLeftWidth="5px"
             borderLeftColor={`${customerStat.color}.500`}
           >

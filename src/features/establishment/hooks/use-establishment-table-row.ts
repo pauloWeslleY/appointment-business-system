@@ -1,4 +1,5 @@
 import { useStorageImage } from '@/shared/hooks/use-get-storage-image'
+import { formattedPhone } from '@/shared/utils/formatted-mask'
 
 import { mapStatusEstablishment } from '../types/establishment-status.type'
 import type { EstablishmentOrganizationProfileApiResponse } from '../types/get-establishment-api.response.type'
@@ -13,20 +14,28 @@ export function useEstablishmentTableRow(
   )
 
   const establishmentStatus = mapStatusEstablishment(establishment.status)
+
   const { establishmentOpen: isEstablishmentOpen, openingHours } =
     validateOpeningHoursEstablishment(establishment)
 
   const establishmentImageUrl =
     establishmentStorageImageUrl ?? establishment.imageUrl
-  const establishmentFirstPhone = establishment.phones[0]
+
   const establishmentRatingPercentage = (establishment.averageRating / 5) * 100
+
+  const establishmentFirstPhoneFormatted = establishment.phones[0]
+    ? formattedPhone(establishment.phones[0])
+    : 'Sem telefone'
+
+  const textAverageRatingEstablishment = `${establishment.averageRating.toFixed(1)} (${establishment.totalReviews})`
 
   return {
     establishmentImageUrl,
     establishmentStatus,
     isEstablishmentOpen,
     openingHours,
-    establishmentFirstPhone,
+    establishmentFirstPhoneFormatted,
     establishmentRatingPercentage,
+    textAverageRatingEstablishment,
   }
 }

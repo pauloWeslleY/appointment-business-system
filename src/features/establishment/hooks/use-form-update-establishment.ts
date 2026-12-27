@@ -4,8 +4,8 @@ import { useEffect, useMemo } from 'react'
 import { type DefaultValues, useForm, useWatch } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
+import { customerAreaUrl } from '@/shared/helpers/validate-urls'
 
-import { ESTABLISHMENT_WEBSITE_BASE } from '../constants/establishment-website'
 import { establishmentMutationOptions } from '../queries/establishment.mutation-options'
 import { establishmentAdminSlugQueryOptions } from '../queries/establishment.query-options'
 import { UpdateEstablishmentFormDataSchema } from '../schemas/establishment-form.schema'
@@ -70,7 +70,9 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
     ...establishmentMutationOptions.update(),
     onSuccess: async (...args) => {
       await establishmentMutationOptions.update().onSuccess?.(...args)
-      toaster.success({ title: 'Estabelecimento atualizado com sucesso' })
+      toaster.success({
+        title: 'Estabelecimento atualizado com sucesso',
+      })
     },
     onError: (error) =>
       toaster.error({
@@ -80,12 +82,16 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
 
   const handleCopyWebsiteUrlUpdateEstablishment = () => {
     if (websiteUrl) {
-      navigator.clipboard.writeText(
-        `${ESTABLISHMENT_WEBSITE_BASE}${websiteUrl}`,
-      )
-      toaster.success({ title: 'URL copiada com sucesso' })
+      const fullWebsiteUrl = customerAreaUrl(websiteUrl)
+      navigator.clipboard.writeText(fullWebsiteUrl)
+
+      toaster.success({
+        title: 'URL copiada com sucesso',
+      })
     } else {
-      toaster.error({ title: 'URL indisponível' })
+      toaster.error({
+        title: 'URL indisponível',
+      })
     }
   }
 
@@ -115,7 +121,9 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
       Object.keys(changedEstablishmentFields).length > 0
 
     if (!hasEstablishmentChanges) {
-      toaster.warning({ title: 'Você não alterou o formulário' })
+      toaster.warning({
+        title: 'Você não alterou o formulário',
+      })
       return
     }
 

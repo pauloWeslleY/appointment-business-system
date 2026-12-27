@@ -31,7 +31,10 @@ export const Route = createFileRoute('/_app/_authenticated/dashboard/$slug')({
       ),
     ])
 
-    return { organizationProfile, establishment }
+    return {
+      establishment,
+      organizationProfile,
+    }
   },
   component: DashboardLayout,
   pendingComponent: LoaderFull,
@@ -39,7 +42,9 @@ export const Route = createFileRoute('/_app/_authenticated/dashboard/$slug')({
 
 function DashboardLayout() {
   const { organizationProfile } = Route.useLoaderData()
-  const slug = Route.useParams({ select: (params) => params.slug })
+  const slug = Route.useParams({
+    select: (params) => params.slug,
+  })
   const establishment = useSuspenseQuery(
     establishmentAdminSlugQueryOptions(slug),
   )

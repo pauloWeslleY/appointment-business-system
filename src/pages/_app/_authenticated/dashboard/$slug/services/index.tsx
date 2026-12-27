@@ -111,8 +111,12 @@ function ServicesPage() {
             }}
           >
             <SearchPage resetPagination />
-            <FilterServicesEstablishmentStatus />
-            <FilterServicesCategory establishmentId={establishment.id} />
+
+            <Stack direction="row" gap="2" w="full">
+              <FilterServicesEstablishmentStatus />
+              <FilterServicesCategory establishmentId={establishment.id} />
+            </Stack>
+
             <FilterServiceCategoryTag establishmentId={establishment.id} />
           </Flex>
 

@@ -7,7 +7,13 @@ const StatsSummaryMembers = () => {
   const { getMembers } = useStatsSummaryMembers()
 
   return (
-    <SimpleGrid columns={{ base: 1, md: 2, lg: 2 }} gap={4}>
+    <SimpleGrid
+      columns={{
+        base: 1,
+        sm: 2,
+      }}
+      gap={4}
+    >
       <For each={getMembers}>
         {(stat) => <CardStatMember key={stat.title} stat={stat} />}
       </For>

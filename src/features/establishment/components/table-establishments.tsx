@@ -94,14 +94,25 @@ const TableEstablishments = ({ establishments }: TableEstablishmentsProps) => {
                           p="0"
                         >
                           <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
+                            initial={{
+                              height: 0,
+                              opacity: 0,
+                            }}
+                            animate={{
+                              height: 'auto',
+                              opacity: 1,
+                            }}
+                            exit={{
+                              height: 0,
+                              opacity: 0,
+                            }}
                             transition={{
                               duration: shouldReduceDetailsMotion ? 0 : 0.3,
                               ease: [0.4, 0, 0.2, 1] as const,
                             }}
-                            style={{ overflow: 'hidden' }}
+                            style={{
+                              overflow: 'hidden',
+                            }}
                           >
                             <EstablishmentTableRowDetails
                               establishment={establishment}

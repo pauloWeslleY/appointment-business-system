@@ -17,6 +17,7 @@ import { Controller, FormProvider } from 'react-hook-form'
 
 import InputField from '@/components/input-field'
 import { Field } from '@/components/ui/field'
+import { env } from '@/shared/config/env'
 import {
   contentCss,
   inputFieldCss,
@@ -24,10 +25,7 @@ import {
 } from '@/theme/styles/global-styles'
 
 import FormTelephoneEstablishment from '../components/form-telephone-establishment'
-import {
-  ESTABLISHMENT_WEBSITE_BASE,
-  ESTABLISHMENT_WEBSITE_PATH_MAX_LENGTH,
-} from '../constants/establishment-website'
+import { ESTABLISHMENT_WEBSITE_PATH_MAX_LENGTH } from '../constants/establishment-website'
 import { loadSelectStatusUpdateEstablishment } from '../constants/options-status-establishment'
 import { useFormUpdateEstablishment } from '../hooks/use-form-update-establishment'
 
@@ -87,7 +85,10 @@ const FormUpdateEstablishmentPage = ({
         <SimpleGrid columns={{ base: 1, xl: 4 }} gap="4" w="full">
           <Field
             label="Nome"
-            gridColumn={{ base: 'span 1', xl: 'span 2' }}
+            gridColumn={{
+              base: 'span 1',
+              xl: 'span 2',
+            }}
             invalid={!!formUpdateEstablishment.formState.errors.name}
             errorText={formUpdateEstablishment.formState.errors.name?.message}
           >
@@ -191,7 +192,10 @@ const FormUpdateEstablishmentPage = ({
 
           <Field
             label="Descrição"
-            gridColumn="span 2"
+            gridColumn={{
+              base: 'span 1',
+              xl: 'span 2',
+            }}
             invalid={!!formUpdateEstablishment.formState.errors.description}
             errorText={
               formUpdateEstablishment.formState.errors.description?.message
@@ -208,7 +212,10 @@ const FormUpdateEstablishmentPage = ({
               base: 'column',
               md: 'row',
             }}
-            gridColumn="span 2"
+            gridColumn={{
+              base: 'span 1',
+              xl: 'span 2',
+            }}
             align="center"
             gap="2"
           >
@@ -223,7 +230,7 @@ const FormUpdateEstablishmentPage = ({
               helperText="Digite apenas o caminho; o domínio será incluído ao salvar. Deixe em branco para remover."
             >
               <InputGroup
-                startAddon={ESTABLISHMENT_WEBSITE_BASE}
+                startAddon={env.VITE_CUSTOMER_AREA_URL}
                 startAddonProps={{
                   variant: 'subtle',
                   size: 'sm',
@@ -271,13 +278,18 @@ const FormUpdateEstablishmentPage = ({
 
           <GridItem
             gridColumn="1 / -1"
-            placeSelf={{ base: 'center', md: 'end' }}
+            placeSelf={{
+              md: 'flex-end',
+            }}
           >
             <Button
               type="submit"
               size="sm"
               rounded="lg"
-              w="fit"
+              w={{
+                base: 'full',
+                lg: 'fit',
+              }}
               colorPalette="brand"
               loading={isPendingUpdateEstablishment}
             >

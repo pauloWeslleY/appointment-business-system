@@ -99,7 +99,7 @@ export default function CategoryTableRowDetails({
             Informações da categoria
           </Text>
 
-          <SimpleGrid columns={{ base: 1, md: 3 }} gap="2">
+          <SimpleGrid columns={3} gap="2">
             <For each={categoryServiceCountItems}>
               {(categoryServiceCountItem) => (
                 <Stat.Root

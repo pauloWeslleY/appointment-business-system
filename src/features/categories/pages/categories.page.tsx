@@ -71,7 +71,15 @@ const CategoriesListPage = ({
           tabIndex={0}
           aria-label="Categorias: role para ver todas"
         >
-          <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} gap="3" w="full">
+          <SimpleGrid
+            columns={{
+              base: 1,
+              md: 2,
+              xl: 3,
+            }}
+            gap="3"
+            w="full"
+          >
             <For each={categories}>
               {(category) => (
                 <CardCategory key={category.id} category={category} />

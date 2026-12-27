@@ -3,10 +3,6 @@ import axios from 'axios'
 import { httpDependencies } from '@/shared/factory/http-dependencies'
 import { HttpMethod } from '@/shared/protocols'
 
-if (!import.meta.env.VITE_API_URL) {
-  throw new Error('VITE_API_URL is not defined in the environment variables.')
-}
-
 export const UploadFolder = {
   SERVICES: 'services',
   ESTABLISHMENT: 'establishment',

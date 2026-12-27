@@ -11,14 +11,12 @@ import { FormProvider } from 'react-hook-form'
 
 import InputField from '@/components/input-field'
 import { Field } from '@/components/ui/field'
+import { env } from '@/shared/config/env'
 import { cardSectionCss } from '@/theme/styles/global-styles'
 
 import EstablishmentStaffingModeField from '../components/establishment-staffing-mode-field'
 import FormTelephoneEstablishment from '../components/form-telephone-establishment'
-import {
-  ESTABLISHMENT_WEBSITE_BASE,
-  ESTABLISHMENT_WEBSITE_PATH_MAX_LENGTH,
-} from '../constants/establishment-website'
+import { ESTABLISHMENT_WEBSITE_PATH_MAX_LENGTH } from '../constants/establishment-website'
 import { useFormCreateEstablishment } from '../hooks/use-form-create-establishment'
 
 const FormCreateEstablishmentPage = () => {
@@ -109,7 +107,7 @@ const FormCreateEstablishmentPage = () => {
             >
               <Group w="full" gap="2" alignItems="center">
                 <InputGroup
-                  startAddon={ESTABLISHMENT_WEBSITE_BASE}
+                  startAddon={env.VITE_CUSTOMER_AREA_URL}
                   startAddonProps={{
                     variant: 'subtle',
                     size: 'sm',

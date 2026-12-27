@@ -24,13 +24,19 @@ const establishmentRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
 const cssSectionSummaryEstablishment = defineStyle({
   borderWidth: '1px',
-  borderColor: { _light: 'gray.200', _dark: 'secondary.500/20' },
+  borderColor: {
+    _light: 'gray.200',
+    _dark: 'secondary.500/20',
+  },
   rounded: 'lg',
   p: '4',
 })
 
 const cssTitleSectionSummaryEstablishment = defineStyle({
-  color: { _light: 'sea.600', _dark: 'sea.300' },
+  color: {
+    _light: 'sea.600',
+    _dark: 'sea.300',
+  },
   fontWeight: 'semibold',
   letterSpacing: 'wider',
 })
@@ -50,7 +56,10 @@ const SummaryEstablishment = () => {
         orientation="vertical"
         css={cssSectionSummaryEstablishment}
         display="grid"
-        gridTemplateColumns="repeat(2, 1fr)"
+        gridTemplateColumns={{
+          base: '1fr',
+          md: 'repeat(2, 1fr)',
+        }}
         gap="4"
       >
         <For

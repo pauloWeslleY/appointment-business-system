@@ -3,7 +3,6 @@ import {
   Box,
   Button,
   Card,
-  Flex,
   For,
   HStack,
   Icon,
@@ -113,9 +112,7 @@ function ProfessionalsPage() {
       </Header.Root>
 
       <Box spaceY="4">
-        <Flex align="center" gap="2" flexWrap="wrap">
-          <SearchPage resetPagination />
-        </Flex>
+        <SearchPage resetPagination />
 
         <SoloStaffingModeAlert />
 
@@ -137,7 +134,7 @@ function ProfessionalsPage() {
                   key={item}
                   height="60px"
                   rounded="lg"
-                  bg={{ base: 'gray.200', _dark: 'gray.700/70' }}
+                  bg={{ _light: 'gray.200', _dark: 'gray.700/70' }}
                 />
               )}
             </For>

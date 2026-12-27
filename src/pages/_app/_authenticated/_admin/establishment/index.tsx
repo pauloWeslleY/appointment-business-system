@@ -4,7 +4,7 @@ import { PlusIcon, Store } from 'lucide-react'
 
 import Header from '@/components/layout/header'
 import EstablishmentsPageSkeleton from '@/components/page-loader'
-import StatsEstablishments from '@/features/establishment/components/stats-establishments'
+import StatsEstablishments from '@/features/establishment/components/stats-establishments/stats-establishments'
 import { useGetEstablishmentsByOrganization } from '@/features/establishment/hooks/use-get-establishments-by-organization'
 import TableEstablishmentsPage from '@/features/establishment/pages/table-establishments.page'
 import { filterSearchEstablishmentSchema } from '@/features/establishment/schemas/filter-search-establishment.schema'
@@ -45,10 +45,18 @@ function EstablishmentPage() {
   }
 
   return (
-    <Box spaceY={{ base: '4', lg: '8' }}>
+    <Box
+      spaceY={{
+        base: '4',
+        lg: '8',
+      }}
+    >
       <Header.Root
         justify="space-between"
-        flexDir={{ base: 'column', lg: 'row' }}
+        flexDir={{
+          base: 'column',
+          sm: 'row',
+        }}
       >
         <HStack gap="2" align="center">
           <Header.Icon icon={Store} />

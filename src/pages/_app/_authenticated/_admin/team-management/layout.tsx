@@ -47,7 +47,12 @@ function RouteComponent() {
   })
 
   return (
-    <Box spaceY={{ base: '4', lg: '6' }}>
+    <Box
+      spaceY={{
+        base: '4',
+        lg: '6',
+      }}
+    >
       <Header.Root>
         <HStack align="center">
           <Header.Icon icon={Users2} />

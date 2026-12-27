@@ -180,13 +180,25 @@ function OpeningHoursPage() {
             {showOpeningHoursForm && (
               <MotionBox
                 key="opening-hours-form"
-                exit={{ height: 0, opacity: 0, overflow: 'hidden' }}
+                exit={{
+                  height: 0,
+                  opacity: 0,
+                  overflow: 'hidden',
+                }}
                 transition={{
                   duration: openingHoursMotionDuration,
                   ease: 'easeInOut',
                 }}
               >
-                <Box pt={{ base: '4', lg: '0' }} ps={{ lg: '4' }}>
+                <Box
+                  pt={{
+                    base: '4',
+                    lg: '0',
+                  }}
+                  ps={{
+                    lg: '4',
+                  }}
+                >
                   {isEditingOpeningHours && (
                     <MotionBox
                       key={hourSelectedEdition}

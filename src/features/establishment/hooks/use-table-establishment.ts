@@ -31,6 +31,7 @@ export function useTableEstablishment(
   }, [establishments, pagination.page, pagination.page_size])
 
   const hasSearchEstablishmentsEmpty = establishments.length === 0
+  const totalTextEstablishments = `Exibindo ${visibleEstablishments.length} de ${establishments.length} estabelecimentos`
 
   const handlePageChange = (details: PaginationPageChangeDetails) => {
     startTransition(() => {
@@ -46,6 +47,7 @@ export function useTableEstablishment(
     visibleEstablishments,
     isPendingPagination,
     hasSearchEstablishmentsEmpty,
+    totalTextEstablishments,
     handlePageChange,
     startTransition,
   }

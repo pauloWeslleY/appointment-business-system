@@ -50,11 +50,9 @@ const HeaderIcon = (props: { icon: ElementType }) => {
   )
 }
 
-const HeaderRoot = (props: FlexProps) => {
-  return (
-    <Flex align="center" gap="2" w="full" minW="0" flexWrap="wrap" {...props} />
-  )
-}
+const HeaderRoot = (props: FlexProps) => (
+  <Flex align="center" gap="2" w="full" minW="0" flexWrap="wrap" {...props} />
+)
 
 const HeaderButton = (props: IconButtonProps) => {
   const handleNavigateToPreviousPage = () => {

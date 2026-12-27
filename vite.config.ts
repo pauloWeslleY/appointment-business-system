@@ -19,5 +19,16 @@ export default defineConfig({
   },
   server: {
     open: true,
+    proxy: {
+      '/__api': {
+        target: 'https://back-end-appointment-system.onrender.com',
+        changeOrigin: true,
+        cookieDomainRewrite: '',
+        rewrite: (path) => path.replace(/^\/__api/, ''),
+      },
+    },
+  },
+  preview: {
+    proxy: {},
   },
 })

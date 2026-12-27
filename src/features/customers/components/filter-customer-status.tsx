@@ -1,4 +1,10 @@
-import { createListCollection, For, Portal, Select } from '@chakra-ui/react'
+import {
+  createListCollection,
+  For,
+  Portal,
+  Select,
+  type SelectRootProps,
+} from '@chakra-ui/react'
 import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
 import { contentCss, inputFieldCss } from '@/theme/styles/global-styles'
@@ -12,7 +18,9 @@ const customerStatusCollection = createListCollection({
   ],
 })
 
-const FilterCustomerStatus = () => {
+const FilterCustomerStatus = (
+  props: Omit<SelectRootProps, 'collection' | 'value' | 'onValueChange'>,
+) => {
   const [{ status: customerStatusFilter }, setCustomerStatusSearch] =
     useQueryStates(
       {
@@ -38,13 +46,17 @@ const FilterCustomerStatus = () => {
       variant="subtle"
       size="sm"
       collection={customerStatusCollection}
-      w={{ base: 'full', md: '250px' }}
+      w={{
+        base: 'full',
+        md: '250px',
+      }}
       minW="0"
       maxW="full"
       value={[customerStatusFilter]}
       onValueChange={(customerStatusChange) =>
         selectCustomerStatusFilter(customerStatusChange.value)
       }
+      {...props}
     >
       <Select.HiddenSelect />
       <Select.Control>
@@ -70,7 +82,9 @@ const FilterCustomerStatus = () => {
                     bg: { base: 'gray.100', _dark: 'secondary.600' },
                   }}
                 >
-                  <Select.ItemText>{customerStatusOption.label}</Select.ItemText>
+                  <Select.ItemText>
+                    {customerStatusOption.label}
+                  </Select.ItemText>
                   <Select.ItemIndicator />
                 </Select.Item>
               )}

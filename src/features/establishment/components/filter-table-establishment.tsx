@@ -38,12 +38,28 @@ const FilterTableEstablishment = ({
   return (
     <Box spaceY="2">
       <Flex gap="2" align="center" flexWrap="wrap">
-        <SearchPage w="min(350px, 100%)" />
+        <SearchPage
+          flex={{
+            base: '1',
+            lg: 'initial',
+          }}
+          w={{
+            base: 'auto',
+            lg: '350px',
+          }}
+        />
 
         <Select.Root
-          w="min(250px, 100%)"
-          size="sm"
           variant="subtle"
+          size="sm"
+          flex={{
+            base: '1',
+            lg: 'initial',
+          }}
+          w={{
+            base: 'auto',
+            lg: '250px',
+          }}
           multiple
           collection={loadSelectStatusUpdateEstablishment}
           value={filterSearchParamsTableEstablishment.status}
@@ -83,33 +99,57 @@ const FilterTableEstablishment = ({
       </Flex>
 
       <RadioCard.Root
-        size="sm"
         value={filterSearchParamsTableEstablishment.opening}
         onValueChange={(e) => onChangeOpeningEstablishment(e.value)}
         colorPalette={colorOpeningEstablishment}
         variant="surface"
+        size="sm"
       >
         <Flex
-          direction={{ base: 'column', md: 'row' }}
-          align={{ base: 'stretch', md: 'center' }}
-          gap={{ base: '2', md: '4' }}
+          direction={{
+            base: 'column',
+            md: 'row',
+          }}
+          align={{
+            base: 'stretch',
+            md: 'center',
+          }}
+          gap={{
+            base: '2',
+            md: '4',
+          }}
         >
           <RadioCard.Label>Funcionamento: </RadioCard.Label>
-          <HStack align="stretch" w={{ base: 'full', md: 'auto' }}>
+          <HStack
+            align="stretch"
+            w={{
+              base: 'full',
+              md: 'auto',
+            }}
+          >
             <For each={loadRadioOpeningEstablishment}>
               {(item) => (
                 <RadioCard.Item
                   key={item.value}
                   value={item.value}
-                  borderColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
                   rounded="lg"
-                  flex={{ base: '1', md: 'initial' }}
+                  borderColor={{
+                    _light: 'gray.200',
+                    _dark: 'secondary.500/20',
+                  }}
+                  flex={{
+                    base: '1',
+                    md: 'initial',
+                  }}
                 >
                   <RadioCard.ItemHiddenInput />
                   <RadioCard.ItemControl
                     display="flex"
                     alignItems="center"
-                    justifyContent={{ base: 'center', md: 'flex-start' }}
+                    justifyContent={{
+                      base: 'center',
+                      md: 'flex-start',
+                    }}
                   >
                     <RadioCard.ItemText>{item.label}</RadioCard.ItemText>
                     <RadioCard.ItemIndicator />

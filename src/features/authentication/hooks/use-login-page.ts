@@ -1,22 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
-import { type LinkProps, useNavigate } from '@tanstack/react-router'
-import { useLocation } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import { type SuccessContext } from 'better-auth/react'
 import { useTransition } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
-import { takeSubscriptionLoginReturn } from '@/features/subscriptions/services/subscription-login-return'
 import { authClient } from '@/lib/auth'
 import { cookie } from '@/shared/cache/cookie'
 import { mapErrorsLabel } from '@/shared/constants/map-errors-label'
+import {
+  redirectSignInGoogleUrl,
+  redirectSignInUrl,
+} from '@/shared/helpers/validate-urls'
 
 import { LoginFormSchema } from '../schemas/login-form.schema'
 import type { AuthModel } from '../types/authentication.model'
 import type { LoginFormData } from '../types/login-form-data.type'
-
-const DEFAULT_CALLBACK_URL: LinkProps['to'] = '/establishment'
 
 export function useLoginPage() {
   const [isPendingLoginWithGoogle, startTransitionLoginWithGoogle] =
@@ -39,7 +39,11 @@ export function useLoginPage() {
       password: '',
     },
   })
-  const inputEmail = useWatch({ control, name: 'email' })
+  const inputEmail = useWatch({
+    control,
+    name: 'email',
+  })
+
   const redirectToLogin = cookie.get('redirectTo')
   const hasRedirectToLogin = Boolean(redirectToLogin)
 
@@ -47,7 +51,7 @@ export function useLoginPage() {
     startTransitionLoginWithGoogle(async () => {
       const response = await authClient.signIn.social({
         provider: 'google',
-        callbackURL: `${import.meta.env.VITE_WEB_URL}${DEFAULT_CALLBACK_URL}`,
+        callbackURL: redirectSignInGoogleUrl(),
       })
 
       if (response.error) {
@@ -100,31 +104,34 @@ export function useLoginPage() {
     })
   }
 
-  const onSubmitLogin = async (data: LoginFormData) => {
+  const onSubmitLogin = async (loginData: LoginFormData) => {
     await authClient.signIn.email(
       {
-        email: data.email,
-        password: data.password,
-        // rememberMe
+        email: loginData.email,
+        password: loginData.password,
+        callbackURL: '',
       },
       {
-        onSuccess: async ({ data }: SuccessContext<AuthModel>) => {
+        onSuccess: ({ data }: SuccessContext<AuthModel>) => {
           queryClient.clear()
-
           toaster.success({
             title: `Usuário ${data.user.name}`,
             description: 'Entrou no sistema',
           })
 
-          reset()
+          reset(loginData)
 
           if (redirectToLogin) {
-            navigate({ to: redirectToLogin, replace: true })
+            navigate({
+              to: redirectToLogin,
+              replace: true,
+            })
             return
           }
 
-          const returnTo = takeSubscriptionLoginReturn(sessionStorage)
-          navigate({ to: returnTo ?? DEFAULT_CALLBACK_URL })
+          navigate({
+            to: redirectSignInUrl(),
+          })
         },
         onError: ({ error }) => {
           const _error = mapErrorsLabel[error.code] || error.message

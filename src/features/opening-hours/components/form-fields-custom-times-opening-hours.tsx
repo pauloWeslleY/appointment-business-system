@@ -62,11 +62,23 @@ const FormFieldCustomTimesOpeningHours = ({
       p="2"
       minW="0"
       rounded="xl"
-      gap={{ base: '2', xl: '4' }}
+      gap={{
+        base: '2',
+        xl: '4',
+      }}
       borderWidth="1px"
-      borderColor={{ _light: 'gray.200', _dark: 'secondary.500/20' }}
-      h={{ base: '20', xl: 'auto' }}
-      overflow={{ base: 'auto', xl: 'visible' }}
+      borderColor={{
+        _light: 'gray.200',
+        _dark: 'secondary.500/20',
+      }}
+      h={{
+        base: 'full',
+        xl: 'auto',
+      }}
+      overflow={{
+        base: 'auto',
+        xl: 'visible',
+      }}
     >
       <Button
         type="button"
@@ -75,7 +87,10 @@ const FormFieldCustomTimesOpeningHours = ({
         variant="ghost"
         colorPalette="green"
         onClick={addNewCustomTime}
-        alignSelf={{ base: 'center', xl: 'flex-start' }}
+        alignSelf={{
+          base: 'center',
+          xl: 'flex-start',
+        }}
       >
         Adicionar horário
       </Button>

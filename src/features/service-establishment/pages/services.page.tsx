@@ -96,6 +96,10 @@ const ServicesListPage = ({
               page: servicesSearch.page,
               pageSize: servicesSearch.page_size,
             }}
+            w={{
+              base: '85px',
+              md: '120px',
+            }}
           />
         </Flex>
 

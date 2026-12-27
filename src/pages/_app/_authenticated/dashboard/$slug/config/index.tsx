@@ -85,13 +85,39 @@ function EstablishmentSettingsPage() {
             tabsValueChange.value as MenuSettingsEstablishmentType,
           )
         }
+        w={{
+          base: 'full',
+          md: 'auto',
+        }}
       >
         <Tabs.List
           aria-label="Menu de settings"
-          flexWrap="wrap"
-          borderColor={{ _light: 'gray.100', _dark: 'slate.900' }}
+          borderColor={{
+            _light: 'gray.100',
+            _dark: 'slate.900',
+          }}
           mb="2"
-          mx="1.5"
+          mx={{
+            base: '0',
+            lg: '1.5',
+          }}
+          display="flex"
+          alignItems={{
+            base: 'center',
+            md: 'flex-start',
+          }}
+          w={{
+            base: 'full',
+            md: 'auto',
+          }}
+          overflowX={{
+            base: 'scroll',
+            md: 'initial',
+          }}
+          px={{
+            base: '2',
+            md: '0',
+          }}
         >
           <For
             each={[
@@ -137,12 +163,18 @@ function EstablishmentSettingsPage() {
                 key={item.value}
                 value={item.value}
                 justifyContent="center"
-                rounded="lg"
+                minW={{
+                  base: '28',
+                  lg: 'initial',
+                }}
               >
                 <Icon
                   as={item.icon}
                   boxSize="4"
-                  color={{ _light: 'sea.700', _dark: 'sea.300' }}
+                  color={{
+                    _light: 'sea.700',
+                    _dark: 'sea.300',
+                  }}
                 />
                 {item.label}
               </Tabs.Trigger>

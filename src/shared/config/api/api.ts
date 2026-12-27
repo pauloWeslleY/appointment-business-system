@@ -1,10 +1,8 @@
 import axios, { type AxiosInstance } from 'axios'
 
-if (!import.meta.env.VITE_API_URL) {
-  throw new Error('VITE_API_URL is not defined in the environment variables.')
-}
+import { env } from '../env'
 
 export const api: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: env.VITE_API_URL,
   withCredentials: true,
 })

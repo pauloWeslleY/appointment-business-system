@@ -1,4 +1,9 @@
-import { createListCollection, Portal, Select } from '@chakra-ui/react'
+import {
+  createListCollection,
+  Portal,
+  Select,
+  type SelectRootProps,
+} from '@chakra-ui/react'
 import { parseAsInteger, useQueryStates } from 'nuqs'
 
 import { colorDefaultTheme } from '@/shared/constants/color-default-theme'
@@ -8,7 +13,10 @@ import {
   menuItemCss,
 } from '@/theme/styles/global-styles'
 
-interface SelectPageSizeProps {
+interface SelectPageSizeProps extends Omit<
+  SelectRootProps,
+  'value' | 'onValueChange' | 'collection'
+> {
   shallow?: boolean
   pages: number[]
   search?: {
@@ -21,6 +29,7 @@ const SelectPageSize = ({
   pages,
   search,
   shallow = false,
+  ...props
 }: SelectPageSizeProps) => {
   const [pagination, setPagination] = useQueryStates(
     {
@@ -40,11 +49,17 @@ const SelectPageSize = ({
   })
 
   const onChangePagination = (status: string[]) => {
-    setPagination({ page: 1, page_size: Number(status[0] ?? 12) })
+    setPagination({
+      page: 1,
+      page_size: Number(status[0] ?? 12),
+    })
   }
 
   const clearPagination = () => {
-    setPagination({ page: 1, page_size: 12 })
+    setPagination({
+      page: 1,
+      page_size: 12,
+    })
   }
 
   return (
@@ -53,11 +68,15 @@ const SelectPageSize = ({
       colorPalette={colorDefaultTheme}
       variant="subtle"
       size="sm"
-      w={{ base: 'full', md: '250px' }}
+      w={{
+        base: 'full',
+        md: '250px',
+      }}
       minW="0"
       maxW="full"
       value={[pagination.page_size.toString()]}
       onValueChange={(e) => onChangePagination(e.value)}
+      {...props}
     >
       <Select.HiddenSelect />
       <Select.Control>

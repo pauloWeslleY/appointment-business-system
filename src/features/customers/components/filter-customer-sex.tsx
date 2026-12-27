@@ -1,4 +1,4 @@
-import { For, Portal, Select } from '@chakra-ui/react'
+import { For, Portal, Select, type SelectRootProps } from '@chakra-ui/react'
 import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
 import { customerSexCollection } from '@/shared/constants/map-label-gender-customer'
@@ -8,7 +8,9 @@ import {
   menuItemCss,
 } from '@/theme/styles/global-styles'
 
-const FilterCustomerSex = () => {
+const FilterCustomerSex = (
+  props: Omit<SelectRootProps, 'collection' | 'value' | 'onValueChange'>,
+) => {
   const [{ sex: customerSexFilter }, setCustomerSexSearch] = useQueryStates(
     {
       sex: parseAsString,
@@ -45,6 +47,7 @@ const FilterCustomerSex = () => {
       onValueChange={(customerSexChange) =>
         selectCustomerSexFilter(customerSexChange.value)
       }
+      {...props}
     >
       <Select.HiddenSelect />
       <Select.Control>

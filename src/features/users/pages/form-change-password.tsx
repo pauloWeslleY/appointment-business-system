@@ -46,7 +46,13 @@ const FormChangePassword = () => {
 
   return (
     <Card.Root variant="outline" css={cardSectionCss} h="fit">
-      <Grid templateColumns={{ base: '1fr', xl: '1fr 550px' }} gap="4">
+      <Grid
+        templateColumns={{
+          base: '1fr',
+          xl: '1fr 550px',
+        }}
+        gap="4"
+      >
         <Box spaceY="2">
           <Card.Header pt="0" px="0">
             <Card.Title lineHeight="shorter">Alterar senha</Card.Title>
@@ -119,7 +125,10 @@ const FormChangePassword = () => {
 
               <Separator
                 mx="2"
-                borderColor={{ base: 'slate.200', md: 'slate.800' }}
+                borderColor={{
+                  _light: 'slate.200',
+                  _dark: 'slate.800',
+                }}
               />
 
               <Stack gap="3">

@@ -72,6 +72,7 @@ const UpdateOpeningHoursPage = ({
   return (
     <Stack gap="4">
       <FormUpdateOpeningHours openingHours={openingHoursDetail} />
+
       <FormCustomTimesOpeningHours openingHours={openingHoursDetail} />
 
       <HStack justify="flex-end">

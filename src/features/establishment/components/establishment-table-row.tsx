@@ -18,7 +18,6 @@ import {
 } from 'lucide-react'
 
 import { Tooltip } from '@/components/ui/tooltip'
-import { formattedPhone } from '@/shared/utils/formatted-mask'
 import { tableRowsCss } from '@/theme/styles/global-styles'
 
 import { useEstablishmentTableRow } from '../hooks/use-establishment-table-row'
@@ -42,8 +41,9 @@ export default function EstablishmentTableRow({
     establishmentStatus,
     isEstablishmentOpen,
     openingHours,
-    establishmentFirstPhone,
+    establishmentFirstPhoneFormatted,
     establishmentRatingPercentage,
+    textAverageRatingEstablishment,
   } = useEstablishmentTableRow(establishment)
 
   return (
@@ -72,6 +72,7 @@ export default function EstablishmentTableRow({
             )}
             <Avatar.Fallback name={establishment.name} />
           </Avatar.Root>
+
           <Stack gap="0" minW="0">
             <Text fontWeight="medium" lineClamp={1}>
               {establishment.name}
@@ -91,9 +92,7 @@ export default function EstablishmentTableRow({
         <Stack gap="0">
           <Text fontSize="sm">{establishment.email}</Text>
           <Text fontSize="xs" color={{ _light: 'gray.600', _dark: 'gray.400' }}>
-            {establishmentFirstPhone
-              ? formattedPhone(establishmentFirstPhone)
-              : 'Sem telefone'}
+            {establishmentFirstPhoneFormatted}
           </Text>
         </Stack>
       </Table.Cell>
@@ -131,7 +130,7 @@ export default function EstablishmentTableRow({
               <Progress.Range />
             </Progress.Track>
             <Progress.ValueText fontSize="xs" whiteSpace="nowrap">
-              {`${establishment.averageRating.toFixed(1)} (${establishment.totalReviews})`}
+              {textAverageRatingEstablishment}
             </Progress.ValueText>
           </HStack>
         </Progress.Root>

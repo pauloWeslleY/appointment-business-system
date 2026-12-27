@@ -94,6 +94,7 @@ function CategoriesPage() {
         <Flex align="center" justify="space-between" gap="2" flexWrap="wrap">
           <Flex align="center" gap="2" flexWrap="wrap">
             <SearchPage />
+
             <CategoryStatusFilterTabs
               categoryStatusFilter={categoryStatusFilter}
               onChangeCategoryStatusFilter={changeCategoryStatusFilter}
@@ -104,7 +105,14 @@ function CategoriesPage() {
                 <Separator
                   orientation="vertical"
                   h="6"
-                  borderColor={{ _light: 'gray.200', _dark: 'gray.500' }}
+                  borderColor={{
+                    _light: 'gray.200',
+                    _dark: 'gray.500',
+                  }}
+                  display={{
+                    base: 'none',
+                    md: 'block',
+                  }}
                 />
 
                 <Button
@@ -145,7 +153,7 @@ function CategoriesPage() {
                   key={skeletonItem}
                   height="60px"
                   rounded="lg"
-                  bg={{ base: 'gray.200', _dark: 'gray.700/70' }}
+                  bg={{ _light: 'gray.200', _dark: 'gray.700/70' }}
                 />
               )}
             </For>

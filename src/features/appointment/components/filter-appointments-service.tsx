@@ -1,4 +1,4 @@
-import { Portal, Select, Spinner } from '@chakra-ui/react'
+import { Portal, Select, type SelectRootProps, Spinner } from '@chakra-ui/react'
 import { getRouteApi } from '@tanstack/react-router'
 
 import {
@@ -11,7 +11,9 @@ import { useFilterServiceAppointment } from '../hooks/use-filter-service-appoint
 
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
-const FilterAppointmentsService = () => {
+const FilterAppointmentsService = (
+  props: Omit<SelectRootProps, 'collection' | 'value' | 'onValueChange'>,
+) => {
   const { establishment } = dashboardSlugRoute.useLoaderData()
   const {
     open,
@@ -34,9 +36,13 @@ const FilterAppointmentsService = () => {
       size="sm"
       minW="0"
       maxW="full"
-      w={{ base: 'full', md: '250px' }}
+      w={{
+        base: 'full',
+        md: '250px',
+      }}
       value={[serviceId]}
       onValueChange={(e) => onChangeService(e.value)}
+      {...props}
     >
       <Select.HiddenSelect />
       <Select.Control>

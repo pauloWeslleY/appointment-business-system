@@ -27,6 +27,7 @@ const TableEstablishmentsPage = ({
     visibleEstablishments,
     isPendingPagination,
     hasSearchEstablishmentsEmpty,
+    totalTextEstablishments,
     handlePageChange,
     startTransition,
   } = useTableEstablishment(establishments, search)
@@ -35,7 +36,10 @@ const TableEstablishmentsPage = ({
     <Card.Root
       variant="outline"
       css={cardSectionCss}
-      spaceY={{ base: '4', lg: '6' }}
+      spaceY={{
+        base: '4',
+        lg: '6',
+      }}
     >
       <FilterTableEstablishment startTransition={startTransition} />
 
@@ -64,13 +68,28 @@ const TableEstablishmentsPage = ({
       )}
 
       <Flex
-        flexDir={{ base: 'column', md: 'row' }}
+        flexDir={{
+          base: 'column',
+          md: 'row',
+        }}
         justify="space-between"
         flexWrap="wrap"
         gap="3"
         w="full"
       >
-        <Flex flexDir={{ base: 'column', md: 'row' }} align="center" gap="2">
+        <Flex
+          flexDir="row"
+          wrap="wrap"
+          align="center"
+          justify={{
+            base: 'space-between',
+            lg: 'center',
+          }}
+          gap={{
+            base: '0',
+            lg: '2',
+          }}
+        >
           <PaginationTable
             count={establishments.length}
             pageSize={pagination.page_size}
@@ -84,15 +103,25 @@ const TableEstablishmentsPage = ({
               page: search?.page ?? 1,
               pageSize: search?.page_size ?? 4,
             }}
+            w={{
+              base: '90px',
+              md: '100px',
+            }}
           />
         </Flex>
 
         <Box
-          textAlign={{ base: 'center', md: 'right' }}
-          mt={{ base: '2', md: '0' }}
+          textAlign={{
+            base: 'center',
+            md: 'right',
+          }}
+          mt={{
+            base: '2',
+            md: '0',
+          }}
         >
           <Text fontSize="sm" color="gray.400">
-            {`Exibindo ${visibleEstablishments.length} de ${establishments.length} estabelecimentos`}
+            {totalTextEstablishments}
           </Text>
         </Box>
       </Flex>

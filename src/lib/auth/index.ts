@@ -6,12 +6,10 @@ import {
 } from 'better-auth/client/plugins'
 import { createAuthClient } from 'better-auth/react'
 
-if (!import.meta.env.VITE_API_URL) {
-  throw new Error('VITE_API_URL is not defined in the environment variables.')
-}
+import { env } from '@/shared/config/env'
 
 export const authClient = createAuthClient({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: `${env.VITE_API_URL.replace(/\/$/, '')}/api/auth`,
   plugins: [
     magicLinkClient(),
     emailOTPClient(),

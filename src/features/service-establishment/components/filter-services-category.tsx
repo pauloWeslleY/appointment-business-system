@@ -1,15 +1,27 @@
-import { Box, For, HStack, Portal, Select, Spinner } from '@chakra-ui/react'
+import {
+  Box,
+  For,
+  HStack,
+  Portal,
+  Select,
+  type SelectRootProps,
+  Spinner,
+} from '@chakra-ui/react'
 
 import { contentCss, inputFieldCss } from '@/theme/styles/global-styles'
 
 import { useFilterServicesCategory } from '../hooks/use-filter-services-category'
 
-interface FilterServicesCategoryProps {
+interface FilterServicesCategoryProps extends Omit<
+  SelectRootProps,
+  'collection' | 'value' | 'onValueChange'
+> {
   establishmentId: string
 }
 
 const FilterServicesCategory = ({
   establishmentId,
+  ...props
 }: FilterServicesCategoryProps) => {
   const {
     serviceCategoryCollection,
@@ -24,11 +36,15 @@ const FilterServicesCategory = ({
       variant="subtle"
       size="sm"
       collection={serviceCategoryCollection}
-      w={{ base: 'full', md: '250px' }}
+      w={{
+        base: 'full',
+        md: '250px',
+      }}
       minW="0"
       maxW="full"
       value={selectedServiceCategoryIds}
       onValueChange={({ value }) => changeServiceCategoryFilter(value)}
+      {...props}
     >
       <Select.HiddenSelect aria-label="Filtrar serviços por categoria" />
       <Select.Control>

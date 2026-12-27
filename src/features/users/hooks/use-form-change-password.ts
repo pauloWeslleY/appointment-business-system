@@ -55,6 +55,7 @@ export function useFormChangePassword() {
 
   const shouldShowNewPasswordError =
     hasMetAllNewPasswordRequirements && !!changePasswordFormErrors.newPassword
+
   const isSubmitDisabled =
     !isChangePasswordFormValid || isSubmittingChangePassword
 
@@ -65,7 +66,9 @@ export function useFormChangePassword() {
   const showChangePasswordError = (
     changePasswordErrorMessage: string,
   ): void => {
-    setError('root', { message: changePasswordErrorMessage })
+    setError('root', {
+      message: changePasswordErrorMessage,
+    })
     toaster.error({
       title: 'Erro ao alterar senha',
       description: changePasswordErrorMessage,

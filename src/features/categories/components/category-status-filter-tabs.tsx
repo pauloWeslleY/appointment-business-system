@@ -45,7 +45,10 @@ const CategoryStatusFilterTabs = ({
       variant="subtle"
       colorPalette="secondary"
       fitted
-      w={{ base: 'full', md: 'xs' }}
+      w={{
+        base: '2xs',
+        md: 'xs',
+      }}
       value={categoryStatusFilter}
       onValueChange={({ value }) => selectCategoryStatusFilter(value)}
     >

@@ -27,21 +27,25 @@ const EstablishmentStaffingModeSettingsPage = () => {
             {currentStaffingModeLabel}
           </Badge>
         </HStack>
+
         <Text textStyle="sm" color="fg.muted">
           {currentStaffingModeDescription}
         </Text>
       </Stack>
 
       {canSwitchEstablishmentToTeam && (
-        <Alert.Root status="info" variant="subtle" rounded="lg">
-          <Alert.Indicator />
-          <Alert.Content>
-            <Alert.Title>Sua equipe cresceu?</Alert.Title>
-            <Alert.Description>
-              Passe a operar com equipe para cadastrar outros profissionais.
-              Esta alteração é definitiva.
-            </Alert.Description>
-          </Alert.Content>
+        <Stack>
+          <Alert.Root status="info" variant="subtle" rounded="lg">
+            <Alert.Indicator />
+            <Alert.Content>
+              <Alert.Title>Sua equipe cresceu?</Alert.Title>
+              <Alert.Description>
+                Passe a operar com equipe para cadastrar outros profissionais.
+                Esta alteração é definitiva.
+              </Alert.Description>
+            </Alert.Content>
+          </Alert.Root>
+
           <DialogSwitchEstablishmentToTeam
             open={isSwitchToTeamDialogOpen}
             isPendingSwitchEstablishmentToTeam={
@@ -52,7 +56,7 @@ const EstablishmentStaffingModeSettingsPage = () => {
               confirmSwitchEstablishmentToTeam
             }
           />
-        </Alert.Root>
+        </Stack>
       )}
 
       {isSoloEstablishment && !canSwitchEstablishmentToTeam && (

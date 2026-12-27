@@ -23,7 +23,12 @@ const FormProfileUser = () => {
       flexDir="column"
       gap="4"
     >
-      <HStack>
+      <HStack
+        maxW={{
+          base: 'full',
+          lg: 'md',
+        }}
+      >
         <Field
           label="Nome"
           invalid={!!errors.name}

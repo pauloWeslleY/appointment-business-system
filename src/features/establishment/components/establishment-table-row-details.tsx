@@ -11,12 +11,19 @@ import {
   GridItem,
   HStack,
   Icon,
-  Link,
+  Link as ChakraLink,
   SimpleGrid,
   Stack,
   Text,
 } from '@chakra-ui/react'
-import { CopyIcon, LinkIcon, StarIcon } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import {
+  CopyIcon,
+  ExternalLinkIcon,
+  LinkIcon,
+  PencilLineIcon,
+  StarIcon,
+} from 'lucide-react'
 
 import { formattedZipCode } from '@/shared/utils/formatted-mask'
 import { cardCss } from '@/theme/styles/global-styles'
@@ -57,9 +64,15 @@ export default function EstablishmentTableRowDetails({
 
   return (
     <Grid
-      templateColumns={{ base: '1fr', lg: '20rem 1fr' }}
       gap="4"
-      p={{ base: '2', md: '4' }}
+      templateColumns={{
+        base: '1fr',
+        lg: '20rem 1fr',
+      }}
+      p={{
+        base: '2',
+        md: '4',
+      }}
     >
       <GridItem minW="0">
         <Card.Root variant="outline" position="relative" h="fit" css={cardCss}>
@@ -87,12 +100,12 @@ export default function EstablishmentTableRowDetails({
                 <Avatar.Fallback name={establishment.name} />
               </Avatar.Root>
 
-              <Box>
+              <div>
                 <Text fontWeight="medium">{establishment.name}</Text>
                 <Text fontSize="sm" color={establishmentMutedTextColor}>
                   /{establishment.slug}
                 </Text>
-              </Box>
+              </div>
 
               <HStack gap="1" fontSize="sm">
                 <Icon as={StarIcon} boxSize="4" color="yellow.400" />
@@ -173,7 +186,7 @@ export default function EstablishmentTableRowDetails({
                     color={establishmentMutedTextColor}
                     aria-label="Site"
                   />
-                  <Link
+                  <ChakraLink
                     href={establishmentWebsiteUrl}
                     title={establishmentWebsiteUrl}
                     target="_blank"
@@ -182,22 +195,62 @@ export default function EstablishmentTableRowDetails({
                     minW="0"
                     display="block"
                     truncate
-                    color={{ _light: 'primary.600', _dark: 'primary.200' }}
+                    color={{
+                      _light: 'primary.600',
+                      _dark: 'primary.200',
+                    }}
                   >
                     {establishmentWebsiteUrl}
-                  </Link>
+                  </ChakraLink>
                 </Flex>
               )}
 
-              <Button
-                variant="ghost"
-                size="xs"
-                rounded="lg"
-                onClick={handleCopyCustomerAreaUrlEstablishment}
-              >
-                <Icon as={CopyIcon} boxSize="4" />
-                Copiar link
-              </Button>
+              <HStack w="full">
+                <Button asChild variant="ghost" size="xs" rounded="lg" flex="1">
+                  <Link
+                    to="/establishment/$establishmentSlug"
+                    params={{
+                      establishmentSlug: establishment.slug,
+                    }}
+                    search={{
+                      tab: 'edit',
+                    }}
+                  >
+                    <Icon as={PencilLineIcon} />
+                    Editar
+                  </Link>
+                </Button>
+
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="xs"
+                  rounded="lg"
+                  flex="1"
+                  aria-label={`Ir para ${establishment.name}`}
+                >
+                  <Link
+                    to="/dashboard/$slug/overview"
+                    params={{
+                      slug: establishment.slug,
+                    }}
+                  >
+                    <Icon as={ExternalLinkIcon} />
+                    Ir para {establishment.name}
+                  </Link>
+                </Button>
+
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  rounded="lg"
+                  onClick={handleCopyCustomerAreaUrlEstablishment}
+                  flex="1"
+                >
+                  <Icon as={CopyIcon} boxSize="4" />
+                  Copiar link
+                </Button>
+              </HStack>
             </Stack>
           </Card.Body>
         </Card.Root>
