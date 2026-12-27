@@ -100,7 +100,7 @@ function AppointmentPage() {
               <SearchPage
                 resetPagination
                 w={{
-                  base: 'auto',
+                  base: 'full',
                   md: '200px',
                   xl: '450px',
                 }}
@@ -108,7 +108,7 @@ function AppointmentPage() {
 
               <FilterAppointmentsService
                 w={{
-                  base: 'auto',
+                  base: 'full',
                   md: '250px',
                 }}
               />

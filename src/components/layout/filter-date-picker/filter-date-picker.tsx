@@ -1,6 +1,7 @@
 import {
   Button,
   ButtonGroup,
+  type ButtonProps,
   DatePicker,
   For,
   Icon,
@@ -13,7 +14,7 @@ import { contentCss, inputFieldCss } from '@/theme/styles/global-styles'
 
 import { useFilterDatePicker } from './use-filter-date-picker'
 
-interface FilterDatePickerProps {
+interface FilterDatePickerProps extends ButtonProps {
   from?: string
   to?: string
   resetPagination?: boolean
@@ -23,6 +24,7 @@ const FilterDatePicker = ({
   from: initialFrom,
   to: initialTo,
   resetPagination = false,
+  ...props
 }: FilterDatePickerProps) => {
   const {
     dateValue,
@@ -49,10 +51,17 @@ const FilterDatePicker = ({
           rounded={inputFieldCss.rounded}
           bg={inputFieldCss.bg}
           transition="backgrounds"
-          color={{ _light: 'gray.700', _dark: 'gray.100' }}
-          _hover={{
-            bg: { _light: 'blackAlpha.200', _dark: 'gray.950/60' },
+          color={{
+            _light: 'gray.700',
+            _dark: 'gray.100',
           }}
+          _hover={{
+            bg: {
+              _light: 'blackAlpha.200',
+              _dark: 'gray.950/60',
+            },
+          }}
+          {...props}
         >
           <Icon as={Calendar} boxSize="4" />
           {displayedDate}
