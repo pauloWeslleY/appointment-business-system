@@ -6,9 +6,15 @@ export const contentCss = defineStyle({
   minW: '0',
   overflowWrap: 'anywhere',
   colorPalette: colorDefaultTheme,
-  bg: { _light: 'white', _dark: 'secondary.700' },
+  bg: {
+    _light: 'white',
+    _dark: 'secondary.700',
+  },
   borderWidth: '1px',
-  borderColor: { _light: 'gray.200', _dark: 'secondary.500/20' },
+  borderColor: {
+    _light: 'gray.200',
+    _dark: 'secondary.500/20',
+  },
   rounded: 'lg',
 })
 

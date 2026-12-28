@@ -53,17 +53,24 @@ const MenuSelectEstablishment = ({
         px="2"
         css={inputFieldCss}
         minW={{
-          smOnly: '10',
-          xl: '320px',
+          base: 'full',
+          xl: '350px',
         }}
       >
         <MenuEstablishmentDetail establishment={establishment} />
-        <Icon as={ChevronsUpDownIcon} boxSize="4" />
+
+        <Icon as={ChevronsUpDownIcon} boxSize="4" mr="2" />
       </Menu.Trigger>
 
       <Portal>
         <Menu.Positioner>
-          <Menu.Content css={contentCss}>
+          <Menu.Content
+            css={contentCss}
+            minW={{
+              base: 'var(--reference-width)',
+              xl: '350px',
+            }}
+          >
             <For
               each={organizationEstablishmentOptions.items}
               fallback={

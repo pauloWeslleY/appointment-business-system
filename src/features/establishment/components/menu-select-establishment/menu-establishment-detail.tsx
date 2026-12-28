@@ -68,8 +68,11 @@ export function MenuEstablishmentDetail({
       >
         <Text
           lineHeight="1"
-          fontSize="xs"
-          letterSpacing="wide"
+          fontSize={{
+            base: '2xs',
+            md: 'xs',
+          }}
+          letterSpacing="wider"
           fontWeight="light"
           color={{
             _light: 'colorPalette.800',
