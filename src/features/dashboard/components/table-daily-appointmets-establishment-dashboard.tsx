@@ -15,7 +15,10 @@ interface TableDailyBookingsEstablishmentDashboardProps {
 
 const TableCell = chakra(Table.Cell, {
   base: {
-    borderBottomColor: { _light: 'slate.200', _dark: 'slate.500/20' },
+    borderBottomColor: {
+      _light: 'slate.200',
+      _dark: 'slate.500/20',
+    },
   },
 })
 

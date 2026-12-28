@@ -34,9 +34,7 @@ const RevenueEstablishmentCharts = ({
 
   if (!revenueIfExists) {
     return (
-      <Text textAlign="center" color="gray.400">
-        Não há dados de receita para esse período.
-      </Text>
+      <Text color="gray.400">Não há dados de receita para esse período.</Text>
     )
   }
 
