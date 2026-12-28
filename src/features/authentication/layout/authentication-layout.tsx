@@ -102,6 +102,7 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
             }}
           >
             <Box
+              zIndex="2"
               pos="absolute"
               top="2"
               right="2"
