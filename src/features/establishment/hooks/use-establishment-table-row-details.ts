@@ -36,9 +36,11 @@ const formatEstablishmentAddress = (
     return 'Endereço não cadastrado'
   }
 
-  const complement = address.complement ? ` - ${address.complement}` : ''
+  const formattedAddressComplement = address.complement
+    ? ` - ${address.complement}`
+    : ''
 
-  return `${address.street}, ${address.number}${complement} - ${address.neighborhood}, ${address.city} - ${address.state}`
+  return `${address.street}, ${address.number}${formattedAddressComplement} - ${address.neighborhood}, ${address.city} - ${address.state}`
 }
 
 export function useEstablishmentTableRowDetails(
@@ -79,14 +81,17 @@ export function useEstablishmentTableRowDetails(
   const establishmentCityAndState =
     listEstablishmentCityAndState.filter(Boolean)
 
-  const verifyEstablishmentPhone = () => {
+  const formatEstablishmentPhones = () => {
     if (establishment.phones.length === 0) {
-      return { unique: 'N/A', list: 'N/A' }
+      return {
+        primaryPhone: 'N/A',
+        allPhones: 'N/A',
+      }
     }
 
     return {
-      unique: formattedPhone(establishment.phones[0]),
-      list: establishment.phones.map(formattedPhone).join(' - '),
+      primaryPhone: formattedPhone(establishment.phones[0]),
+      allPhones: establishment.phones.map(formattedPhone).join(' - '),
     }
   }
 
@@ -99,7 +104,7 @@ export function useEstablishmentTableRowDetails(
     {
       label: 'Telefone',
       icon: PhoneIcon,
-      value: verifyEstablishmentPhone().unique,
+      value: formatEstablishmentPhones().primaryPhone,
     },
     {
       label: 'Cidade',
@@ -121,7 +126,9 @@ export function useEstablishmentTableRowDetails(
           'O link do site do estabelecimento foi copiado para a área de transferência.',
       })
     } else {
-      toaster.error({ title: 'URL indisponível' })
+      toaster.error({
+        title: 'URL indisponível',
+      })
     }
   }
 
@@ -134,7 +141,7 @@ export function useEstablishmentTableRowDetails(
     establishmentNextAppointment,
     establishmentWebsiteUrl,
     establishmentAddress,
-    verifyEstablishmentPhone,
+    formatEstablishmentPhones,
     handleCopyCustomerAreaUrlEstablishment,
   }
 }

@@ -1,19 +1,13 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useRouter } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
-import type { FieldValues, UseFormReturn } from 'react-hook-form'
 
 import { toaster } from '@/components/ui/toaster'
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 import type { GetMeContextResponse } from '@/features/members/types/member-response.type'
 import { authClient } from '@/lib/auth'
 
-import { saveEstablishmentSettingsMutationOptions } from '../queries/establishment-settings.mutation-options'
-import { establishmentSettingsQueryOptions } from '../queries/establishment-settings.query-options'
-import type {
-  EstablishmentSettingsApiResponse,
-  EstablishmentSettingsScope,
-} from '../types/establishment-settings.type'
+import { establishmentSettingsQueryOptions } from '../queries/establishment.query-options'
+import type { EstablishmentSettingsScope } from '../types/establishment-settings.type'
 
 const toEstablishmentSettingsScopeIdentity = (
   establishmentSettingsScope: EstablishmentSettingsScope,
@@ -28,15 +22,17 @@ export function useEstablishmentSettings(
   establishmentSlug: string,
   memberContext: GetMeContextResponse,
 ) {
-  const { data: session } = useAppSession()
+  const { data: appSession } = useAppSession()
 
   const establishmentSettingsScope: EstablishmentSettingsScope = {
-    userId: session?.user.id ?? '',
-    organizationId: session?.session.activeOrganizationId ?? '',
+    userId: appSession?.user.id ?? '',
+    organizationId: appSession?.session.activeOrganizationId ?? '',
     slug: establishmentSlug,
   }
+
   const establishmentSettingsScopeIdentity =
     toEstablishmentSettingsScopeIdentity(establishmentSettingsScope)
+
   const activeEstablishmentSettingsScopeIdentity = useRef(
     establishmentSettingsScopeIdentity,
   )
@@ -73,15 +69,17 @@ export function useEstablishmentSettings(
     )
   }
 
-  function resolveEstablishmentIdToSave(isDirty: boolean): string | null {
+  function resolveEstablishmentIdToSave(
+    hasEstablishmentSettingsChanges: boolean,
+  ): string | null {
     const establishmentSettings = establishmentSettingsQuery.data
-    const belongsToActiveOrganization =
+    const doesEstablishmentBelongToActiveOrganization =
       establishmentSettings?.organizationId ===
       establishmentSettingsScope.organizationId
 
     if (
       !establishmentSettings ||
-      !belongsToActiveOrganization ||
+      !doesEstablishmentBelongToActiveOrganization ||
       !canUpdateEstablishmentSettings
     ) {
       toaster.error({
@@ -91,7 +89,7 @@ export function useEstablishmentSettings(
       return null
     }
 
-    if (!isDirty) {
+    if (!hasEstablishmentSettingsChanges) {
       toaster.info({ title: 'Nenhuma alteração para salvar.' })
       return null
     }
@@ -107,86 +105,4 @@ export function useEstablishmentSettings(
     isCurrentEstablishmentSettingsScope,
     resolveEstablishmentIdToSave,
   }
-}
-
-export function useSyncEstablishmentSettingsForm<
-  TFormValues extends FieldValues,
->(
-  formEstablishmentSettings: UseFormReturn<TFormValues>,
-  establishmentSettings: EstablishmentSettingsApiResponse | undefined,
-  establishmentSettingsScopeIdentity: string,
-  toFormValues: (
-    establishmentSettings: EstablishmentSettingsApiResponse,
-  ) => TFormValues,
-) {
-  const loadedEstablishmentSettingsIdentity = useRef<string | undefined>(
-    undefined,
-  )
-
-  useEffect(() => {
-    if (!establishmentSettings) {
-      return
-    }
-
-    const establishmentSettingsIdentity = [
-      establishmentSettingsScopeIdentity,
-      establishmentSettings.id,
-    ].join(':')
-
-    formEstablishmentSettings.reset(toFormValues(establishmentSettings), {
-      keepDirtyValues:
-        loadedEstablishmentSettingsIdentity.current ===
-        establishmentSettingsIdentity,
-    })
-
-    loadedEstablishmentSettingsIdentity.current = establishmentSettingsIdentity
-  }, [
-    establishmentSettings,
-    formEstablishmentSettings,
-    establishmentSettingsScopeIdentity,
-    toFormValues,
-  ])
-}
-
-interface UseSaveEstablishmentSettingsOptions {
-  isCurrentEstablishmentSettingsScope: (
-    establishmentSettingsScope: EstablishmentSettingsScope,
-  ) => Promise<boolean>
-  onSaved: (
-    savedEstablishmentSettings: EstablishmentSettingsApiResponse,
-  ) => void
-  successMessage: string
-}
-
-export function useSaveEstablishmentSettings({
-  isCurrentEstablishmentSettingsScope,
-  onSaved,
-  successMessage,
-}: UseSaveEstablishmentSettingsOptions) {
-  const router = useRouter()
-  const saveEstablishmentSettingsOptions =
-    saveEstablishmentSettingsMutationOptions()
-
-  return useMutation({
-    ...saveEstablishmentSettingsOptions,
-    onSuccess: async (...args) => {
-      await saveEstablishmentSettingsOptions.onSuccess?.(...args)
-
-      const [savedEstablishmentSettings, variables] = args
-
-      if (!(await isCurrentEstablishmentSettingsScope(variables.scope))) {
-        return
-      }
-
-      onSaved(savedEstablishmentSettings)
-      await router.invalidate()
-      toaster.success({ title: successMessage })
-    },
-    onError: (error) => {
-      toaster.error({
-        title: 'Não foi possível salvar as configurações.',
-        description: error.message,
-      })
-    },
-  })
 }

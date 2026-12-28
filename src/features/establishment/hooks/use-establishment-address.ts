@@ -7,42 +7,45 @@ import { establishmentAdminSlugQueryOptions } from '../queries/establishment.que
 
 export function useEstablishmentAddress(
   establishmentSlug: string,
-  member: Pick<GetMeContextResponse, 'user' | 'organization'>,
+  memberContext: Pick<GetMeContextResponse, 'user' | 'organization'>,
 ) {
   const {
     data: establishment,
-    error: errorEstablishment,
+    error: establishmentDetailsError,
     isPending: isLoadingEstablishment,
-    refetch,
+    refetch: refetchEstablishmentDetails,
   } = useQuery(establishmentAdminSlugQueryOptions(establishmentSlug))
 
   const {
-    data: address,
-    error: errorAddress,
-    isPending: isLoadingAddress,
-    refetch: refetchAddress,
+    data: establishmentAddress,
+    error: establishmentAddressError,
+    isPending: isLoadingEstablishmentAddress,
+    refetch: refetchEstablishmentAddress,
   } = useQuery(
     getAddressByEstablishmentQueryOptions(
       {
-        userId: member.user.id,
-        organizationId: member.organization.id,
+        userId: memberContext.user.id,
+        organizationId: memberContext.organization.id,
       },
-      { establishmentId: establishment?.id || '' },
+      {
+        establishmentId: establishment?.id || '',
+      },
     ),
   )
 
-  const isLoading = isLoadingEstablishment || isLoadingAddress
+  const isLoadingEstablishmentAddressForm =
+    isLoadingEstablishment || isLoadingEstablishmentAddress
 
-  const retryEstablishment = () => refetch()
-  const retryAddress = () => refetchAddress()
+  const retryEstablishmentDetails = () => refetchEstablishmentDetails()
+  const retryEstablishmentAddress = () => refetchEstablishmentAddress()
 
   return {
     establishment,
-    errorEstablishment,
-    errorAddress,
-    address,
-    isLoading,
-    retryAddress,
-    retryEstablishment,
+    establishmentDetailsError,
+    establishmentAddressError,
+    establishmentAddress,
+    isLoadingEstablishmentAddressForm,
+    retryEstablishmentAddress,
+    retryEstablishmentDetails,
   }
 }

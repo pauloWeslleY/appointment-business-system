@@ -26,11 +26,11 @@ const UploadImageEstablishment = ({
   establishmentSlug,
 }: UploadImageEstablishmentProps) => {
   const {
-    errors,
-    control,
+    establishmentImageFormErrors,
+    establishmentImageFormControl,
     establishment,
     isPendingUploadImageEstablishment,
-    handleSubmit,
+    handleEstablishmentImageSubmit,
     onSubmitUploadImageEstablishment,
   } = useUploadImageEstablishment(establishmentSlug)
 
@@ -57,11 +57,11 @@ const UploadImageEstablishment = ({
         <Fieldset.Content display="flex" flexDirection="column" gap="2" h="fit">
           <Controller
             name="file"
-            control={control}
+            control={establishmentImageFormControl}
             render={({ field }) => (
               <Field
-                invalid={Boolean(errors.file)}
-                errorText={errors.file?.message}
+                invalid={Boolean(establishmentImageFormErrors.file)}
+                errorText={establishmentImageFormErrors.file?.message}
               >
                 <FileUpload.Root
                   rounded="xl"
@@ -110,7 +110,9 @@ const UploadImageEstablishment = ({
             alignSelf="flex-end"
             colorPalette="brand"
             loading={isPendingUploadImageEstablishment}
-            onClick={handleSubmit(onSubmitUploadImageEstablishment)}
+            onClick={handleEstablishmentImageSubmit(
+              onSubmitUploadImageEstablishment,
+            )}
           >
             <Icon as={UploadCloud} boxSize="5" />
             Salvar

@@ -1,11 +1,10 @@
-import { Box, For, Skeleton } from '@chakra-ui/react'
+import { Box, For } from '@chakra-ui/react'
 import { Navigate } from '@tanstack/react-router'
 import { type ReactNode } from 'react'
 
 import Sidebar from '@/components/layout/sidebar'
 
-import CardHeaderEstablishmentDetail from '../components/card-header-establishment-detail'
-import SelectEstablishmentsByOrganization from '../components/select-establishments-by-organization'
+import MenuSelectEstablishment from '../components/menu-select-establishment'
 import {
   loadBottomNavigationDashboardEstablishment,
   loadMenuDashboardEstablishment,
@@ -25,25 +24,19 @@ const EstablishmentLayout = ({
   organizationId,
 }: EstablishmentLayoutProps) => {
   const {
-    collapsed,
     isEstablishmentRootPath,
-    isLoadingEstablishmentLayout,
-    activePathEstablishmentLayout,
-    handleNavigationEstablishmentLayout,
+    isEstablishmentMenuCollapsed,
+    isEstablishmentMenuPathActive,
+    navigateToEstablishmentMenuPath,
   } = useEstablishmentLayout(establishment)
-
-  const establishmentNavigation = {
-    menu: loadMenuDashboardEstablishment,
-    shortcuts: loadBottomNavigationDashboardEstablishment,
-    activePath: activePathEstablishmentLayout,
-    onNavigate: handleNavigationEstablishmentLayout,
-  }
 
   if (isEstablishmentRootPath) {
     return (
       <Navigate
         to="/dashboard/$slug/overview"
-        params={{ slug: establishment.slug }}
+        params={{
+          slug: establishment.slug,
+        }}
       />
     )
   }
@@ -57,7 +50,7 @@ const EstablishmentLayout = ({
               return (
                 <Sidebar.NavTitle
                   key={item.label}
-                  collapsed={collapsed ? 'closed' : 'open'}
+                  collapsed={isEstablishmentMenuCollapsed ? 'closed' : 'open'}
                 >
                   {item.label}
                 </Sidebar.NavTitle>
@@ -68,8 +61,8 @@ const EstablishmentLayout = ({
               <Sidebar.Nav
                 key={item.path}
                 icon={item.icon}
-                active={activePathEstablishmentLayout(item.path)}
-                onClick={() => handleNavigationEstablishmentLayout(item.path)}
+                active={isEstablishmentMenuPathActive(item.path)}
+                onClick={() => navigateToEstablishmentMenuPath(item.path)}
               >
                 {item.label}
               </Sidebar.Nav>
@@ -79,29 +72,15 @@ const EstablishmentLayout = ({
       </Sidebar.Aside>
 
       <Sidebar.Content>
-        <Sidebar.Header
-          establishment={establishment}
-          select={
-            <SelectEstablishmentsByOrganization
-              organizationId={organizationId}
-            />
-          }
-        >
-          {isLoadingEstablishmentLayout && (
-            <Skeleton
-              rounded="lg"
-              h={{ base: '8', lg: '10' }}
-              w={{ base: '44', lg: '52' }}
-              bg={{ _light: 'gray.200', _dark: 'gray.700/70' }}
-            />
-          )}
-
-          {!isLoadingEstablishmentLayout && (
-            <CardHeaderEstablishmentDetail
-              establishment={establishment}
-              display={{ base: 'none', lg: 'block' }}
-            />
-          )}
+        <Sidebar.Header establishment={establishment}>
+          <Box
+            display={{
+              base: 'none',
+              lg: 'block',
+            }}
+          >
+            <MenuSelectEstablishment organizationId={organizationId} />
+          </Box>
         </Sidebar.Header>
 
         <Sidebar.Body>
@@ -109,18 +88,24 @@ const EstablishmentLayout = ({
             w="full"
             minW="0"
             maxW="breakpoint-2xl"
-            mx={{ base: 0, xl: 'auto' }}
+            mx={{
+              base: 0,
+              xl: 'auto',
+            }}
           >
             {children}
           </Box>
         </Sidebar.Body>
 
         <Sidebar.BottomNavigation
-          navigation={establishmentNavigation}
           establishment={establishment}
-        >
-          <SelectEstablishmentsByOrganization organizationId={organizationId} />
-        </Sidebar.BottomNavigation>
+          navigation={{
+            menu: loadMenuDashboardEstablishment,
+            shortcuts: loadBottomNavigationDashboardEstablishment,
+            activePath: isEstablishmentMenuPathActive,
+            onNavigate: navigateToEstablishmentMenuPath,
+          }}
+        />
       </Sidebar.Content>
     </Sidebar.Root>
   )

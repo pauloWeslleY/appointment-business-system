@@ -45,13 +45,22 @@ export const inputFieldCss = defineStyle({
   maxW: 'full',
   rounded: 'lg',
   borderWidth: '1px',
-  borderColor: { _light: 'slate.400/20', _dark: 'slate.600/30' },
-  bg: { _light: 'blackAlpha.100', _dark: 'gray.950/40' },
+  borderColor: {
+    _light: 'slate.400/20',
+    _dark: 'slate.600/30',
+  },
+  bg: {
+    _light: 'blackAlpha.100',
+    _dark: 'gray.950/40',
+  },
   _focusVisible: {
     outlineOffset: '2px',
     outlineWidth: '1px',
     outlineStyle: 'solid',
-    outlineColor: { _light: 'sea.200', _dark: 'sea.600' },
+    outlineColor: {
+      _light: 'sea.200',
+      _dark: 'sea.600',
+    },
   },
 })
 
@@ -67,7 +76,10 @@ export const tableRowsCss = defineStyle({
 
 export const skeletonCss = defineStyle({
   rounded: 'lg',
-  bg: { _light: 'gray.200', _dark: 'gray.600/70' },
+  bg: {
+    _light: 'gray.200',
+    _dark: 'gray.600/70',
+  },
 })
 
 export const avatarRingCss = defineStyle({

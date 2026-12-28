@@ -18,11 +18,11 @@ export function useEstablishmentStaffingModeSelection() {
     selectedEstablishmentStaffingMode !== null
 
   const selectEstablishmentStaffingMode = (
-    selectedValue: string | null,
+    selectedStaffingModeValue: string | null,
     onEstablishmentStaffingModeSelected?: () => void,
   ) => {
     const establishmentStaffingModeValidation =
-      EstablishmentStaffingModeSchema.safeParse(selectedValue)
+      EstablishmentStaffingModeSchema.safeParse(selectedStaffingModeValue)
 
     if (!establishmentStaffingModeValidation.success) {
       return

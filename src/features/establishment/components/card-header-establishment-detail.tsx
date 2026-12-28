@@ -31,10 +31,10 @@ const CardHeaderEstablishmentDetail = ({
   ...rest
 }: CardHeaderEstablishmentDetailProps) => {
   const statusEstablishmentMap = mapStatusEstablishment(establishment.status)
-  const establishmentOpeningStatus = useMemo<{
-    establishmentOpen: boolean
-    openingHours: string
-  }>(() => validateOpeningHoursEstablishment(establishment), [establishment])
+  const establishmentOpeningStatus = useMemo(
+    () => validateOpeningHoursEstablishment(establishment),
+    [establishment],
+  )
 
   return (
     <Box spaceY="1" mt="1" minW="0" overflowWrap="anywhere" {...rest}>
@@ -48,7 +48,7 @@ const CardHeaderEstablishmentDetail = ({
           fontSize="sm"
           letterSpacing="wide"
           fontWeight="light"
-          color={{ base: 'primary.500', _dark: 'emerald.300/50' }}
+          color={{ _light: 'primary.500', _dark: 'emerald.300/50' }}
         >
           {establishmentOpeningStatus.openingHours}
         </Text>
@@ -56,7 +56,7 @@ const CardHeaderEstablishmentDetail = ({
         <Separator
           h="4"
           orientation="vertical"
-          borderColor={{ base: 'gray.200', _dark: 'gray.500' }}
+          borderColor={{ _light: 'gray.200', _dark: 'gray.500' }}
         />
 
         <Badge

@@ -8,15 +8,14 @@ import {
   Portal,
   Separator,
   Stack,
-  Text,
 } from '@chakra-ui/react'
 import { Menu } from 'lucide-react'
-import { type PropsWithChildren, useState } from 'react'
+import { useState } from 'react'
 
 import ButtonLogout from '@/components/button-logout'
 import CurrentPlan from '@/components/layout/current-plain/current-plain'
 import Logotipo from '@/components/logotipo'
-import CardHeaderEstablishmentDetail from '@/features/establishment/components/card-header-establishment-detail'
+import MenuSelectEstablishment from '@/features/establishment/components/menu-select-establishment'
 import type { EstablishmentSlugApiResponse } from '@/features/establishment/types/get-establishment-api.response.type'
 import type { SidebarNavigation } from '@/shared/types/menu-item.type'
 import { contentCss } from '@/theme/styles/global-styles'
@@ -24,17 +23,14 @@ import { contentCss } from '@/theme/styles/global-styles'
 import SidebarBottomNavigationItem from './sidebar-bottom-navigation-item'
 import SidebarCurrentUser from './sidebar-current-user'
 import SidebarItem from './sidebar-item'
+import SideBarNavTitle from './sidebar-nav-title'
 
 interface SidebarMobileProps {
   navigation: SidebarNavigation
   establishment?: EstablishmentSlugApiResponse
 }
 
-const SidebarMobile = ({
-  children,
-  navigation,
-  establishment,
-}: PropsWithChildren<SidebarMobileProps>) => {
+const SidebarMobile = ({ navigation, establishment }: SidebarMobileProps) => {
   const [open, setOpen] = useState(false)
   const { menu, activePath, onNavigate } = navigation
 
@@ -54,14 +50,17 @@ const SidebarMobile = ({
       <Portal>
         <Drawer.Backdrop />
         <Drawer.Positioner>
-          <Drawer.Content css={contentCss} bg="sidebar.aside.bg">
+          <Drawer.Content css={contentCss} bg="sidebar.aside.bg" minW="370px">
             <Drawer.Header
               flexShrink="0"
               px="4"
               py="5"
               pr="10"
               borderBottomWidth="1px"
-              borderColor="border.muted"
+              borderColor={{
+                _light: 'slate.400',
+                _dark: 'slate.800',
+              }}
             >
               <Drawer.Title srOnly>Menu de navegação</Drawer.Title>
               <Logotipo
@@ -72,25 +71,19 @@ const SidebarMobile = ({
                 objectPosition="left"
               />
             </Drawer.Header>
+
             <Drawer.Body
               display="flex"
               flexDirection="column"
               minH="0"
-              gap="6"
+              gap="4"
               p="4"
               pb="calc(env(safe-area-inset-bottom, 0px) + 16px)"
             >
               {establishment && (
-                <CardHeaderEstablishmentDetail
-                  establishment={establishment}
-                  mt="0"
+                <MenuSelectEstablishment
+                  organizationId={establishment.organizationId}
                 />
-              )}
-
-              {children && (
-                <Box w="full" flexShrink="0">
-                  {children}
-                </Box>
               )}
 
               <Box w="full" flex="1" flexShrink="0">
@@ -99,25 +92,15 @@ const SidebarMobile = ({
                   direction="column"
                   fontSize="sm"
                   aria-label="Main Navigation"
-                  mt="2"
                   gap="1"
                 >
                   <For each={menu}>
                     {(item) => {
                       if (item.type === 'header') {
                         return (
-                          <Text
-                            key={item.label}
-                            display="block"
-                            fontSize="sm"
-                            fontWeight="medium"
-                            letterSpacing="wider"
-                            color={{ base: 'gray.500', _dark: 'gray.400' }}
-                            my="4"
-                            pl="2"
-                          >
+                          <SideBarNavTitle key={item.label} collapsed="open">
                             {item.label}
-                          </Text>
+                          </SideBarNavTitle>
                         )
                       }
 
@@ -148,10 +131,18 @@ const SidebarMobile = ({
                 flexShrink="0"
                 pt="4"
                 borderTopWidth="1px"
-                borderColor="border.muted"
+                borderColor={{
+                  _light: 'slate.400',
+                  _dark: 'slate.800',
+                }}
               >
                 <CurrentPlan expanded onNavigate={() => setOpen(false)} />
-                <Separator borderColor="border.muted" />
+                <Separator
+                  borderColor={{
+                    _light: 'slate.400',
+                    _dark: 'slate.800',
+                  }}
+                />
                 <SidebarCurrentUser expanded />
                 <ButtonLogout expanded />
               </Stack>

@@ -22,13 +22,13 @@ import { cardSectionCss } from '@/theme/styles/global-styles'
 import { useEstablishmentPaymentFields } from '../hooks/use-establishment-payment-fields'
 
 interface EstablishmentPaymentFieldsProps {
-  scopeIdentity: string
-  isSaving: boolean
+  establishmentLinksScopeIdentity: string
+  isSavingEstablishmentLinks: boolean
 }
 
 const EstablishmentPaymentFields = ({
-  scopeIdentity,
-  isSaving,
+  establishmentLinksScopeIdentity,
+  isSavingEstablishmentLinks,
 }: EstablishmentPaymentFieldsProps) => {
   const {
     paymentForm,
@@ -45,7 +45,10 @@ const EstablishmentPaymentFields = ({
     generatePaymentLinkQrCode,
     changePaymentLink,
     changeQrCodeFile,
-  } = useEstablishmentPaymentFields({ scopeIdentity, isSaving })
+  } = useEstablishmentPaymentFields({
+    establishmentLinksScopeIdentity,
+    isSavingEstablishmentLinks,
+  })
 
   return (
     <Fieldset.Root

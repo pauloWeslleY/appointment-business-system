@@ -23,18 +23,35 @@ const SidebarHeader = ({
       as="header"
       align="center"
       justify="space-between"
-      px={{ base: '2', lg: '4' }}
+      px={{
+        base: '2',
+        lg: '4',
+      }}
       w="full"
       minH="20"
       py="3"
       gap="2"
       flexWrap="wrap"
     >
-      <HStack minW="0" flex="1" pl={{ base: '0', lg: '4' }}>
+      <HStack
+        minW="0"
+        flex="1"
+        pl={{
+          base: '0',
+          lg: '4',
+        }}
+      >
         {children}
       </HStack>
 
-      <Flex align="center" flexShrink="0" gap={{ base: '1', md: '4' }}>
+      <Flex
+        align="center"
+        flexShrink="0"
+        gap={{
+          base: '1',
+          md: '4',
+        }}
+      >
         {select && (
           <Flex
             display={{
@@ -48,7 +65,12 @@ const SidebarHeader = ({
 
         <MenuTheme />
         <MenuSettings />
-        <Box display={{ base: 'none', lg: 'block' }}>
+        <Box
+          display={{
+            base: 'none',
+            lg: 'block',
+          }}
+        >
           <MenuNotifications establishment={establishment} />
         </Box>
         <MenuProfile />

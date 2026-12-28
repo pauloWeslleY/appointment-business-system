@@ -58,7 +58,7 @@ export default function EstablishmentTableRowDetails({
     establishmentAddress,
     establishmentNextAppointment,
     establishmentWebsiteUrl,
-    verifyEstablishmentPhone,
+    formatEstablishmentPhones,
     handleCopyCustomerAreaUrlEstablishment,
   } = useEstablishmentTableRowDetails(establishment)
 
@@ -282,7 +282,7 @@ export default function EstablishmentTableRowDetails({
                     },
                     {
                       label: 'Contatos',
-                      value: verifyEstablishmentPhone().list,
+                      value: formatEstablishmentPhones().allPhones,
                     },
                   ]}
                 >

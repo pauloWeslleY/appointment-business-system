@@ -6,25 +6,28 @@ import { useEstablishmentPaymentQrCode } from './use-establishment-payment-qr-co
 import { useQrCodePreview } from './use-qr-code-preview'
 
 interface UseEstablishmentPaymentFieldsParams {
-  scopeIdentity: string
-  isSaving: boolean
+  establishmentLinksScopeIdentity: string
+  isSavingEstablishmentLinks: boolean
 }
 
 export function useEstablishmentPaymentFields({
-  scopeIdentity,
-  isSaving,
+  establishmentLinksScopeIdentity,
+  isSavingEstablishmentLinks,
 }: UseEstablishmentPaymentFieldsParams) {
   const paymentForm = useFormContext<EstablishmentLinksForm>()
   const paymentFormValues = useWatch({ control: paymentForm.control })
   const paymentFieldErrors = paymentForm.formState.errors
 
   const {
-    qrFrameRef: paymentLinkQrCodeFrameRef,
-    isGeneratingQrCode: isGeneratingPaymentLinkQrCode,
-    generateQrCode: generatePaymentLinkQrCode,
-    onPaymentLinkChange: changePaymentLink,
-    onQrCodeFileChange: changeQrCodeFile,
-  } = useEstablishmentPaymentQrCode({ scopeIdentity, isSaving })
+    paymentQrCodeFrameRef: paymentLinkQrCodeFrameRef,
+    isGeneratingPaymentQrCode: isGeneratingPaymentLinkQrCode,
+    generatePaymentQrCode: generatePaymentLinkQrCode,
+    changePaymentLink,
+    changePaymentQrCodeFile: changeQrCodeFile,
+  } = useEstablishmentPaymentQrCode({
+    establishmentLinksScopeIdentity,
+    isSavingEstablishmentLinks,
+  })
 
   const qrCodeFile = paymentFormValues.qrCodeFile
   const qrCodeFilePreviewRef = useQrCodePreview(qrCodeFile)

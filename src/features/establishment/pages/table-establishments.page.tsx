@@ -23,13 +23,13 @@ const TableEstablishmentsPage = ({
     from: '/_app/_authenticated/_admin/establishment/',
   })
   const {
-    pagination,
+    establishmentPagination,
     visibleEstablishments,
-    isPendingPagination,
-    hasSearchEstablishmentsEmpty,
-    totalTextEstablishments,
-    handlePageChange,
-    startTransition,
+    isEstablishmentPaginationPending,
+    hasNoMatchingEstablishments,
+    establishmentPaginationSummary,
+    changeEstablishmentPage,
+    startEstablishmentTableTransition,
   } = useTableEstablishment(establishments, search)
 
   return (
@@ -41,11 +41,15 @@ const TableEstablishmentsPage = ({
         lg: '6',
       }}
     >
-      <FilterTableEstablishment startTransition={startTransition} />
+      <FilterTableEstablishment
+        startEstablishmentTableTransition={startEstablishmentTableTransition}
+      />
 
-      {isPendingPagination && <Loader h="28" message="Carregando dados..." />}
+      {isEstablishmentPaginationPending && (
+        <Loader h="28" message="Carregando dados..." />
+      )}
 
-      {!isPendingPagination && hasSearchEstablishmentsEmpty && (
+      {!isEstablishmentPaginationPending && hasNoMatchingEstablishments && (
         <EmptyState.Root>
           <EmptyState.Content>
             <EmptyState.Indicator>
@@ -63,7 +67,7 @@ const TableEstablishmentsPage = ({
         </EmptyState.Root>
       )}
 
-      {!isPendingPagination && !hasSearchEstablishmentsEmpty && (
+      {!isEstablishmentPaginationPending && !hasNoMatchingEstablishments && (
         <TableEstablishments establishments={visibleEstablishments} />
       )}
 
@@ -92,9 +96,9 @@ const TableEstablishmentsPage = ({
         >
           <PaginationTable
             count={establishments.length}
-            pageSize={pagination.page_size}
-            page={pagination.page}
-            onPageChange={handlePageChange}
+            pageSize={establishmentPagination.page_size}
+            page={establishmentPagination.page}
+            onPageChange={changeEstablishmentPage}
           />
 
           <SelectPageSize
@@ -121,7 +125,7 @@ const TableEstablishmentsPage = ({
           }}
         >
           <Text fontSize="sm" color="gray.400">
-            {totalTextEstablishments}
+            {establishmentPaginationSummary}
           </Text>
         </Box>
       </Flex>

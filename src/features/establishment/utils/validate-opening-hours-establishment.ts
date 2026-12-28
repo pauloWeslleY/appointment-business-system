@@ -68,8 +68,8 @@ export const validateOpeningHoursEstablishment = (
 
   const intervals = filteredOpeningHours.map((item) => item.intervals).flat()
   const hoursOpening = intervals.map((item) => `${item.open} ás ${item.close}`)
-  const dayOfWeekFormatted =
-    dayOfWeek.charAt(0).toUpperCase() + dayOfWeek.slice(1)
+  const firstLetterDayOfWeekFormatted = dayOfWeek.charAt(0).toUpperCase()
+  const dayOfWeekFormatted = `${firstLetterDayOfWeekFormatted}${dayOfWeek.slice(1)}`
   const openingHours = `${dayOfWeekFormatted} das ${hoursOpening.join(', ')}`
 
   return {

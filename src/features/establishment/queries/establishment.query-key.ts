@@ -1,3 +1,4 @@
+import type { EstablishmentSettingsScope } from '../types/establishment-settings.type'
 import type { GetOpeningHoursRequest } from '../types/opening-hours-request.type'
 
 export interface EstablishmentAvailabilityScope {
@@ -32,6 +33,16 @@ export const establishmentQueryKeys = {
       { establishmentId: establishmentId ?? null },
     ] as const
   },
+
+  settings: () => [...establishmentQueryKeys.all, 'settings'] as const,
+
+  settingsDetail: (scope: EstablishmentSettingsScope) =>
+    [
+      ...establishmentQueryKeys.settings(),
+      scope.userId,
+      scope.organizationId,
+      scope.slug,
+    ] as const,
 
   availability: (
     params: GetOpeningHoursRequest,

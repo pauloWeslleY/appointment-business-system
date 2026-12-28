@@ -10,6 +10,7 @@ import {
   updateEstablishmentStaffingModeService,
   uploadEstablishmentImage,
 } from '../services/establishment.service'
+import { saveEstablishmentSettingsService } from '../services/establishment-settings.service'
 import { establishmentQueryKeys } from './establishment.query-key'
 
 export const establishmentMutationOptions = {
@@ -72,6 +73,22 @@ export const establishmentMutationOptions = {
       mutationKey: ['upload-establishment-image'],
       mutationFn: uploadEstablishmentImage,
       onSuccess: async (_data, _variables, _result, context) => {
+        await context.client.invalidateQueries({
+          queryKey: establishmentQueryKeys.all,
+        })
+      },
+    }),
+
+  uploadSettings: () =>
+    mutationOptions({
+      mutationKey: [...establishmentQueryKeys.settings(), 'update'],
+      mutationFn: saveEstablishmentSettingsService,
+      onSuccess: async (data, variables, _result, context) => {
+        context.client.setQueryData(
+          establishmentQueryKeys.settingsDetail(variables.scope),
+          data,
+        )
+
         await context.client.invalidateQueries({
           queryKey: establishmentQueryKeys.all,
         })

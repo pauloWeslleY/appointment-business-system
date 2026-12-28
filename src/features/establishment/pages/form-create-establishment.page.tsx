@@ -83,7 +83,10 @@ const FormCreateEstablishmentPage = () => {
             <Field
               label="Descrição do estabelecimento"
               optionalText="*"
-              gridColumn={{ base: 'span 1', md: 'span 2' }}
+              gridColumn={{
+                base: 'span 1',
+                md: 'span 2',
+              }}
               invalid={!!formCreateEstablishment.formState.errors.description}
               errorText={
                 formCreateEstablishment.formState.errors.description?.message
@@ -143,8 +146,14 @@ const FormCreateEstablishmentPage = () => {
             <FormTelephoneEstablishment />
 
             <GridItem
-              colSpan={{ base: 1, md: 3 }}
-              placeSelf={{ base: 'center', md: 'end' }}
+              colSpan={{
+                base: 1,
+                md: 3,
+              }}
+              placeSelf={{
+                base: 'center',
+                md: 'end',
+              }}
             >
               <Button
                 type="submit"

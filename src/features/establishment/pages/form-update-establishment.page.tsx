@@ -37,13 +37,13 @@ const FormUpdateEstablishmentPage = ({
   establishmentSlug,
 }: FormUpdateEstablishmentPageProps) => {
   const {
-    errorEstablishment,
+    establishmentDetailsError,
     isLoadingEstablishment,
     isPendingUpdateEstablishment,
     formUpdateEstablishment,
     handleUpdateEstablishment,
-    handleCopyWebsiteUrlUpdateEstablishment,
-    handleUpdateInputUrlAtSlugUpdateFormEstablishment,
+    copyEstablishmentWebsiteUrl,
+    fillWebsitePathFromEstablishmentSlug,
   } = useFormUpdateEstablishment(establishmentSlug)
 
   if (isLoadingEstablishment) {
@@ -60,7 +60,7 @@ const FormUpdateEstablishmentPage = ({
     )
   }
 
-  if (errorEstablishment) {
+  if (establishmentDetailsError) {
     return (
       <Alert.Root status="error" variant="surface" rounded="lg">
         <Alert.Indicator />
@@ -68,7 +68,9 @@ const FormUpdateEstablishmentPage = ({
           <Alert.Title>
             Não foi possível carregar o estabelecimento.
           </Alert.Title>
-          <Alert.Description>{errorEstablishment.message}</Alert.Description>
+          <Alert.Description>
+            {establishmentDetailsError.message}
+          </Alert.Description>
         </Alert.Content>
       </Alert.Root>
     )
@@ -246,7 +248,7 @@ const FormUpdateEstablishmentPage = ({
                     size="xs"
                     rounded="lg"
                     variant="ghost"
-                    onClick={handleCopyWebsiteUrlUpdateEstablishment}
+                    onClick={copyEstablishmentWebsiteUrl}
                   >
                     <Icon as={CopyIcon} boxSize="4" />
                   </IconButton>
@@ -268,7 +270,7 @@ const FormUpdateEstablishmentPage = ({
               mt="1"
               size="xs"
               w={{ base: 'full', md: 'auto' }}
-              onClick={handleUpdateInputUrlAtSlugUpdateFormEstablishment}
+              onClick={fillWebsitePathFromEstablishmentSlug}
             >
               Utilizar slug
             </Button>

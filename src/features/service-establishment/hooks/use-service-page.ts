@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
+import { useMemo } from 'react'
 
 import { useAppSession } from '@/features/authentication/hooks/use-app-session'
 
@@ -44,16 +45,27 @@ export function useServicePage(establishmentId: string) {
     ),
   })
 
-  const services = (servicesPageData?.services ?? []).toSorted((a, b) =>
-    a.name.localeCompare(b.name, 'pt-BR', {
-      sensitivity: 'base',
-    }),
-  )
+  const { services, totalServices, servicesSummary } = useMemo(() => {
+    const services = (servicesPageData?.services ?? []).toSorted((a, b) =>
+      a.name.localeCompare(b.name, 'pt-BR', {
+        sensitivity: 'base',
+      }),
+    )
 
-  const totalServices = servicesPageData?.total ?? 0
-  const servicesSummary = servicesPageData?.summary
+    const totalServices = servicesPageData?.total ?? 0
+    const servicesSummary = servicesPageData?.summary
 
-  const servicesScopeKey = `${session?.user.id ?? ''}:${session?.session.activeOrganizationId ?? ''}:${establishmentId}`
+    return {
+      services,
+      totalServices,
+      servicesSummary,
+    }
+  }, [servicesPageData])
+
+  const sessionUserId = session?.user.id ?? ''
+  const sessionActiveOrganizationId =
+    session?.session.activeOrganizationId ?? ''
+  const servicesScopeKey = `${sessionUserId}:${sessionActiveOrganizationId}:${establishmentId}`
 
   const isServicesTableViewMode =
     serviceEstablishmentViewMode === ServiceEstablishmentViewMode.TABLE

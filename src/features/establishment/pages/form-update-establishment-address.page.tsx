@@ -19,19 +19,19 @@ const FormUpdateEstablishmentAddressPage = ({
 }: FormUpdateEstablishmentAddressPageProps) => {
   const {
     establishment,
-    errorEstablishment,
-    errorAddress,
-    address,
-    isLoading,
-    retryAddress,
-    retryEstablishment,
+    establishmentDetailsError,
+    establishmentAddressError,
+    establishmentAddress,
+    isLoadingEstablishmentAddressForm,
+    retryEstablishmentAddress,
+    retryEstablishmentDetails,
   } = useEstablishmentAddress(establishmentSlug, member)
 
-  if (isLoading || !establishment) {
+  if (isLoadingEstablishmentAddressForm || !establishment) {
     return <Loader h="28" message="Carregando endereço..." />
   }
 
-  if (errorEstablishment || errorAddress) {
+  if (establishmentDetailsError || establishmentAddressError) {
     return (
       <Alert.Root role="alert" rounded="lg" status="error" variant="surface">
         <Alert.Indicator />
@@ -41,18 +41,20 @@ const FormUpdateEstablishmentAddressPage = ({
           <Alert.Description>
             Não foi possível carregar os dados do estabelecimento.
             <br />
-            {errorEstablishment && `Erro: ${errorEstablishment.message}`}
+            {establishmentDetailsError &&
+              `Erro: ${establishmentDetailsError.message}`}
             <br />
-            {errorAddress && `Erro: ${errorAddress.message}`}
+            {establishmentAddressError &&
+              `Erro: ${establishmentAddressError.message}`}
           </Alert.Description>
         </Alert.Content>
 
-        <Button rounded="lg" onClick={retryEstablishment}>
+        <Button rounded="lg" onClick={retryEstablishmentDetails}>
           Tentar novamente
         </Button>
 
-        {errorAddress && (
-          <Button rounded="lg" onClick={retryAddress}>
+        {establishmentAddressError && (
+          <Button rounded="lg" onClick={retryEstablishmentAddress}>
             Tentar novamente
           </Button>
         )}
@@ -60,8 +62,8 @@ const FormUpdateEstablishmentAddressPage = ({
     )
   }
 
-  return address ? (
-    <FormUpdateAddressPage address={address} mt="4" />
+  return establishmentAddress ? (
+    <FormUpdateAddressPage address={establishmentAddress} mt="4" />
   ) : (
     <EmptyState.Root>
       <EmptyState.Content>
@@ -74,10 +76,13 @@ const FormUpdateEstablishmentAddressPage = ({
             Este estabelecimento não possui endereço cadastrado.
           </EmptyState.Description>
         </VStack>
+
         <Button asChild rounded="lg">
           <Link
             to="/dashboard/$slug/address"
-            params={{ slug: establishmentSlug }}
+            params={{
+              slug: establishmentSlug,
+            }}
           >
             Cadastrar endereço
           </Link>

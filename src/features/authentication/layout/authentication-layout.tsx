@@ -94,12 +94,12 @@ const AuthLayoutContainer = ({ children }: { children: React.ReactNode }) => {
             justify="center"
             align="center"
             pos="relative"
+            flex="1"
             px={{
-              base: '4',
+              smOnly: '0',
               lg: '6',
               '2xl': '40',
             }}
-            flex="1"
           >
             <Box
               pos="absolute"

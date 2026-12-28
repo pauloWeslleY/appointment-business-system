@@ -24,13 +24,6 @@ const SideBarAuthenticatedLayout = ({
     handleNavigationSidebarAuthenticated,
   } = useSidebarAuthenticated()
 
-  const authenticatedNavigation = {
-    menu,
-    shortcuts: loadBottomNavigationSidebarAuthenticated,
-    activePath: activePathSidebarAuthenticated,
-    onNavigate: handleNavigationSidebarAuthenticated,
-  }
-
   return (
     <Sidebar.Root>
       <Sidebar.Aside>
@@ -67,7 +60,10 @@ const SideBarAuthenticatedLayout = ({
             <Text fontSize="md">{welcomeMessage}</Text>
             <Text
               fontSize="sm"
-              color={{ _light: 'gray.400', _dark: 'gray.500' }}
+              color={{
+                _light: 'gray.400',
+                _dark: 'gray.500',
+              }}
             >
               {today}
             </Text>
@@ -76,14 +72,27 @@ const SideBarAuthenticatedLayout = ({
 
         <Sidebar.Body>
           <Box
-            maxW={{ base: 'auto', xl: 'breakpoint-2xl' }}
-            mx={{ base: '0', xl: 'auto' }}
+            maxW={{
+              base: 'auto',
+              xl: 'breakpoint-2xl',
+            }}
+            mx={{
+              base: '0',
+              xl: 'auto',
+            }}
           >
             {children}
           </Box>
         </Sidebar.Body>
 
-        <Sidebar.BottomNavigation navigation={authenticatedNavigation} />
+        <Sidebar.BottomNavigation
+          navigation={{
+            menu,
+            shortcuts: loadBottomNavigationSidebarAuthenticated,
+            activePath: activePathSidebarAuthenticated,
+            onNavigate: handleNavigationSidebarAuthenticated,
+          }}
+        />
       </Sidebar.Content>
     </Sidebar.Root>
   )

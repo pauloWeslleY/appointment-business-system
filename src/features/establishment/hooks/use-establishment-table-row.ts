@@ -15,8 +15,10 @@ export function useEstablishmentTableRow(
 
   const establishmentStatus = mapStatusEstablishment(establishment.status)
 
-  const { establishmentOpen: isEstablishmentOpen, openingHours } =
-    validateOpeningHoursEstablishment(establishment)
+  const {
+    establishmentOpen: isEstablishmentOpen,
+    openingHours: establishmentOpeningHoursLabel,
+  } = validateOpeningHoursEstablishment(establishment)
 
   const establishmentImageUrl =
     establishmentStorageImageUrl ?? establishment.imageUrl
@@ -33,7 +35,7 @@ export function useEstablishmentTableRow(
     establishmentImageUrl,
     establishmentStatus,
     isEstablishmentOpen,
-    openingHours,
+    establishmentOpeningHoursLabel,
     establishmentFirstPhoneFormatted,
     establishmentRatingPercentage,
     textAverageRatingEstablishment,

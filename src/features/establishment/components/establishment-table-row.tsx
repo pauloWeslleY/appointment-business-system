@@ -40,7 +40,7 @@ export default function EstablishmentTableRow({
     establishmentImageUrl,
     establishmentStatus,
     isEstablishmentOpen,
-    openingHours,
+    establishmentOpeningHoursLabel,
     establishmentFirstPhoneFormatted,
     establishmentRatingPercentage,
     textAverageRatingEstablishment,
@@ -107,7 +107,7 @@ export default function EstablishmentTableRow({
             {isEstablishmentOpen ? 'Aberto' : 'Fechado'}
           </Badge>
           <Text fontSize="xs" color={{ _light: 'gray.600', _dark: 'gray.400' }}>
-            {openingHours}
+            {establishmentOpeningHoursLabel}
           </Text>
         </Stack>
       </Table.Cell>

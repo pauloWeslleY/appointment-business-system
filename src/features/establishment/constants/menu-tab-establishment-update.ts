@@ -10,7 +10,9 @@ export type MenuUpdateEstablishmentType =
   (typeof MENU_UPDATE_ESTABLISHMENT)[number]
 
 export const MenuSettingsEstablishment = Object.assign(
-  { ...MenuUpdateEstablishment },
+  {
+    ...MenuUpdateEstablishment,
+  },
   {
     LINKS: 'links',
     COLORS: 'colors',

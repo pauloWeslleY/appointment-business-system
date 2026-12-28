@@ -1,6 +1,5 @@
 import { Box, Circle, Float, For, Grid, Icon } from '@chakra-ui/react'
 import { BellIcon } from 'lucide-react'
-import { type PropsWithChildren } from 'react'
 
 import { useBottomNavigationAppointmentNotifications } from '@/features/appointment-notifications/hooks/use-bottom-navigation-appointment-notifications'
 import type { EstablishmentSlugApiResponse } from '@/features/establishment/types/get-establishment-api.response.type'
@@ -10,8 +9,6 @@ import SidebarBottomNavigationItem from './sidebar-bottom-navigation-item'
 import SidebarMobile from './sidebar-mobile'
 
 const FIXED_BOTTOM_NAVIGATION_ITEMS_COUNT = 2
-const BOTTOM_NAVIGATION_RESERVED_HEIGHT =
-  'calc(4rem + env(safe-area-inset-bottom, 0px))'
 
 interface SidebarBottomNavigationProps {
   navigation: SidebarNavigation
@@ -19,10 +16,9 @@ interface SidebarBottomNavigationProps {
 }
 
 const SidebarBottomNavigation = ({
-  children,
   navigation,
   establishment,
-}: PropsWithChildren<SidebarBottomNavigationProps>) => {
+}: SidebarBottomNavigationProps) => {
   const {
     appointmentNotificationsUnreadBadge,
     hasUnreadAppointmentNotifications,
@@ -37,14 +33,20 @@ const SidebarBottomNavigation = ({
     <>
       <Box
         aria-hidden
-        display={{ base: 'block', lg: 'none' }}
-        h={BOTTOM_NAVIGATION_RESERVED_HEIGHT}
+        display={{
+          base: 'block',
+          lg: 'none',
+        }}
+        h="calc(4rem + env(safe-area-inset-bottom, 0px))"
       />
 
       <Grid
         as="nav"
         aria-label="Navegação principal"
-        display={{ base: 'grid', lg: 'none' }}
+        display={{
+          base: 'grid',
+          lg: 'none',
+        }}
         templateColumns={`repeat(${bottomNavigationColumnsCount}, minmax(0, 1fr))`}
         position="fixed"
         insetX="0"
@@ -88,9 +90,7 @@ const SidebarBottomNavigation = ({
           Notificações
         </SidebarBottomNavigationItem>
 
-        <SidebarMobile navigation={navigation} establishment={establishment}>
-          {children}
-        </SidebarMobile>
+        <SidebarMobile navigation={navigation} establishment={establishment} />
       </Grid>
     </>
   )

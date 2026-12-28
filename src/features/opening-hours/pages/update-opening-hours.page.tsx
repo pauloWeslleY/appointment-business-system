@@ -75,7 +75,7 @@ const UpdateOpeningHoursPage = ({
 
       <FormCustomTimesOpeningHours openingHours={openingHoursDetail} />
 
-      <HStack justify="flex-end">
+      <HStack justify="flex-end" pr="0.5">
         <Button
           type="button"
           size="sm"

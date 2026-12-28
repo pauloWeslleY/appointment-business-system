@@ -18,9 +18,9 @@ const SelectEstablishmentsByOrganization = ({
   const {
     isLoadingEstablishments,
     errorEstablishments,
-    establishmentsByOrganizationSelected,
-    loadSelectEstablishmentsByOrganization,
-    onChangeSelectEstablishmentByOrganization,
+    selectedEstablishmentSlug,
+    organizationEstablishmentOptions,
+    selectOrganizationEstablishment,
   } = useSelectEstablishmentsByOrganization(organizationId)
 
   if (errorEstablishments) {
@@ -31,18 +31,21 @@ const SelectEstablishmentsByOrganization = ({
     <Select.Root
       variant="subtle"
       size="xs"
-      collection={loadSelectEstablishmentsByOrganization}
+      collection={organizationEstablishmentOptions}
       w={{ base: 'full', md: '250px' }}
       minW="0"
       maxW="full"
-      value={[establishmentsByOrganizationSelected ?? '']}
-      onValueChange={(e) => onChangeSelectEstablishmentByOrganization(e.value)}
+      value={[selectedEstablishmentSlug ?? '']}
+      onValueChange={(establishmentSelection) =>
+        selectOrganizationEstablishment(establishmentSelection.value)
+      }
     >
       <Select.HiddenSelect />
       <Select.Control>
         <Select.Trigger {...inputFieldCss}>
           <Select.ValueText placeholder="Selecione o serviço" />
         </Select.Trigger>
+
         <Select.IndicatorGroup>
           {isLoadingEstablishments && (
             <Spinner size="xs" borderWidth="1.5px" color="fg.muted" />
@@ -53,18 +56,17 @@ const SelectEstablishmentsByOrganization = ({
       <Portal>
         <Select.Positioner>
           <Select.Content css={contentCss}>
-            {loadSelectEstablishmentsByOrganization.items.map(
-              (establishment) => (
-                <Select.Item
-                  key={establishment.id}
-                  item={establishment}
-                  {...menuItemCss}
-                >
-                  {establishment.name}
-                  <Select.ItemIndicator />
-                </Select.Item>
-              ),
-            )}
+            {organizationEstablishmentOptions.items.map((establishment) => (
+              <Select.Item
+                key={establishment.id}
+                item={establishment}
+                {...menuItemCss}
+              >
+                <Select.ItemText>{establishment.name}</Select.ItemText>
+
+                <Select.ItemIndicator />
+              </Select.Item>
+            ))}
           </Select.Content>
         </Select.Positioner>
       </Portal>

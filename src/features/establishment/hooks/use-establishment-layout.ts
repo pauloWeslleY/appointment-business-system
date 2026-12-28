@@ -1,48 +1,48 @@
-import { useIsFetching } from '@tanstack/react-query'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 
 import { useMenuCollapse } from '@/shared/store/menu-collapse'
 
-import { establishmentQueryKeys } from '../queries/establishment.query-key'
 import type { EstablishmentSlugApiResponse } from '../types/get-establishment-api.response.type'
 
 export function useEstablishmentLayout(
   establishment: EstablishmentSlugApiResponse,
 ) {
-  const { pathname } = useLocation()
-  const { collapsed } = useMenuCollapse()
+  const { pathname: currentPathname } = useLocation()
+  const { collapsed: isEstablishmentMenuCollapsed } = useMenuCollapse()
   const navigate = useNavigate()
-  const isFetching = useIsFetching({
-    queryKey: establishmentQueryKeys.adminSlug(establishment.slug),
-  })
-  const isLoadingEstablishmentLayout = isFetching > 0
 
   const isEstablishmentRootPath =
-    pathname === `/dashboard/${establishment.slug}`
+    currentPathname === `/dashboard/${establishment.slug}`
 
-  const handleNavigationEstablishmentLayout = (path?: string) => {
-    if (!path?.includes('$slug')) {
-      navigate({ to: path })
+  const navigateToEstablishmentMenuPath = (menuPath?: string) => {
+    if (!menuPath?.includes('$slug')) {
+      navigate({
+        to: menuPath,
+      })
       return
     }
 
-    navigate({ to: path, params: { slug: establishment.slug } })
+    navigate({
+      to: menuPath,
+      params: {
+        slug: establishment.slug,
+      },
+    })
   }
 
-  const activePathEstablishmentLayout = (path?: string) => {
-    if (path?.includes('$slug')) {
-      const resolvedPath = path.replace('/dashboard/$slug', '')
-      return pathname.includes(resolvedPath)
+  const isEstablishmentMenuPathActive = (menuPath?: string) => {
+    if (menuPath?.includes('$slug')) {
+      const menuPathSuffix = menuPath.replace('/dashboard/$slug', '')
+      return currentPathname.includes(menuPathSuffix)
     }
 
-    return pathname.includes(path ?? '')
+    return currentPathname.includes(menuPath ?? '')
   }
 
   return {
-    collapsed,
+    isEstablishmentMenuCollapsed,
     isEstablishmentRootPath,
-    isLoadingEstablishmentLayout,
-    activePathEstablishmentLayout,
-    handleNavigationEstablishmentLayout,
+    isEstablishmentMenuPathActive,
+    navigateToEstablishmentMenuPath,
   }
 }

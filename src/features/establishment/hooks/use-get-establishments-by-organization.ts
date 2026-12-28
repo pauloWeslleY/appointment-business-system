@@ -10,43 +10,52 @@ import { validateOpeningHoursEstablishment } from '../utils/validate-opening-hou
 
 export function useGetEstablishmentsByOrganization(
   searchTerm?: string,
-  opening?: string,
-  status?: string,
+  openingFilter?: string,
+  statusFilter?: string,
 ) {
-  const { data: session, error: sessionError, isPending } = useAppSession()
+  const {
+    data: appSession,
+    error: appSessionError,
+    isPending: isLoadingAppSession,
+  } = useAppSession()
   const {
     data: establishments = [],
     error: errorEstablishments,
     isLoading: isLoadingEstablishments,
   } = useQuery(
     establishmentByOrganizationQueryOptions(
-      session?.session.activeOrganizationId ?? undefined,
+      appSession?.session.activeOrganizationId ?? undefined,
     ),
   )
 
-  const errorGetEstablishments = sessionError ?? errorEstablishments
-  const isLoadingGetEstablishments = isPending || isLoadingEstablishments
+  const errorGetEstablishments = appSessionError ?? errorEstablishments
+  const isLoadingGetEstablishments =
+    isLoadingAppSession || isLoadingEstablishments
 
   const filteredEstablishments = useMemo<
     EstablishmentOrganizationProfileApiResponse[]
   >(() => {
-    const matchesSearchTerm = (text: string) =>
-      text.toLowerCase().includes(searchTerm?.toLowerCase() ?? '')
+    const matchesSearchTerm = (establishmentSearchValue: string) =>
+      establishmentSearchValue
+        .toLowerCase()
+        .includes(searchTerm?.toLowerCase() ?? '')
 
     const matchesOpeningFilter = (
       establishment: EstablishmentOrganizationProfileApiResponse,
     ) => {
-      if (!opening) {
+      if (!openingFilter) {
         return true
       }
 
       const { establishmentOpen } =
         validateOpeningHoursEstablishment(establishment)
 
-      return toEstablishmentOpeningFilter(establishmentOpen) === opening
+      return toEstablishmentOpeningFilter(establishmentOpen) === openingFilter
     }
 
-    const matchesStatusFilter = new Set(status?.split(',') ?? [])
+    const selectedEstablishmentStatuses = new Set(
+      statusFilter?.split(',') ?? [],
+    )
 
     return establishments.filter((establishment) => {
       const matchesNameOrDescription =
@@ -54,12 +63,12 @@ export function useGetEstablishmentsByOrganization(
         matchesSearchTerm(establishment.description)
 
       const matchesStatus =
-        !status || matchesStatusFilter.has(establishment.status)
+        !statusFilter || selectedEstablishmentStatuses.has(establishment.status)
       const matchesOpening = matchesOpeningFilter(establishment)
 
       return matchesNameOrDescription && matchesOpening && matchesStatus
     })
-  }, [establishments, searchTerm, opening, status])
+  }, [establishments, searchTerm, openingFilter, statusFilter])
 
   return {
     establishments,

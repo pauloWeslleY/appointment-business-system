@@ -7,44 +7,62 @@ import type { EstablishmentLinksForm } from '../types/establishment-links-form.t
 import { createQrCodeImageFile } from '../utils/qr-code-image'
 
 interface UseEstablishmentPaymentQrCodeParams {
-  scopeIdentity: string
-  isSaving: boolean
+  establishmentLinksScopeIdentity: string
+  isSavingEstablishmentLinks: boolean
 }
 
 export function useEstablishmentPaymentQrCode({
-  scopeIdentity,
-  isSaving,
+  establishmentLinksScopeIdentity,
+  isSavingEstablishmentLinks,
 }: UseEstablishmentPaymentQrCodeParams) {
-  const form = useFormContext<EstablishmentLinksForm>()
-  const [isGeneratingQrCode, setGeneratingQrCode] = useState(false)
-  const qrFrameRef = useRef<SVGSVGElement>(null)
-  const generatedQrCodeLink = useRef<string | undefined>(undefined)
-  const activeScopeIdentity = useRef(scopeIdentity)
+  const establishmentLinksForm = useFormContext<EstablishmentLinksForm>()
+  const [isGeneratingPaymentQrCode, setIsGeneratingPaymentQrCode] =
+    useState(false)
+  const paymentQrCodeFrameRef = useRef<SVGSVGElement>(null)
+  const generatedQrCodePaymentLink = useRef<string | undefined>(undefined)
+  const activeEstablishmentLinksScopeIdentity = useRef(
+    establishmentLinksScopeIdentity,
+  )
 
   useEffect(() => {
-    activeScopeIdentity.current = scopeIdentity
-    generatedQrCodeLink.current = undefined
-  }, [scopeIdentity])
+    activeEstablishmentLinksScopeIdentity.current =
+      establishmentLinksScopeIdentity
+    generatedQrCodePaymentLink.current = undefined
+  }, [establishmentLinksScopeIdentity])
 
-  async function generateQrCode() {
-    if (!qrFrameRef.current || isGeneratingQrCode || isSaving) {
+  async function generatePaymentQrCode() {
+    if (
+      !paymentQrCodeFrameRef.current ||
+      isGeneratingPaymentQrCode ||
+      isSavingEstablishmentLinks
+    ) {
       return
     }
 
-    const generationScopeIdentity = activeScopeIdentity.current
+    const qrCodeGenerationScopeIdentity =
+      activeEstablishmentLinksScopeIdentity.current
 
-    setGeneratingQrCode(true)
+    setIsGeneratingPaymentQrCode(true)
 
     try {
-      const file = await createQrCodeImageFile(qrFrameRef.current)
+      const generatedQrCodeFile = await createQrCodeImageFile(
+        paymentQrCodeFrameRef.current,
+      )
 
-      if (activeScopeIdentity.current !== generationScopeIdentity) {
+      if (
+        activeEstablishmentLinksScopeIdentity.current !==
+        qrCodeGenerationScopeIdentity
+      ) {
         return
       }
 
-      generatedQrCodeLink.current = form.getValues('paymentLink').trim()
-      form.setValue('paymentQrCodeUrl', '', { shouldDirty: true })
-      form.setValue('qrCodeFile', file, {
+      generatedQrCodePaymentLink.current = establishmentLinksForm
+        .getValues('paymentLink')
+        .trim()
+      establishmentLinksForm.setValue('paymentQrCodeUrl', '', {
+        shouldDirty: true,
+      })
+      establishmentLinksForm.setValue('qrCodeFile', generatedQrCodeFile, {
         shouldDirty: true,
         shouldValidate: true,
       })
@@ -52,54 +70,57 @@ export function useEstablishmentPaymentQrCode({
       toaster.success({
         title: 'QR Code gerado. Salve para publicar a imagem.',
       })
-    } catch (error) {
+    } catch (qrCodeGenerationError) {
       toaster.error({
         title: 'Não foi possível gerar o QR Code.',
         description:
-          error instanceof Error ? error.message : 'Tente novamente.',
+          qrCodeGenerationError instanceof Error
+            ? qrCodeGenerationError.message
+            : 'Tente novamente.',
       })
     } finally {
-      setGeneratingQrCode(false)
+      setIsGeneratingPaymentQrCode(false)
     }
   }
 
-  function onPaymentLinkChange(link: string) {
-    form.setValue('paymentLink', link, {
+  function changePaymentLink(paymentLink: string) {
+    establishmentLinksForm.setValue('paymentLink', paymentLink, {
       shouldDirty: true,
       shouldValidate: true,
     })
 
     const hasGeneratedQrCode =
-      Boolean(generatedQrCodeLink.current) &&
-      Boolean(form.getValues('qrCodeFile'))
-    const generatedFromAnotherLink = generatedQrCodeLink.current !== link.trim()
+      Boolean(generatedQrCodePaymentLink.current) &&
+      Boolean(establishmentLinksForm.getValues('qrCodeFile'))
+    const isQrCodeFromDifferentPaymentLink =
+      generatedQrCodePaymentLink.current !== paymentLink.trim()
 
-    if (!hasGeneratedQrCode || !generatedFromAnotherLink) {
+    if (!hasGeneratedQrCode || !isQrCodeFromDifferentPaymentLink) {
       return
     }
 
-    form.setValue('qrCodeFile', null, {
+    establishmentLinksForm.setValue('qrCodeFile', null, {
       shouldDirty: true,
       shouldValidate: true,
     })
 
-    generatedQrCodeLink.current = undefined
+    generatedQrCodePaymentLink.current = undefined
     toaster.info({ title: 'O link foi alterado. Gere novamente o QR Code.' })
   }
 
-  function onQrCodeFileChange(file: File | null) {
-    generatedQrCodeLink.current = undefined
-    form.setValue('qrCodeFile', file, {
+  function changePaymentQrCodeFile(selectedQrCodeFile: File | null) {
+    generatedQrCodePaymentLink.current = undefined
+    establishmentLinksForm.setValue('qrCodeFile', selectedQrCodeFile, {
       shouldDirty: true,
       shouldValidate: true,
     })
   }
 
   return {
-    qrFrameRef,
-    isGeneratingQrCode,
-    generateQrCode,
-    onPaymentLinkChange,
-    onQrCodeFileChange,
+    paymentQrCodeFrameRef,
+    isGeneratingPaymentQrCode,
+    generatePaymentQrCode,
+    changePaymentLink,
+    changePaymentQrCodeFile,
   }
 }

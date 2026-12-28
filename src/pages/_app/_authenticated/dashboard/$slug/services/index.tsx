@@ -26,7 +26,7 @@ import ServicesListPage from '@/features/service-establishment/pages/services.pa
 import { ServiceEstablishmentRouteSearchSchema } from '@/features/service-establishment/schemas/service-establishment-route-search.schema'
 import { PERMISSION_ACTIONS, RESOURCES } from '@/shared/constants/permission'
 import { validateRoutePermission } from '@/shared/validations/validate-route-permission'
-import { cardSectionCss } from '@/theme/styles/global-styles'
+import { cardSectionCss, skeletonCss } from '@/theme/styles/global-styles'
 
 const dashboardSlugRoute = getRouteApi('/_app/_authenticated/dashboard/$slug')
 
@@ -100,33 +100,6 @@ function ServicesPage() {
       </Header.Root>
 
       <Box spaceY="4">
-        <Flex align="center" justify="space-between" gap="2" flexWrap="wrap">
-          <Flex
-            align="center"
-            gap="2"
-            flexWrap="wrap"
-            w={{
-              base: 'full',
-              md: 'auto',
-            }}
-          >
-            <SearchPage resetPagination />
-
-            <Stack direction="row" gap="2" w="full">
-              <FilterServicesEstablishmentStatus />
-              <FilterServicesCategory establishmentId={establishment.id} />
-            </Stack>
-
-            <FilterServiceCategoryTag establishmentId={establishment.id} />
-          </Flex>
-
-          <ViewModeToggle
-            options={SERVICE_ESTABLISHMENT_VIEW_MODE_OPTIONS}
-            value={serviceEstablishmentViewMode}
-            onValueChange={changeServiceEstablishmentViewMode}
-          />
-        </Flex>
-
         {servicesError && (
           <Alert.Root status="error" rounded="lg">
             <Alert.Indicator />
@@ -141,15 +114,7 @@ function ServicesPage() {
           <Stack gap="2" w="full">
             <For each={[1, 2, 3]}>
               {(item) => (
-                <Skeleton
-                  key={item}
-                  height="60px"
-                  rounded="lg"
-                  bg={{
-                    _light: 'gray.200',
-                    _dark: 'gray.700/70',
-                  }}
-                />
+                <Skeleton key={item} css={skeletonCss} height="60px" />
               )}
             </For>
           </Stack>
@@ -160,6 +125,46 @@ function ServicesPage() {
             {servicesSummary && (
               <StatInfoServiceEstablishment summary={servicesSummary} />
             )}
+
+            <Flex
+              aria-label="Services Filters"
+              align="center"
+              justify="space-between"
+              gap="2"
+              flexWrap="wrap"
+            >
+              <Flex
+                align="center"
+                gap="2"
+                flexWrap="wrap"
+                w={{
+                  base: 'full',
+                  md: 'auto',
+                }}
+              >
+                <SearchPage resetPagination />
+
+                <Stack
+                  direction="row"
+                  gap="2"
+                  w={{
+                    base: 'full',
+                    md: 'fit',
+                  }}
+                >
+                  <FilterServicesEstablishmentStatus />
+                  <FilterServicesCategory establishmentId={establishment.id} />
+                </Stack>
+
+                <FilterServiceCategoryTag establishmentId={establishment.id} />
+              </Flex>
+
+              <ViewModeToggle
+                options={SERVICE_ESTABLISHMENT_VIEW_MODE_OPTIONS}
+                value={serviceEstablishmentViewMode}
+                onValueChange={changeServiceEstablishmentViewMode}
+              />
+            </Flex>
 
             <Card.Root variant="outline" css={cardSectionCss}>
               <ServicesListPage

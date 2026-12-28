@@ -44,7 +44,7 @@ A segregação obrigatória é: **route page (`src/pages`) → `feature/pages` �
 - Cada componente chama o hook do comportamento que consome. O hook da tela (`use<Feature>Page`) expõe somente o que o componente da rota usa diretamente; não concentre nele os dados de todos os filhos para repassá-los.
 - Prefira composição com `children` ou slots (`ReactNode`) a fazer um componente intermediário receber dados apenas para encaminhá-los.
 - Estado compartilhado que não pertence à URL nem ao cache do TanStack Query deve ser exposto por um hook de contexto da feature, como `use-subscription-workspace-context.ts`, em vez de ser repassado por vários níveis.
-- Não agrupe props em objetos apenas para contornar o limite.
+- Nunca crie uma constante para agrupar props de um componente. Passe cada prop explicitamente no JSX, sem espalhar um objeto com esse agrupamento. Quando uma prop receber um objeto por contrato, declare o objeto diretamente no valor da prop. O limite de props continua valendo.
 
 ### Tamanho e extração de componentes
 

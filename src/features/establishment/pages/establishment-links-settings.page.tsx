@@ -102,8 +102,8 @@ export default function EstablishmentLinksSettingsPage({
             <EstablishmentSocialLinksFields />
 
             <EstablishmentPaymentFields
-              scopeIdentity={establishmentLinksScopeIdentity}
-              isSaving={isPendingSaveEstablishmentLinks}
+              establishmentLinksScopeIdentity={establishmentLinksScopeIdentity}
+              isSavingEstablishmentLinks={isPendingSaveEstablishmentLinks}
             />
 
             <Text fontSize="sm">

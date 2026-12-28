@@ -21,6 +21,9 @@ export const validateEstablishmentExistsRoute = (
   const hasNoAvailableEstablishments = memberContext.establishments.length === 0
 
   if (hasNoAvailableEstablishments && canCreate) {
-    throw redirect({ to: '/onboarding', replace: true })
+    throw redirect({
+      to: '/onboarding',
+      replace: true,
+    })
   }
 }

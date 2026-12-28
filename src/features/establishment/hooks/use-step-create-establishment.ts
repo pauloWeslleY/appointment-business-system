@@ -22,11 +22,11 @@ export function useStepCreateEstablishment() {
     ? establishmentStaffingModeLabel[selectedOnboardingStaffingMode]
     : 'Selecionar modo de atendimento'
 
-  const onChangeStepCreateEstablishment = (step: number) => {
+  const onChangeStepCreateEstablishment = (targetEstablishmentStep: number) => {
     const requiresEstablishmentStaffingMode =
-      step >= CREATE_ESTABLISHMENT_STEP.ESTABLISHMENT
+      targetEstablishmentStep >= CREATE_ESTABLISHMENT_STEP.ESTABLISHMENT
     const requiresCreatedEstablishment =
-      step >= CREATE_ESTABLISHMENT_STEP.ADDRESS
+      targetEstablishmentStep >= CREATE_ESTABLISHMENT_STEP.ADDRESS
 
     if (
       requiresEstablishmentStaffingMode &&
@@ -47,7 +47,7 @@ export function useStepCreateEstablishment() {
       return
     }
 
-    setStepCreateEstablishment(step)
+    setStepCreateEstablishment(targetEstablishmentStep)
   }
 
   const goToCreateEstablishmentForm = () => {
@@ -55,11 +55,15 @@ export function useStepCreateEstablishment() {
   }
 
   const nextStepCreateEstablishment = () => {
-    setStepCreateEstablishment((prev) => prev + 1)
+    setStepCreateEstablishment(
+      (currentEstablishmentStep) => currentEstablishmentStep + 1,
+    )
   }
 
-  const prevStepCreateEstablishment = () => {
-    setStepCreateEstablishment((prev) => prev - 1)
+  const previousStepCreateEstablishment = () => {
+    setStepCreateEstablishment(
+      (currentEstablishmentStep) => currentEstablishmentStep - 1,
+    )
   }
 
   return {
@@ -67,7 +71,7 @@ export function useStepCreateEstablishment() {
     stepCreateEstablishment,
     goToCreateEstablishmentForm,
     nextStepCreateEstablishment,
-    prevStepCreateEstablishment,
+    previousStepCreateEstablishment,
     onChangeStepCreateEstablishment,
     labelSelectedOnboardingStaffingMode,
   }

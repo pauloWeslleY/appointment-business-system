@@ -31,21 +31,26 @@ export function useEstablishmentColorFields({
     (colorFieldDefinition) => {
       const colorFieldError =
         establishmentColorFieldErrors[colorFieldDefinition.name]
-      const typedColorValue =
+
+      const enteredHexColor =
         establishmentColorsValues[colorFieldDefinition.name]
+
       const defaultColorValue =
         defaultEstablishmentColors[colorFieldDefinition.name]
-      const isValidTypedColor =
-        EstablishmentHexColorSchema.safeParse(typedColorValue).success
+
+      const isValidEnteredHexColor =
+        EstablishmentHexColorSchema.safeParse(enteredHexColor).success
+
+      const colorPickerAriaLabel = `Selecionar ${colorFieldDefinition.label.toLowerCase()}`
+      const hexColorInputAriaLabel = `${colorFieldDefinition.label} em hexadecimal`
 
       return {
         name: colorFieldDefinition.name,
         label: colorFieldDefinition.label,
-        colorPickerAriaLabel:
-          'Selecionar ' + colorFieldDefinition.label.toLowerCase(),
-        hexColorInputAriaLabel: colorFieldDefinition.label + ' em hexadecimal',
-        colorPickerValue: isValidTypedColor
-          ? typedColorValue
+        colorPickerAriaLabel,
+        hexColorInputAriaLabel,
+        colorPickerValue: isValidEnteredHexColor
+          ? enteredHexColor
           : defaultColorValue,
         defaultColorValue,
         isInvalidColor: Boolean(colorFieldError),

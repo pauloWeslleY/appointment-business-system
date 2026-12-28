@@ -21,19 +21,19 @@ import { useFilterTableEstablishment } from '../hooks/use-filter-table-establish
 import type { EstablishmentStatusType } from '../types/establishment-status.type'
 
 interface FilterTableEstablishmentProps {
-  startTransition: React.TransitionStartFunction
+  startEstablishmentTableTransition: React.TransitionStartFunction
 }
 
 const FilterTableEstablishment = ({
-  startTransition,
+  startEstablishmentTableTransition,
 }: FilterTableEstablishmentProps) => {
   const {
-    filterSearchParamsTableEstablishment,
-    colorOpeningEstablishment,
-    clearStatusEstablishment,
-    onChangeStatusEstablishment,
-    onChangeOpeningEstablishment,
-  } = useFilterTableEstablishment(startTransition)
+    establishmentTableFilters,
+    establishmentOpeningFilterColor,
+    clearEstablishmentStatusFilter,
+    changeEstablishmentStatusFilter,
+    changeEstablishmentOpeningFilter,
+  } = useFilterTableEstablishment(startEstablishmentTableTransition)
 
   return (
     <Box spaceY="2">
@@ -62,10 +62,10 @@ const FilterTableEstablishment = ({
           }}
           multiple
           collection={loadSelectStatusUpdateEstablishment}
-          value={filterSearchParamsTableEstablishment.status}
-          onValueChange={(details) =>
-            onChangeStatusEstablishment(
-              details.value as EstablishmentStatusType[],
+          value={establishmentTableFilters.status}
+          onValueChange={(statusSelection) =>
+            changeEstablishmentStatusFilter(
+              statusSelection.value as EstablishmentStatusType[],
             )
           }
         >
@@ -75,7 +75,7 @@ const FilterTableEstablishment = ({
               <Select.ValueText placeholder="Selecione o status" />
             </Select.Trigger>
             <Select.IndicatorGroup>
-              <Select.ClearTrigger onClick={clearStatusEstablishment} />
+              <Select.ClearTrigger onClick={clearEstablishmentStatusFilter} />
               <Select.Indicator />
             </Select.IndicatorGroup>
           </Select.Control>
@@ -99,9 +99,11 @@ const FilterTableEstablishment = ({
       </Flex>
 
       <RadioCard.Root
-        value={filterSearchParamsTableEstablishment.opening}
-        onValueChange={(e) => onChangeOpeningEstablishment(e.value)}
-        colorPalette={colorOpeningEstablishment}
+        value={establishmentTableFilters.opening}
+        onValueChange={(openingSelection) =>
+          changeEstablishmentOpeningFilter(openingSelection.value)
+        }
+        colorPalette={establishmentOpeningFilterColor}
         variant="surface"
         size="sm"
       >
@@ -128,10 +130,10 @@ const FilterTableEstablishment = ({
             }}
           >
             <For each={loadRadioOpeningEstablishment}>
-              {(item) => (
+              {(openingOption) => (
                 <RadioCard.Item
-                  key={item.value}
-                  value={item.value}
+                  key={openingOption.value}
+                  value={openingOption.value}
                   rounded="lg"
                   borderColor={{
                     _light: 'gray.200',
@@ -151,7 +153,9 @@ const FilterTableEstablishment = ({
                       md: 'flex-start',
                     }}
                   >
-                    <RadioCard.ItemText>{item.label}</RadioCard.ItemText>
+                    <RadioCard.ItemText>
+                      {openingOption.label}
+                    </RadioCard.ItemText>
                     <RadioCard.ItemIndicator />
                   </RadioCard.ItemControl>
                 </RadioCard.Item>

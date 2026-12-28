@@ -1,19 +1,19 @@
 import { useEffect, useRef } from 'react'
 
-export function useQrCodePreview(file: File | null | undefined) {
-  const imageRef = useRef<HTMLImageElement>(null)
+export function useQrCodePreview(qrCodeFile: File | null | undefined) {
+  const qrCodePreviewImageRef = useRef<HTMLImageElement>(null)
   useEffect(() => {
-    if (!file) {
+    if (!qrCodeFile) {
       return
     }
 
-    const previewUrl = URL.createObjectURL(file)
-    if (imageRef.current) {
-      imageRef.current.src = previewUrl
+    const qrCodePreviewUrl = URL.createObjectURL(qrCodeFile)
+    if (qrCodePreviewImageRef.current) {
+      qrCodePreviewImageRef.current.src = qrCodePreviewUrl
     }
 
-    return () => URL.revokeObjectURL(previewUrl)
-  }, [file])
+    return () => URL.revokeObjectURL(qrCodePreviewUrl)
+  }, [qrCodeFile])
 
-  return imageRef
+  return qrCodePreviewImageRef
 }

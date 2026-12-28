@@ -13,19 +13,17 @@ export const defaultEstablishmentColors = {
 }
 
 function mixColor(color: string, weight: number, target: number): string {
-  return (
-    '#' +
-    [1, 3, 5]
-      .map((offset) =>
-        Math.round(
-          parseInt(color.slice(offset, offset + 2), 16) * (1 - weight) +
-            target * weight,
-        )
-          .toString(16)
-          .padStart(2, '0'),
-      )
-      .join('')
-  )
+  const mixColorAlpha = (offset: number) => {
+    const colorSlice = color.slice(offset, offset + 2)
+    const parseColor = parseInt(colorSlice, 16)
+    const colorCalcInt = Math.round(parseColor * (1 - weight) + target * weight)
+    return colorCalcInt.toString(16).padStart(2, '0')
+  }
+
+  const listColorNumber = [1, 3, 5].map(mixColorAlpha)
+  const colorFormatted = listColorNumber.join('')
+
+  return `#${colorFormatted}`
 }
 
 export function colorContrast(color: string): string {
@@ -41,21 +39,19 @@ export function colorContrast(color: string): string {
     : '#ffffff'
 }
 
-function colorPalette(color: string): Record<number, string> {
-  return {
-    50: mixColor(color, 0.96, 255),
-    100: mixColor(color, 0.9, 255),
-    200: mixColor(color, 0.75, 255),
-    300: mixColor(color, 0.55, 255),
-    400: mixColor(color, 0.25, 255),
-    500: color,
-    600: mixColor(color, 0.15, 0),
-    700: mixColor(color, 0.3, 0),
-    800: mixColor(color, 0.5, 0),
-    900: mixColor(color, 0.7, 0),
-    950: mixColor(color, 0.85, 0),
-  }
-}
+const colorPalette = (color: string): Record<number, string> => ({
+  50: mixColor(color, 0.96, 255),
+  100: mixColor(color, 0.9, 255),
+  200: mixColor(color, 0.75, 255),
+  300: mixColor(color, 0.55, 255),
+  400: mixColor(color, 0.25, 255),
+  500: color,
+  600: mixColor(color, 0.15, 0),
+  700: mixColor(color, 0.3, 0),
+  800: mixColor(color, 0.5, 0),
+  900: mixColor(color, 0.7, 0),
+  950: mixColor(color, 0.85, 0),
+})
 
 export function establishmentThemeStyle(
   colors: EstablishmentThemeColors,
@@ -63,28 +59,41 @@ export function establishmentThemeStyle(
 ): EstablishmentThemeStyle {
   const result: EstablishmentThemeStyle = {}
   const dark = mode === 'dark'
+
   const groups = [
-    { field: 'primaryColor', names: ['primary', 'navy'], brand: 'navy' },
-    { field: 'secondaryColor', names: ['secondary', 'slate'], brand: 'slate' },
+    {
+      field: 'primaryColor',
+      names: ['primary', 'navy'],
+      brand: 'navy',
+    },
+    {
+      field: 'secondaryColor',
+      names: ['secondary', 'slate'],
+      brand: 'slate',
+    },
     {
       field: 'tertiaryColor',
       names: ['tertiary', 'sea', 'emerald'],
       brand: 'sea',
     },
   ] as const
+
   for (const group of groups) {
     const color = colors[group.field]
+
     if (!color || !EstablishmentHexColorSchema.safeParse(color).success) {
       continue
     }
 
     const palette = colorPalette(color)
+
     for (const name of group.names) {
       for (const [shade, value] of Object.entries(palette)) {
         result[`--chakra-colors-${name}-${shade}`] = value
       }
 
       const solid = dark ? palette[300] : palette[900]
+
       const roles = {
         fg: dark ? palette[200] : palette[800],
         subtle: dark ? palette[900] : palette[100],
@@ -95,6 +104,7 @@ export function establishmentThemeStyle(
         'focus-ring': palette[400],
         border: dark ? palette[800] : palette[200],
       }
+
       for (const [role, value] of Object.entries(roles)) {
         result[`--chakra-colors-${name}-${role}`] = value
       }

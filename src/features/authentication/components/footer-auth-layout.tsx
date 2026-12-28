@@ -54,7 +54,7 @@ const FooterAuthLayout = () => {
       alignSelf="flex-start"
       fontSize="sm"
       px={{
-        base: '4',
+        base: '0',
         lg: '6',
       }}
     >

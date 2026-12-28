@@ -1,5 +1,6 @@
 export async function createQrCodeImageFile(svg: SVGSVGElement): Promise<File> {
   const copy = svg.cloneNode(true)
+
   if (!(copy instanceof SVGSVGElement)) {
     throw new Error('Não foi possível gerar o QR Code.')
   }
@@ -11,11 +12,12 @@ export async function createQrCodeImageFile(svg: SVGSVGElement): Promise<File> {
     .querySelectorAll('path')
     .forEach((path) => path.setAttribute('fill', '#000000'))
 
-  const source = URL.createObjectURL(
-    new Blob([new XMLSerializer().serializeToString(copy)], {
-      type: 'image/svg+xml',
-    }),
-  )
+  const xmlSerialized = new XMLSerializer().serializeToString(copy)
+  const sourceQR = new Blob([xmlSerialized], {
+    type: 'image/svg+xml',
+  })
+
+  const source = URL.createObjectURL(sourceQR)
 
   try {
     const image = new Image()
@@ -32,6 +34,7 @@ export async function createQrCodeImageFile(svg: SVGSVGElement): Promise<File> {
     context.fillStyle = '#ffffff'
     context.fillRect(0, 0, 512, 512)
     context.drawImage(image, 24, 24, 464, 464)
+
     const blob = await new Promise<Blob>((resolve, reject) =>
       canvas.toBlob((value) => {
         if (value) {
@@ -42,7 +45,9 @@ export async function createQrCodeImageFile(svg: SVGSVGElement): Promise<File> {
       }, 'image/png'),
     )
 
-    return new File([blob], 'pagamento-qr-code.png', { type: 'image/png' })
+    return new File([blob], 'pagamento-qr-code.png', {
+      type: 'image/png',
+    })
   } finally {
     URL.revokeObjectURL(source)
   }

@@ -66,7 +66,9 @@ export function useFormCreateEstablishment() {
     formCreateEstablishment.setValue('websiteUrl', slugResult.data)
   }
 
-  const handleCreateEstablishment = (data: CreateEstablishmentFormData) => {
+  const handleCreateEstablishment = (
+    establishmentFormValues: CreateEstablishmentFormData,
+  ) => {
     if (!organizationProfile) {
       toaster.error({ title: 'Dados do usuário inválidos' })
       return
@@ -74,14 +76,17 @@ export function useFormCreateEstablishment() {
 
     createEstablishment(
       {
-        name: data.name,
-        websiteUrl: data.websiteUrl || null,
-        description: data.description,
-        phones: data.phones.map((item) => item.phone),
+        name: establishmentFormValues.name,
+        websiteUrl: establishmentFormValues.websiteUrl || null,
+        description: establishmentFormValues.description,
+        phones: establishmentFormValues.phones.map(
+          (establishmentPhone) => establishmentPhone.phone,
+        ),
         imageUrl: null,
-        email: data.email,
-        timezone: data.timezone,
-        staffingMode: preselectedStaffingMode ?? data.staffingMode,
+        email: establishmentFormValues.email,
+        timezone: establishmentFormValues.timezone,
+        staffingMode:
+          preselectedStaffingMode ?? establishmentFormValues.staffingMode,
       },
       {
         onSuccess: (establishment) => {
@@ -97,9 +102,11 @@ export function useFormCreateEstablishment() {
 
           nextStepCreateEstablishment()
         },
-        onError: (error) => {
+        onError: (createEstablishmentError) => {
           toaster.error({
-            title: error.message || 'Erro ao criar estabelecimento',
+            title:
+              createEstablishmentError.message ||
+              'Erro ao criar estabelecimento',
           })
         },
       },

@@ -16,59 +16,56 @@ import {
 } from '../types/establishment-status.type'
 
 export function useFilterTableEstablishment(
-  startTransition: React.TransitionStartFunction,
+  startEstablishmentTableTransition: React.TransitionStartFunction,
 ) {
-  const [
-    filterSearchParamsTableEstablishment,
-    setFilterSearchParamsTableEstablishment,
-  ] = useQueryStates(
-    {
-      opening: parseAsString.withDefault(ALL_ESTABLISHMENT_OPENING_FILTER),
-      status: parseAsArrayOf(
-        parseAsStringLiteral(STATUSES_ESTABLISHMENT),
-      ).withDefault([]),
-    },
-    {
-      shallow: false,
-    },
-  )
+  const [establishmentTableFilters, setFilterSearchParamsTableEstablishment] =
+    useQueryStates(
+      {
+        opening: parseAsString.withDefault(ALL_ESTABLISHMENT_OPENING_FILTER),
+        status: parseAsArrayOf(
+          parseAsStringLiteral(STATUSES_ESTABLISHMENT),
+        ).withDefault([]),
+      },
+      {
+        shallow: false,
+      },
+    )
 
-  const selectedOpeningEstablishment =
-    filterSearchParamsTableEstablishment.opening
+  const selectedOpeningEstablishment = establishmentTableFilters.opening
 
-  const colorOpeningEstablishment = isEstablishmentOpeningFilter(
+  const establishmentOpeningFilterColor = isEstablishmentOpeningFilter(
     selectedOpeningEstablishment,
   )
     ? mapColorEstablishmentOpeningFilter[selectedOpeningEstablishment]
     : undefined
 
-  const onChangeOpeningEstablishment = (opening: string | null) => {
-    startTransition(() => {
+  const changeEstablishmentOpeningFilter = (openingFilter: string | null) => {
+    startEstablishmentTableTransition(() => {
       void setFilterSearchParamsTableEstablishment({
-        opening: opening ?? ALL_ESTABLISHMENT_OPENING_FILTER,
+        opening: openingFilter ?? ALL_ESTABLISHMENT_OPENING_FILTER,
       })
     })
   }
 
-  const onChangeStatusEstablishment = (
-    statusSelected: EstablishmentStatusType[],
+  const changeEstablishmentStatusFilter = (
+    selectedStatuses: EstablishmentStatusType[],
   ) => {
-    startTransition(() => {
-      void setFilterSearchParamsTableEstablishment({ status: statusSelected })
+    startEstablishmentTableTransition(() => {
+      void setFilterSearchParamsTableEstablishment({ status: selectedStatuses })
     })
   }
 
-  const clearStatusEstablishment = () => {
-    startTransition(() => {
+  const clearEstablishmentStatusFilter = () => {
+    startEstablishmentTableTransition(() => {
       void setFilterSearchParamsTableEstablishment({ status: null })
     })
   }
 
   return {
-    colorOpeningEstablishment,
-    filterSearchParamsTableEstablishment,
-    onChangeStatusEstablishment,
-    onChangeOpeningEstablishment,
-    clearStatusEstablishment,
+    establishmentOpeningFilterColor,
+    establishmentTableFilters,
+    changeEstablishmentStatusFilter,
+    changeEstablishmentOpeningFilter,
+    clearEstablishmentStatusFilter,
   }
 }

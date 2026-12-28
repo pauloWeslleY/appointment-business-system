@@ -6,75 +6,77 @@ import { useMemo } from 'react'
 import { establishmentByOrganizationQueryOptions } from '../queries/establishment.query-options'
 
 export function useSelectEstablishmentsByOrganization(organizationId?: string) {
-  const slug = useParams({
+  const activeEstablishmentSlug = useParams({
     from: '/_app/_authenticated/dashboard/$slug',
-    select: (params) => params.slug,
+    select: (dashboardParams) => dashboardParams.slug,
   })
 
   const navigate = useNavigate()
+
   const {
     data: establishments = [],
     error: errorEstablishments,
     isLoading: isLoadingEstablishments,
   } = useQuery({
     ...establishmentByOrganizationQueryOptions(organizationId),
-    select: (data) =>
-      (data ?? []).map((establishment) => ({
+    select: (organizationEstablishments) =>
+      (organizationEstablishments ?? []).map((establishment) => ({
         id: establishment.id,
         name: establishment.name,
         slug: establishment.slug,
       })),
   })
 
-  const {
-    establishmentsByOrganizationSelected,
-    loadSelectEstablishmentsByOrganization,
-  } = useMemo<{
-    loadSelectEstablishmentsByOrganization: ListCollection<{
-      id: string
-      name: string
-      slug: string
-    }>
-    establishmentsByOrganizationSelected: string | null
-  }>(() => {
-    const loadSelectEstablishmentsByOrganization = createListCollection({
-      items: establishments,
-      itemToString: (establishment) => establishment.name,
-      itemToValue: (establishment) => establishment.slug,
-    })
+  const { selectedEstablishmentSlug, organizationEstablishmentOptions } =
+    useMemo<{
+      organizationEstablishmentOptions: ListCollection<{
+        id: string
+        name: string
+        slug: string
+      }>
+      selectedEstablishmentSlug: string | null
+    }>(() => {
+      const organizationEstablishmentOptions = createListCollection({
+        items: establishments,
+        itemToString: (establishment) => establishment.name,
+        itemToValue: (establishment) => establishment.slug,
+      })
 
-    const selectedEstablishment =
-      loadSelectEstablishmentsByOrganization.items.find(
-        (establishment) => establishment.slug === slug,
+      const selectedEstablishment = organizationEstablishmentOptions.items.find(
+        (establishment) => establishment.slug === activeEstablishmentSlug,
       )
 
-    const establishmentSelectedId = selectedEstablishment?.slug ?? null
+      const selectedEstablishmentSlug = selectedEstablishment?.slug ?? null
 
-    return {
-      loadSelectEstablishmentsByOrganization,
-      establishmentsByOrganizationSelected: establishmentSelectedId,
-    }
-  }, [establishments, slug])
+      return {
+        organizationEstablishmentOptions,
+        selectedEstablishmentSlug,
+      }
+    }, [establishments, activeEstablishmentSlug])
 
-  const onChangeSelectEstablishmentByOrganization = async (
-    establishment: string[],
+  const selectOrganizationEstablishment = async (
+    selectedEstablishmentSlugs: string[],
   ) => {
-    if (establishment.length === 0) {
+    if (selectedEstablishmentSlugs.length === 0) {
       return
     }
 
     navigate({
       to: '/dashboard/$slug/overview',
-      params: { slug: establishment[0] },
-      search: (prev) => ({ ...prev }),
+      params: {
+        slug: selectedEstablishmentSlugs[0],
+      },
+      search: (currentDashboardSearch) => ({
+        ...currentDashboardSearch,
+      }),
     })
   }
 
   return {
     isLoadingEstablishments,
     errorEstablishments,
-    establishmentsByOrganizationSelected,
-    loadSelectEstablishmentsByOrganization,
-    onChangeSelectEstablishmentByOrganization,
+    selectedEstablishmentSlug,
+    organizationEstablishmentOptions,
+    selectOrganizationEstablishment,
   }
 }

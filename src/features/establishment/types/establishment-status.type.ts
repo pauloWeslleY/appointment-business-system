@@ -23,13 +23,30 @@ interface EstablishmentStatusProps {
 
 export const mapStatusEstablishment = (status?: EstablishmentStatusType) => {
   const statusMap: Record<EstablishmentStatusType, EstablishmentStatusProps> = {
-    [EstablishmentStatus.DRAFT]: { label: 'Rascunho', color: 'blue' },
-    [EstablishmentStatus.ACTIVE]: { label: 'Ativo', color: 'green' },
-    [EstablishmentStatus.INACTIVE]: { label: 'Inativo', color: 'red' },
-    [EstablishmentStatus.SUSPENDED]: { label: 'Suspenso', color: 'yellow' },
+    [EstablishmentStatus.DRAFT]: {
+      label: 'Rascunho',
+      color: 'blue',
+    },
+    [EstablishmentStatus.ACTIVE]: {
+      label: 'Ativo',
+      color: 'green',
+    },
+    [EstablishmentStatus.INACTIVE]: {
+      label: 'Inativo',
+      color: 'red',
+    },
+    [EstablishmentStatus.SUSPENDED]: {
+      label: 'Suspenso',
+      color: 'yellow',
+    },
   }
 
-  return status ? statusMap[status] : { label: 'Desconhecido', color: 'gray' }
+  return status
+    ? statusMap[status]
+    : {
+        label: 'Desconhecido',
+        color: 'gray',
+      }
 }
 
 export const mapStatusColorEstablishment: Record<

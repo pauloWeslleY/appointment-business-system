@@ -50,7 +50,10 @@ const CardInfoServiceEstablishement = ({
       css={cardSectionCss}
       display="flex"
       alignItems="center"
-      flexDir={{ base: 'column', xl: 'row' }}
+      flexDir={{
+        base: 'column',
+        xl: 'row',
+      }}
       gap="8"
       h="full"
     >

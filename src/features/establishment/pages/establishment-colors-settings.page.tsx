@@ -38,8 +38,8 @@ export default function EstablishmentColorsSettingsPage({
   if (establishmentColorsQuery.isPending) {
     return (
       <Stack role="status" aria-label="Carregando cores">
-        <Skeleton height="12" />
-        <Skeleton height="32" />
+        <Skeleton h="12" />
+        <Skeleton h="32" />
       </Stack>
     )
   }

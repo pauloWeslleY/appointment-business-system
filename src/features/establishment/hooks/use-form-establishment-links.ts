@@ -6,11 +6,9 @@ import type { GetMeContextResponse } from '@/features/members/types/member-respo
 import { EstablishmentLinksFormSchema } from '../schemas/establishment-links-form.schema'
 import type { EstablishmentLinksForm } from '../types/establishment-links-form.type'
 import { getEstablishmentLinksFormValues } from '../utils/establishment-links-form-values'
-import {
-  useEstablishmentSettings,
-  useSaveEstablishmentSettings,
-  useSyncEstablishmentSettingsForm,
-} from './use-establishment-settings'
+import { useEstablishmentSettings } from './use-establishment-settings'
+import { useSaveEstablishmentSettings } from './use-save-establishment-settings'
+import { useSyncEstablishmentSettingsForm } from './use-sync-establishment-settings-form'
 
 export function useFormEstablishmentLinks(
   establishmentSlug: string,
@@ -43,9 +41,9 @@ export function useFormEstablishmentLinks(
   } = useSaveEstablishmentSettings({
     isCurrentEstablishmentSettingsScope,
     successMessage: 'Links salvos com sucesso.',
-    onSaved: (savedSettings) =>
+    onSaved: (savedEstablishmentSettings) =>
       formEstablishmentLinks.reset(
-        getEstablishmentLinksFormValues(savedSettings),
+        getEstablishmentLinksFormValues(savedEstablishmentSettings),
       ),
   })
 

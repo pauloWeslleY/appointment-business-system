@@ -6,11 +6,9 @@ import type { GetMeContextResponse } from '@/features/members/types/member-respo
 import { EstablishmentColorsFormSchema } from '../schemas/establishment-colors-form.schema'
 import type { EstablishmentColorsForm } from '../types/establishment-colors-form.type'
 import { getEstablishmentColorsFormValues } from '../utils/establishment-colors-form-values'
-import {
-  useEstablishmentSettings,
-  useSaveEstablishmentSettings,
-  useSyncEstablishmentSettingsForm,
-} from './use-establishment-settings'
+import { useEstablishmentSettings } from './use-establishment-settings'
+import { useSaveEstablishmentSettings } from './use-save-establishment-settings'
+import { useSyncEstablishmentSettingsForm } from './use-sync-establishment-settings-form'
 
 export function useFormEstablishmentColors(
   establishmentSlug: string,
@@ -47,9 +45,9 @@ export function useFormEstablishmentColors(
   } = useSaveEstablishmentSettings({
     isCurrentEstablishmentSettingsScope,
     successMessage: 'Cores salvas com sucesso.',
-    onSaved: (savedSettings) =>
+    onSaved: (savedEstablishmentSettings) =>
       formEstablishmentColors.reset(
-        getEstablishmentColorsFormValues(savedSettings),
+        getEstablishmentColorsFormValues(savedEstablishmentSettings),
       ),
   })
 

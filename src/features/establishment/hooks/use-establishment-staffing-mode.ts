@@ -18,7 +18,7 @@ import {
 export function useEstablishmentStaffingMode() {
   const establishmentSlug = useParams({
     from: '/_app/_authenticated/dashboard/$slug',
-    select: (params) => params.slug,
+    select: (dashboardParams) => dashboardParams.slug,
   })
   const memberContext = useMemberContext()
   const { data: establishment } = useSuspenseQuery(
@@ -33,6 +33,7 @@ export function useEstablishmentStaffingMode() {
 
   const isSoloEstablishment =
     establishment.staffingMode === EstablishmentStaffingMode.SOLO
+
   const canUpdateEstablishment = hasPermission(
     memberContext?.permissions ?? [],
     {
@@ -47,12 +48,14 @@ export function useEstablishmentStaffingMode() {
   const currentStaffingModeDescription =
     establishmentStaffingModeDescription[establishment.staffingMode]
 
-  const changeSwitchToTeamDialogOpen = (isDialogOpen: boolean) => {
+  const changeSwitchToTeamDialogOpen = (
+    shouldOpenSwitchToTeamDialog: boolean,
+  ) => {
     if (isPendingSwitchEstablishmentToTeam) {
       return
     }
 
-    setIsSwitchToTeamDialogOpen(isDialogOpen)
+    setIsSwitchToTeamDialogOpen(shouldOpenSwitchToTeamDialog)
   }
 
   const confirmSwitchEstablishmentToTeam = () => {

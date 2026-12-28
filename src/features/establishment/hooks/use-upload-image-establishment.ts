@@ -17,10 +17,10 @@ export function useUploadImageEstablishment(establishmentSlug: string) {
   )
 
   const {
-    control,
-    reset,
-    handleSubmit,
-    formState: { errors },
+    control: establishmentImageFormControl,
+    reset: resetEstablishmentImageForm,
+    handleSubmit: handleEstablishmentImageSubmit,
+    formState: { errors: establishmentImageFormErrors },
   } = useForm<UploadImageEstablishmentForm>({
     resolver: zodResolver(UploadImageEstablishmentSchema),
     defaultValues: {
@@ -33,21 +33,25 @@ export function useUploadImageEstablishment(establishmentSlug: string) {
     isPending: isPendingUploadImageEstablishment,
   } = useMutation({
     ...establishmentMutationOptions.uploadImage(),
-    onSuccess: async (...args) => {
-      await establishmentMutationOptions.uploadImage().onSuccess?.(...args)
-      reset()
+    onSuccess: async (...uploadEstablishmentImageSuccessParams) => {
+      await establishmentMutationOptions
+        .uploadImage()
+        .onSuccess?.(...uploadEstablishmentImageSuccessParams)
+      resetEstablishmentImageForm()
       toaster.success({ title: 'Imagem enviada com sucesso!' })
     },
-    onError: (error) => {
+    onError: (uploadEstablishmentImageError) => {
       toaster.error({
         title: 'Falha ao enviar imagem!',
-        description: error.message || 'Ocorreu um erro ao enviar a imagem.',
+        description:
+          uploadEstablishmentImageError.message ||
+          'Ocorreu um erro ao enviar a imagem.',
       })
     },
   })
 
   const onSubmitUploadImageEstablishment = (
-    data: UploadImageEstablishmentForm,
+    establishmentImageFormValues: UploadImageEstablishmentForm,
   ) => {
     if (!establishment) {
       toaster.error({
@@ -60,15 +64,15 @@ export function useUploadImageEstablishment(establishmentSlug: string) {
 
     uploadImageEstablishment({
       id: establishment.id,
-      image: data.file,
+      image: establishmentImageFormValues.file,
     })
   }
 
   return {
-    errors,
-    control,
+    establishmentImageFormErrors,
+    establishmentImageFormControl,
     establishment,
-    handleSubmit,
+    handleEstablishmentImageSubmit,
     onSubmitUploadImageEstablishment,
     isPendingUploadImageEstablishment,
   }

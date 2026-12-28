@@ -1,5 +1,7 @@
 import type { ColorPalette } from '@chakra-ui/react'
 
+import type { StatusProps } from '@/components/ui/status'
+
 export const EstablishmentOpeningFilter = {
   OPEN: 'true',
   CLOSED: 'false',
@@ -20,6 +22,22 @@ export const mapColorEstablishmentOpeningFilter: Record<
 > = {
   [EstablishmentOpeningFilter.OPEN]: 'green',
   [EstablishmentOpeningFilter.CLOSED]: 'red',
+}
+
+export const mapColorEstablishmentOpeningStatus: Record<
+  EstablishmentOpeningFilterType,
+  StatusProps['value']
+> = {
+  [EstablishmentOpeningFilter.OPEN]: 'success',
+  [EstablishmentOpeningFilter.CLOSED]: 'error',
+}
+
+export const mapLabelEstablishmentOpeningFilter: Record<
+  EstablishmentOpeningFilterType,
+  string
+> = {
+  [EstablishmentOpeningFilter.OPEN]: 'Aberto',
+  [EstablishmentOpeningFilter.CLOSED]: 'Fechado',
 }
 
 export const isEstablishmentOpeningFilter = (

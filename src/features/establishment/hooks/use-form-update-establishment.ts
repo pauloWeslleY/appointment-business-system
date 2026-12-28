@@ -16,14 +16,14 @@ import { getEstablishmentWebsitePath } from '../utils/establishment-website'
 export function useFormUpdateEstablishment(establishmentSlug: string) {
   const {
     data: establishment,
-    error: errorEstablishment,
+    error: establishmentDetailsError,
     isLoading: isLoadingEstablishment,
   } = useQuery(establishmentAdminSlugQueryOptions(establishmentSlug))
 
-  const formDefaultValues = useMemo<
+  const establishmentFormDefaults = useMemo<
     DefaultValues<UpdateEstablishmentFormData>
   >(() => {
-    const listPhonesEstablishment = establishment?.phones?.map<
+    const establishmentPhoneFields = establishment?.phones?.map<
       UpdateEstablishmentFormData['phones'][number]
     >((phone) => ({
       phone,
@@ -37,23 +37,23 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
       description: establishment?.description ?? '',
       timezone: establishment?.timezone ?? '',
       status: establishment?.status ? [establishment?.status] : [],
-      phones: listPhonesEstablishment ?? [],
+      phones: establishmentPhoneFields ?? [],
     }
   }, [establishment])
 
   const formUpdateEstablishment = useForm<UpdateEstablishmentFormData>({
     resolver: zodResolver(UpdateEstablishmentFormDataSchema),
-    defaultValues: formDefaultValues,
+    defaultValues: establishmentFormDefaults,
   })
-  const websiteUrl = useWatch({
+  const establishmentWebsitePath = useWatch({
     control: formUpdateEstablishment.control,
     name: 'websiteUrl',
   })
 
   useEffect(() => {
-    formUpdateEstablishment.reset(formDefaultValues)
+    formUpdateEstablishment.reset(establishmentFormDefaults)
   }, [
-    formDefaultValues,
+    establishmentFormDefaults,
     formUpdateEstablishment,
     formUpdateEstablishment.reset,
   ])
@@ -68,21 +68,25 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
     isPending: isPendingUpdateEstablishment,
   } = useMutation({
     ...establishmentMutationOptions.update(),
-    onSuccess: async (...args) => {
-      await establishmentMutationOptions.update().onSuccess?.(...args)
+    onSuccess: async (...updateEstablishmentSuccessParams) => {
+      await establishmentMutationOptions
+        .update()
+        .onSuccess?.(...updateEstablishmentSuccessParams)
       toaster.success({
         title: 'Estabelecimento atualizado com sucesso',
       })
     },
-    onError: (error) =>
+    onError: (updateEstablishmentError) =>
       toaster.error({
-        title: error.message || 'Erro ao atualizar estabelecimento',
+        title:
+          updateEstablishmentError.message ||
+          'Erro ao atualizar estabelecimento',
       }),
   })
 
-  const handleCopyWebsiteUrlUpdateEstablishment = () => {
-    if (websiteUrl) {
-      const fullWebsiteUrl = customerAreaUrl(websiteUrl)
+  const copyEstablishmentWebsiteUrl = () => {
+    if (establishmentWebsitePath) {
+      const fullWebsiteUrl = customerAreaUrl(establishmentWebsitePath)
       navigator.clipboard.writeText(fullWebsiteUrl)
 
       toaster.success({
@@ -95,7 +99,7 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
     }
   }
 
-  const handleUpdateInputUrlAtSlugUpdateFormEstablishment = () => {
+  const fillWebsitePathFromEstablishmentSlug = () => {
     if (!establishment || establishment.slug.trim() === '') {
       formUpdateEstablishment.setError('websiteUrl', {
         type: 'manual',
@@ -151,12 +155,12 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
   }
 
   return {
-    errorEstablishment,
+    establishmentDetailsError,
     isLoadingEstablishment,
     isPendingUpdateEstablishment,
     formUpdateEstablishment,
     handleUpdateEstablishment,
-    handleCopyWebsiteUrlUpdateEstablishment,
-    handleUpdateInputUrlAtSlugUpdateFormEstablishment,
+    copyEstablishmentWebsiteUrl,
+    fillWebsitePathFromEstablishmentSlug,
   }
 }
