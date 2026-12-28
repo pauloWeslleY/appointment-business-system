@@ -2,7 +2,10 @@ import dayjs from 'dayjs'
 import timezone from 'dayjs/plugin/timezone'
 import utc from 'dayjs/plugin/utc'
 
-import { calculateCurrentDayOpeningHours } from '@/features/opening-hours/helpers/calculate-current-day-opening-hours'
+import {
+  calculateCurrentDayOpeningHours,
+  formatBusinessHours,
+} from '@/features/opening-hours/helpers/calculate-current-day-opening-hours'
 
 import type { EstablishmentOrganizationProfileApiResponse } from '../types/get-establishment-api.response.type'
 
@@ -15,6 +18,11 @@ const getEstablishmentCurrentDate = (establishmentTimezone: string) => {
   } catch {
     return null
   }
+}
+
+const formattedLabelDayWeek = (dayOfWeek: string) => {
+  const firstLetterDayOfWeekFormatted = dayOfWeek.charAt(0).toUpperCase()
+  return `${firstLetterDayOfWeekFormatted}${dayOfWeek.slice(1)}`
 }
 
 export const validateOpeningHoursEstablishment = (
@@ -43,13 +51,6 @@ export const validateOpeningHoursEstablishment = (
     }
   }
 
-  const dayOfWeek = establishmentCurrentDate
-    .toDate()
-    .toLocaleDateString('pt-BR', {
-      weekday: 'long',
-      timeZone: establishment.timezone,
-    })
-
   const filteredOpeningHours = establishment.openingHours.filter(
     (item) => item.day === establishmentCurrentDate.day(),
   )
@@ -66,11 +67,26 @@ export const validateOpeningHoursEstablishment = (
     establishmentCurrentDate.format('HH:mm'),
   )
 
+  const dayOfWeek = establishmentCurrentDate
+    .toDate()
+    .toLocaleDateString('pt-BR', {
+      weekday: 'short',
+      timeZone: establishment.timezone,
+    })
+
   const intervals = filteredOpeningHours.map((item) => item.intervals).flat()
-  const hoursOpening = intervals.map((item) => `${item.open} ás ${item.close}`)
-  const firstLetterDayOfWeekFormatted = dayOfWeek.charAt(0).toUpperCase()
-  const dayOfWeekFormatted = `${firstLetterDayOfWeekFormatted}${dayOfWeek.slice(1)}`
-  const openingHours = `${dayOfWeekFormatted} das ${hoursOpening.join(', ')}`
+  const hoursOpening = intervals.map((item) => `${item.open} às ${item.close}`)
+  const textHoursEstablishment = hoursOpening.join(', ')
+  const isAllDay = formatBusinessHours(intervals)
+
+  const openingHoursText = isAllDay
+    ? '24 horas'
+    : `das ${textHoursEstablishment}`
+
+  const textInformative = establishmentOpen ? 'Aberto' : 'Fechado'
+  const dayOfWeekFormatted = formattedLabelDayWeek(dayOfWeek)
+
+  const openingHours = `${dayOfWeekFormatted} ${textInformative} ${openingHoursText}`
 
   return {
     establishmentOpen,

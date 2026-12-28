@@ -8,6 +8,12 @@ interface IOpeningHour {
   }[]
 }
 
+const validateTime = (intervals: IOpeningHour['intervals'], time: string) =>
+  time >= intervals[0].open && time <= intervals[0].close
+
+export const formatBusinessHours = (intervals: IOpeningHour['intervals']) =>
+  intervals.some((item) => item.open === '00:00' && item.close === '23:59')
+
 export const calculateCurrentDayOpeningHours = (
   openingHours: IOpeningHour[],
   timeNow: string,
@@ -17,22 +23,17 @@ export const calculateCurrentDayOpeningHours = (
   }
 
   const intervals = openingHours.map((item) => item.intervals).flat()
-  const establishmentOpen =
-    timeNow >= intervals[0].open && timeNow <= intervals[0].close
-
-  return establishmentOpen
+  return validateTime(intervals, timeNow)
 }
 
 export const currentDayOpeningHours = (openingHours: IOpeningHour) => {
   const currentDate = dayjs()
   const currentDay = currentDate.day()
+
   if (openingHours.day !== currentDay) {
     return false
   }
 
   const timeNow = currentDate.format('HH:mm')
-  const intervals = openingHours.intervals
-  const isOpen = timeNow >= intervals[0].open && timeNow <= intervals[0].close
-
-  return isOpen
+  return validateTime(openingHours.intervals, timeNow)
 }

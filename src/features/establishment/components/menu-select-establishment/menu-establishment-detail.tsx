@@ -1,12 +1,4 @@
-import {
-  Badge,
-  Box,
-  type BoxProps,
-  Flex,
-  HStack,
-  Separator,
-  Text,
-} from '@chakra-ui/react'
+import { Badge, Box, type BoxProps, Flex, HStack, Text } from '@chakra-ui/react'
 
 import { Status } from '@/components/ui/status'
 
@@ -43,18 +35,10 @@ export function MenuEstablishmentDetail({
           {nameEstablishment}
         </Text>
 
-        <Box
-          boxSize="1"
-          rounded="full"
-          bg={{
-            _light: 'gray.400',
-            _dark: 'gray.600',
-          }}
-        />
-
         <Badge
           size="xs"
           variant="surface"
+          rounded="md"
           colorPalette={statusEstablishmentMap.color}
         >
           {statusEstablishmentMap.label}
@@ -66,6 +50,19 @@ export function MenuEstablishmentDetail({
         flexWrap="wrap"
         colorPalette={colorPaletteOpenEstablishment}
       >
+        <Status size="sm" value={colorOpenEstablishment}>
+          {labelOpenEstablishment}
+        </Status>
+
+        <Box
+          boxSize="1"
+          rounded="full"
+          bg={{
+            _light: 'gray.400',
+            _dark: 'gray.600',
+          }}
+        />
+
         <Text
           lineHeight="1"
           fontSize={{
@@ -81,19 +78,6 @@ export function MenuEstablishmentDetail({
         >
           {openingHoursEstablishmentInfo}
         </Text>
-
-        <Separator
-          orientation="horizontal"
-          w="2"
-          borderColor={{
-            _light: 'gray.400',
-            _dark: 'gray.600',
-          }}
-        />
-
-        <Status size="sm" value={colorOpenEstablishment}>
-          {labelOpenEstablishment}
-        </Status>
       </HStack>
     </Box>
   )
