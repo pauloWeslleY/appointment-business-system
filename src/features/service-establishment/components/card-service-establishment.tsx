@@ -1,4 +1,5 @@
 import {
+  AspectRatio,
   Box,
   Card,
   Flex,
@@ -36,6 +37,41 @@ const CardServiceEstablishment = ({
 
   return (
     <Card.Root variant="outline" css={cardCss}>
+      <Box flexShrink="0">
+        {service.imageUrl && (
+          <AspectRatio
+            maxW="400px"
+            ratio={{
+              base: 1,
+              md: 4 / 3,
+            }}
+          >
+            <Image
+              src={service.imageUrl}
+              alt={service.name}
+              // h="20"
+              // w="full"
+              rounded="lg"
+              objectFit="cover"
+            />
+          </AspectRatio>
+        )}
+
+        {!service.imageUrl && (
+          <Flex
+            justify="center"
+            align="center"
+            bg={{ _light: 'gray.200', _dark: 'slate.800/30' }}
+            rounded="xl"
+            p="2"
+            h="20"
+            w="28"
+          >
+            <Icon as={FileImageIcon} boxSize="12" />
+          </Flex>
+        )}
+      </Box>
+
       <Card.Header
         p="0"
         display="flex"

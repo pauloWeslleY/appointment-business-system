@@ -2,12 +2,27 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "admin.agendros.com.br" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.agendros.com.br"
+        }
+      ],
       "destination": "/login",
       "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/__api/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dev.agendros.com.br"
+        }
+      ],
+      "destination": "https://back-end-appointment-system.onrender.com/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
