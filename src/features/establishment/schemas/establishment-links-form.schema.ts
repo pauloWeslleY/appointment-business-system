@@ -31,6 +31,7 @@ export const EstablishmentLinksFormSchema = z
     websiteUrl: EstablishmentWebsiteUrlFormSchema,
     ...EstablishmentSocialLinksFormSchema.shape,
     requiresBookingDeposit: z.boolean(),
+    limitsCustomerCancellation: z.boolean(),
     paymentLink: OptionalPaymentUrlFormSchema,
     paymentQrCodeUrl: OptionalPaymentUrlFormSchema,
     qrCodeFile: QrCodeImageFileSchema,

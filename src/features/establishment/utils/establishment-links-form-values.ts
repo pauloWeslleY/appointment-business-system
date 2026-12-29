@@ -9,6 +9,7 @@ export const getEstablishmentLinksFormValues = (
   facebook: settings?.facebook ?? '',
   whatsapp: settings?.whatsapp ?? '',
   requiresBookingDeposit: settings?.requiresBookingDeposit ?? false,
+  limitsCustomerCancellation: settings?.limitsCustomerCancellation ?? false,
   paymentLink: settings?.paymentLink ?? '',
   paymentQrCodeUrl: settings?.paymentQrCodeUrl ?? '',
   qrCodeFile: null,

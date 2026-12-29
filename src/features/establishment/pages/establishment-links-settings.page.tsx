@@ -15,6 +15,7 @@ import { FormProvider } from 'react-hook-form'
 import type { GetMeContextResponse } from '@/features/members/types/member-response.type'
 import { skeletonCss } from '@/theme/styles/global-styles'
 
+import EstablishmentCustomerCancellationField from '../components/establishment-customer-cancellation-field'
 import EstablishmentPaymentFields from '../components/establishment-payment-fields'
 import EstablishmentSocialLinksFields from '../components/establishment-social-links-fields'
 import { useFormEstablishmentLinks } from '../hooks/use-form-establishment-links'
@@ -105,6 +106,8 @@ export default function EstablishmentLinksSettingsPage({
               establishmentLinksScopeIdentity={establishmentLinksScopeIdentity}
               isSavingEstablishmentLinks={isPendingSaveEstablishmentLinks}
             />
+
+            <EstablishmentCustomerCancellationField />
 
             <Text fontSize="sm">
               Os links são salvos apenas para{' '}

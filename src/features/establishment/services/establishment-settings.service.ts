@@ -71,6 +71,7 @@ async function toEstablishmentSettingsRequest(
     facebook: settings.facebook || null,
     whatsapp: settings.whatsapp || null,
     requiresBookingDeposit: settings.requiresBookingDeposit,
+    limitsCustomerCancellation: settings.limitsCustomerCancellation,
     paymentLink: settings.paymentLink || null,
     paymentQrCodeUrl: await resolvePaymentQrCodeUrl(establishmentId, settings),
   }

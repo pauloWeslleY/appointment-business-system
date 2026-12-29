@@ -17,6 +17,7 @@ export const EstablishmentSettingsSchema = z.object({
   websiteUrl: EstablishmentWebsiteUrlSchema.nullable(),
   ...EstablishmentSocialLinksSchema.shape,
   requiresBookingDeposit: z.boolean(),
+  limitsCustomerCancellation: z.boolean(),
   paymentLink: PaymentHttpsUrlSchema.nullable(),
   paymentQrCodeUrl: PaymentHttpsUrlSchema.nullable(),
   primaryColor: EstablishmentHexColorSchema.nullable(),

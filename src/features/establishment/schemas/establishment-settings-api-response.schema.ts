@@ -15,6 +15,7 @@ export const EstablishmentSettingsApiResponseSchema =
       facebook: true,
       whatsapp: true,
       requiresBookingDeposit: true,
+      limitsCustomerCancellation: true,
       paymentLink: true,
       paymentQrCodeUrl: true,
       primaryColor: true,
@@ -28,6 +29,8 @@ export const EstablishmentSettingsApiResponseSchema =
       facebook: establishment.facebook ?? null,
       whatsapp: establishment.whatsapp ?? null,
       requiresBookingDeposit: establishment.requiresBookingDeposit ?? false,
+      limitsCustomerCancellation:
+        establishment.limitsCustomerCancellation ?? false,
       paymentLink: establishment.paymentLink ?? null,
       paymentQrCodeUrl: establishment.paymentQrCodeUrl ?? null,
       primaryColor: establishment.primaryColor ?? null,
