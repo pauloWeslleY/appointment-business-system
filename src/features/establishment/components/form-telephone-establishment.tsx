@@ -12,7 +12,10 @@ const FormTelephoneEstablishment = () => {
     fields: telephoneFields,
     append: appendTelephone,
     remove: removeTelephone,
-  } = useFieldArray({ control: form.control, name: 'phones' })
+  } = useFieldArray({
+    name: 'phones',
+    control: form.control,
+  })
 
   const addNewTelephone = () => {
     if (telephoneFields.length >= 5) {
@@ -22,7 +25,10 @@ const FormTelephoneEstablishment = () => {
       })
       return
     }
-    appendTelephone({ phone: '', type: 'telephone' })
+    appendTelephone({
+      phone: '',
+      type: 'telephone',
+    })
   }
 
   const removeTelephoneByIndex = (index: number) => removeTelephone(index)
@@ -30,7 +36,10 @@ const FormTelephoneEstablishment = () => {
   return (
     <Flex
       aria-label="Form Telephones"
-      gridColumn={{ base: 'span 1', md: '1 / -1' }}
+      gridColumn={{
+        base: 'span 1',
+        md: '1 / -1',
+      }}
       flexDir="row"
       w="full"
       minW="0"

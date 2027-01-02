@@ -38,8 +38,13 @@ export const Route = createFileRoute(
     if (!search.tab) {
       throw redirect({
         to: '/dashboard/$slug/config',
-        params: { slug: params.slug },
-        search: (prev) => ({ ...prev, tab: MenuSettingsEstablishment.SUMMARY }),
+        params: {
+          slug: params.slug,
+        },
+        search: (prev) => ({
+          ...prev,
+          tab: MenuSettingsEstablishment.SUMMARY,
+        }),
       })
     }
   },
@@ -68,7 +73,9 @@ function EstablishmentSettingsPage() {
   )
 
   const { member } = Route.useRouteContext()
-  const establishmentSlug = Route.useParams({ select: (params) => params.slug })
+  const establishmentSlug = Route.useParams({
+    select: (params) => params.slug,
+  })
 
   return (
     <Box spaceY={{ base: '4', lg: '8' }} pb="4">

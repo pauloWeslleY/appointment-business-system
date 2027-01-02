@@ -45,7 +45,7 @@ const ProfessionalAppointmentsPage = () => {
               key={skeletonItem}
               height="60px"
               rounded="lg"
-              bg={{ base: 'gray.200', _dark: 'gray.700/70' }}
+              bg={{ _light: 'gray.200', _dark: 'gray.700/70' }}
             />
           )}
         </For>

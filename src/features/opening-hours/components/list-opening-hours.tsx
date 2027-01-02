@@ -3,11 +3,11 @@ import {
   Box,
   Flex,
   For,
+  Grid,
   HStack,
   Icon,
   IconButton,
   Separator,
-  Stack,
   Text,
 } from '@chakra-ui/react'
 import { Clock2Icon, PencilIcon, TrashIcon } from 'lucide-react'
@@ -34,9 +34,10 @@ const ListOpeningHours = ({
   const isMultiple = openingHours.length > 1
 
   return (
-    <Stack
-      direction={isMultiple ? 'row' : 'column'}
-      wrap={isMultiple ? 'wrap' : 'nowrap'}
+    <Grid
+      templateColumns={
+        isMultiple ? 'repeat(auto-fit, minmax(400px, 1fr))' : '1fr'
+      }
       gap="2"
       role="list"
       aria-label="Horários de funcionamento"
@@ -141,7 +142,7 @@ const ListOpeningHours = ({
           )
         }}
       </For>
-    </Stack>
+    </Grid>
   )
 }
 

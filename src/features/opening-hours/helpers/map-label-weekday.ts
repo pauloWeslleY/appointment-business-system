@@ -13,7 +13,7 @@ export const mapLabelWeekday = (weekday: number) => {
     6: 'Sábado',
   }
 
-  return labels[weekday] ?? weekday
+  return labels[weekday] ?? String(weekday)
 }
 
 export const mapLabelOpeningHoursIntervals = (intervals: IntervalsType) => {

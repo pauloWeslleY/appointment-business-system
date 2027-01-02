@@ -26,7 +26,10 @@ const DialogSwitchEstablishmentToTeam = ({
 }: DialogSwitchEstablishmentToTeamProps) => {
   return (
     <Dialog.Root
-      size={{ lgDown: 'xs', lg: 'sm' }}
+      size={{
+        lgDown: 'xs',
+        lg: 'sm',
+      }}
       role="alertdialog"
       motionPreset="slide-in-bottom"
       placement="center"
@@ -34,7 +37,15 @@ const DialogSwitchEstablishmentToTeam = ({
       onOpenChange={(dialogOpenChange) => onOpenChange(dialogOpenChange.open)}
     >
       <Dialog.Trigger asChild>
-        <Button size="sm" rounded="lg" colorPalette="brand">
+        <Button
+          size="sm"
+          rounded="lg"
+          colorPalette="brand"
+          alignSelf={{
+            base: 'center',
+            md: 'flex-end',
+          }}
+        >
           <Icon as={UsersRoundIcon} boxSize="4" />
           Passar a operar com equipe
         </Button>
@@ -68,8 +79,9 @@ const DialogSwitchEstablishmentToTeam = ({
               <Dialog.ActionTrigger asChild>
                 <Button
                   size="sm"
-                  variant="surface"
+                  variant="solid"
                   rounded="lg"
+                  colorPalette="red"
                   disabled={isPendingSwitchEstablishmentToTeam}
                 >
                   Cancelar

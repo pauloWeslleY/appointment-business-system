@@ -9,7 +9,7 @@ import { FormatMask } from '@/shared/utils/formatted-mask'
 import { usePostalCode } from '../hooks/use-postal-code'
 import type { AddressFormData } from '../types/address-form.type'
 
-export interface FormAddressFieldsProps {
+interface FormAddressFieldsProps {
   form: UseFormReturn<AddressFormData>
 }
 
@@ -22,7 +22,7 @@ const FormAddressFields = ({ form }: FormAddressFieldsProps) => {
   const { onBlurPostalCode } = usePostalCode(form)
 
   return (
-    <SimpleGrid columns={{ base: 1, md: 2, '2xl': 4 }} gap="4" w="full">
+    <SimpleGrid columns={{ base: 1, xl: 4 }} gap="4" w="full">
       <Field
         label="CEP"
         optionalText="*"

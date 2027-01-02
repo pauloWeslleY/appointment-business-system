@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo } from 'react'
 import { type DefaultValues, useForm, useWatch } from 'react-hook-form'
 
@@ -19,6 +20,7 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
     error: establishmentDetailsError,
     isLoading: isLoadingEstablishment,
   } = useQuery(establishmentAdminSlugQueryOptions(establishmentSlug))
+  const navigate = useNavigate()
 
   const establishmentFormDefaults = useMemo<
     DefaultValues<UpdateEstablishmentFormData>
@@ -75,12 +77,12 @@ export function useFormUpdateEstablishment(establishmentSlug: string) {
       toaster.success({
         title: 'Estabelecimento atualizado com sucesso',
       })
+      navigate({ to: '/establishment' })
     },
     onError: (updateEstablishmentError) =>
       toaster.error({
-        title:
-          updateEstablishmentError.message ||
-          'Erro ao atualizar estabelecimento',
+        title: 'Erro ao atualizar estabelecimento',
+        description: updateEstablishmentError.message || 'Erro desconhecido',
       }),
   })
 

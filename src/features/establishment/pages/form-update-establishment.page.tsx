@@ -4,6 +4,7 @@ import {
   chakra,
   Flex,
   GridItem,
+  HStack,
   Icon,
   IconButton,
   InputGroup,
@@ -84,21 +85,38 @@ const FormUpdateEstablishmentPage = ({
           handleUpdateEstablishment,
         )}
       >
-        <SimpleGrid columns={{ base: 1, xl: 4 }} gap="4" w="full">
-          <Field
-            label="Nome"
+        <SimpleGrid columns={{ base: 1, xl: 5 }} gap="4" w="full">
+          <HStack
             gridColumn={{
               base: 'span 1',
-              xl: 'span 2',
+              xl: 'span 3',
             }}
-            invalid={!!formUpdateEstablishment.formState.errors.name}
-            errorText={formUpdateEstablishment.formState.errors.name?.message}
+            gap="4"
           >
-            <InputField
-              {...formUpdateEstablishment.register('name')}
-              placeholder="Ex: Estabelecimento XYZ"
-            />
-          </Field>
+            <Field
+              label="Nome"
+              invalid={!!formUpdateEstablishment.formState.errors.name}
+              errorText={formUpdateEstablishment.formState.errors.name?.message}
+            >
+              <InputField
+                {...formUpdateEstablishment.register('name')}
+                placeholder="Ex: Estabelecimento XYZ"
+              />
+            </Field>
+
+            <Field
+              label="E-mail"
+              invalid={!!formUpdateEstablishment.formState.errors.email}
+              errorText={
+                formUpdateEstablishment.formState.errors.email?.message
+              }
+            >
+              <InputField
+                {...formUpdateEstablishment.register('email')}
+                placeholder="Ex: email@dominio.com"
+              />
+            </Field>
+          </HStack>
 
           <GridItem
             colSpan={{
@@ -122,19 +140,6 @@ const FormUpdateEstablishmentPage = ({
               <InputField
                 {...formUpdateEstablishment.register('timezone')}
                 placeholder="Ex: America/Sao_Paulo"
-              />
-            </Field>
-
-            <Field
-              label="E-mail"
-              invalid={!!formUpdateEstablishment.formState.errors.email}
-              errorText={
-                formUpdateEstablishment.formState.errors.email?.message
-              }
-            >
-              <InputField
-                {...formUpdateEstablishment.register('email')}
-                placeholder="Ex: email@dominio.com"
               />
             </Field>
 
@@ -216,7 +221,7 @@ const FormUpdateEstablishmentPage = ({
             }}
             gridColumn={{
               base: 'span 1',
-              xl: 'span 2',
+              xl: 'span 3',
             }}
             align="center"
             gap="2"
