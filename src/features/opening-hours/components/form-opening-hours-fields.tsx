@@ -7,7 +7,7 @@ import { Field } from '@/components/ui/field'
 
 import type { OpeningHoursFormData } from '../types/opening-hours-form.type'
 
-export interface FormOpeningHoursFieldsProps {
+interface FormOpeningHoursFieldsProps {
   form: UseFormReturn<OpeningHoursFormData>
 }
 

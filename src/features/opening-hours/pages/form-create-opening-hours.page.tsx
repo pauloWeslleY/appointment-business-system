@@ -18,9 +18,10 @@ const FormCreateOpeningHoursPage = ({
 }: FormCreateOpeningHoursPageProps) => {
   const {
     formCreateOpeningHours,
-    handleCreateOpeningHours,
     createOpeningHoursError,
     isPendingCreateOpeningHours,
+    handleCreateOpeningHours,
+    handleCreateMultipleOpeningHours,
   } = useFormCreateOpeningHours(establishmentId, onSaved)
 
   return (
@@ -58,6 +59,18 @@ const FormCreateOpeningHoursPage = ({
                 Continuar depois
               </Button>
             )}
+
+            <Button
+              type="button"
+              size="sm"
+              rounded="lg"
+              colorPalette="emerald"
+              loading={isPendingCreateOpeningHours}
+              onClick={handleCreateMultipleOpeningHours}
+            >
+              Cadastrar todos os horários
+            </Button>
+
             <Button
               type="submit"
               size="sm"

@@ -31,17 +31,21 @@ const ListOpeningHours = ({
   onEdit,
   onDelete,
 }: ListOpeningHoursProps) => {
+  const isMultiple = openingHours.length > 1
+
   return (
-    <Stack gap="2" role="list" aria-label="Horários de funcionamento">
+    <Stack
+      direction={isMultiple ? 'row' : 'column'}
+      wrap={isMultiple ? 'wrap' : 'nowrap'}
+      gap="2"
+      role="list"
+      aria-label="Horários de funcionamento"
+    >
       <For each={openingHours}>
         {(item) => {
           const isOpen = currentDayOpeningHours(item)
           const isSelected = item.id === selectedOpeningHoursId
           const dayLabel = weekDaysLabels[item.day]
-
-          const renderLabelOpeningHour = () => (
-            <Text fontWeight="medium">{dayLabel}</Text>
-          )
 
           return (
             <HStack
@@ -53,6 +57,7 @@ const ListOpeningHours = ({
               py="2"
               rounded="xl"
               borderWidth="1px"
+              flex={isMultiple ? '1 1 400px' : 'initial'}
               borderColor={
                 isSelected
                   ? { _light: 'navy.300', _dark: 'navy.700' }
@@ -78,11 +83,11 @@ const ListOpeningHours = ({
                 </Flex>
 
                 <Box minW="0">
-                  {!isOpen && renderLabelOpeningHour()}
+                  {!isOpen && <Text fontWeight="medium">{dayLabel}</Text>}
 
                   {isOpen && (
                     <HStack>
-                      {renderLabelOpeningHour()}
+                      <Text fontWeight="medium">{dayLabel}</Text>
 
                       <Separator
                         orientation="vertical"
