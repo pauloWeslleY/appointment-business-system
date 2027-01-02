@@ -1,8 +1,8 @@
 import z from 'zod'
 
-import { BadRequestError } from '@/shared/errors'
+import { BadRequestError, EstablishmentNotFoundError } from '@/shared/errors'
 import { httpDependencies } from '@/shared/factory/http-dependencies'
-import { HttpMethod } from '@/shared/protocols'
+import { HttpMethod, HttpStatusCode } from '@/shared/protocols'
 import { uploadFileToR2 } from '@/shared/services/storage/upload.service'
 
 import { CreateEstablishmentRequestSchema } from '../schemas/create-establishment.api.schema'
@@ -77,6 +77,14 @@ export const getEstablishmentAdminBySlugService = async (
     method: HttpMethod.GET,
     url: `/admin/establishments/by-slug/${encodeURIComponent(validatedSlug)}`,
   })
+
+  const isEstablishmentNotFound =
+    response.kind !== 'no-response' &&
+    response.statusCode === HttpStatusCode.notFound
+
+  if (isEstablishmentNotFound) {
+    throw new EstablishmentNotFoundError()
+  }
 
   const parsedResponse = EstablishmentSlugSchema.safeParse(
     validate.errors(response),

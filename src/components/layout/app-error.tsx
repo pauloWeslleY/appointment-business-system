@@ -14,7 +14,7 @@ import { type ErrorComponentProps } from '@tanstack/react-router'
 import { ArrowLeftIcon, RotateCwIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { AccessDeniedError } from '@/shared/errors'
+import { AccessDeniedError, EstablishmentNotFoundError } from '@/shared/errors'
 
 import Logotipo from '../logotipo'
 import AccessDeniedPage from './pages/access-denied-page'
@@ -28,6 +28,7 @@ import {
   pageSecondaryActionCss,
   pageTitleCss,
 } from './pages/define-styles'
+import EstablishmentNotFoundPage from './pages/establishment-not-found-page'
 import { PageStatusContainer } from './pages/page-status-container'
 
 interface ResultProps {
@@ -94,6 +95,14 @@ const AppError = (props: ErrorComponentProps) => {
     return (
       <PageStatusContainer>
         <AccessDeniedPage />
+      </PageStatusContainer>
+    )
+  }
+
+  if (props.error instanceof EstablishmentNotFoundError) {
+    return (
+      <PageStatusContainer>
+        <EstablishmentNotFoundPage />
       </PageStatusContainer>
     )
   }
