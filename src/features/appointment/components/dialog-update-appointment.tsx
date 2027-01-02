@@ -59,7 +59,12 @@ const DialogEditAppointment = ({
       placement="center"
       open={open}
       onOpenChange={(e) => onOpen(e.open)}
-      size={{ smDown: 'full', smToMd: 'sm', mdToLg: 'md', lg: 'lg' }}
+      size={{
+        smDown: 'full',
+        smToMd: 'sm',
+        mdToLg: 'md',
+        lg: 'lg',
+      }}
     >
       <Portal>
         <Dialog.Backdrop backdropFilter="blur(4px)" bg="blackAlpha.300" />
@@ -81,7 +86,8 @@ const DialogEditAppointment = ({
               )}
               {hasNoAvailableHours && (
                 <Text role="status">
-                  Nenhum horário disponível para este serviço na data selecionada.
+                  Nenhum horário disponível para este serviço na data
+                  selecionada.
                 </Text>
               )}
 
@@ -93,7 +99,13 @@ const DialogEditAppointment = ({
                 borderWidth="1px"
                 bg="transparent"
               >
-                <HStack align="stretch" flexDir={{ base: 'column', md: 'row' }}>
+                <HStack
+                  align="stretch"
+                  flexDir={{
+                    base: 'column',
+                    md: 'row',
+                  }}
+                >
                   <Controller
                     control={form.control}
                     name="date"

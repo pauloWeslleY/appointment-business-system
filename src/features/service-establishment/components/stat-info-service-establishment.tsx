@@ -13,7 +13,7 @@ const StatInfoServiceEstablishment = ({
     <SimpleGrid
       columns={{
         base: 2,
-        xl: 3,
+        xl: 5,
         '2xl': 5,
       }}
       gap={{

@@ -34,7 +34,7 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
 
   return (
     <Grid
-      templateColumns={{ base: '1fr', md: '100px 1fr' }}
+      templateColumns={{ base: 'minmax(0, 1fr)', md: '100px minmax(0, 1fr)' }}
       as="li"
       py="4"
       px={{ base: '4', md: '6' }}
@@ -69,9 +69,9 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
 
       <SimpleGrid
         flex="1"
-        columns={{ base: 1, md: 3 }}
+        columns={{ base: 1, md: 2, xl: 3 }}
         alignItems="center"
-        gap="0"
+        gap={{ base: '3', xl: '2' }}
         css={{
           '& .service-info': {
             spaceY: 1.5,
@@ -126,7 +126,8 @@ const AppointmentAgendaItem = ({ appointment }: AppointmentAgendaItemProps) => {
           justify="flex-end"
           gap="3"
           flexShrink="0"
-          ms={{ base: 'auto', md: '0' }}
+          flexWrap="wrap"
+          gridColumn={{ md: '1 / -1', xl: 'auto' }}
         >
           <Stack justify="center" align="center">
             <Badge

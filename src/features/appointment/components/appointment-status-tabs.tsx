@@ -54,6 +54,7 @@ const AppointmentStatusTabs = ({
   return (
     <Tabs.Root
       variant="subtle"
+      size={{ base: 'sm', xl: 'md' }}
       colorPalette="secondary"
       value={selectedTabValue}
       onValueChange={({ value }) => selectAppointmentStatusTab(value)}

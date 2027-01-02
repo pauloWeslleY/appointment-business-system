@@ -51,28 +51,36 @@ const AppointmentCustomerInfo = ({
   }
 
   return (
-    <Stack gap="2" direction="row" align="center">
+    <Stack gap="2" direction="row" align="center" minW="0" flexWrap="wrap">
       <Flex
         align="center"
         gap="2"
+        minW="0"
         color={{ _light: 'tertiary.700', _dark: 'tertiary.500/80' }}
       >
         <Avatar.Root
           size="2xs"
           shape="rounded"
+          flexShrink="0"
           outlineOffset="2px"
           outline="2px solid"
           outlineColor="slate.500/30"
         >
           <Avatar.Fallback name={name} />
         </Avatar.Root>
-        <Text letterSpacing="wider" fontWeight="normal" fontSize="sm">
+        <Text
+          letterSpacing="wider"
+          fontWeight="normal"
+          fontSize="sm"
+          overflowWrap="anywhere"
+        >
           {name}
         </Text>
       </Flex>
 
       <Separator
         h="4"
+        hideBelow="xl"
         orientation="vertical"
         borderColor={{ _light: 'gray.200', _dark: 'secondary.400/20' }}
       />

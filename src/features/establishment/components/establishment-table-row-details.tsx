@@ -11,6 +11,7 @@ import {
   GridItem,
   HStack,
   Icon,
+  IconButton,
   Link as ChakraLink,
   SimpleGrid,
   Stack,
@@ -25,6 +26,7 @@ import {
   StarIcon,
 } from 'lucide-react'
 
+import { Tooltip } from '@/components/ui/tooltip'
 import { formattedZipCode } from '@/shared/utils/formatted-mask'
 import { cardCss } from '@/theme/styles/global-styles'
 
@@ -205,8 +207,8 @@ export default function EstablishmentTableRowDetails({
                 </Flex>
               )}
 
-              <HStack w="full">
-                <Button asChild variant="ghost" size="xs" rounded="lg" flex="1">
+              <HStack hideFrom="lg" w="full" flexWrap="wrap">
+                <Button asChild variant="ghost" size="xs" rounded="lg">
                   <Link
                     to="/establishment/$establishmentSlug"
                     params={{
@@ -226,8 +228,7 @@ export default function EstablishmentTableRowDetails({
                   variant="ghost"
                   size="xs"
                   rounded="lg"
-                  flex="1"
-                  aria-label={`Ir para ${establishment.name}`}
+                  aria-label={`Abrir painel de ${establishment.name}`}
                 >
                   <Link
                     to="/dashboard/$slug/overview"
@@ -236,7 +237,7 @@ export default function EstablishmentTableRowDetails({
                     }}
                   >
                     <Icon as={ExternalLinkIcon} />
-                    Ir para {establishment.name}
+                    Abrir painel
                   </Link>
                 </Button>
 
@@ -245,11 +246,59 @@ export default function EstablishmentTableRowDetails({
                   size="xs"
                   rounded="lg"
                   onClick={handleCopyCustomerAreaUrlEstablishment}
-                  flex="1"
                 >
                   <Icon as={CopyIcon} boxSize="4" />
                   Copiar link
                 </Button>
+              </HStack>
+
+              <HStack hideBelow="lg" justify="center">
+                <Tooltip content="Editar estabelecimento" showArrow>
+                  <IconButton
+                    asChild
+                    variant="ghost"
+                    size="xs"
+                    rounded="lg"
+                    aria-label={`Editar ${establishment.name}`}
+                  >
+                    <Link
+                      to="/establishment/$establishmentSlug"
+                      params={{ establishmentSlug: establishment.slug }}
+                      search={{ tab: 'edit' }}
+                    >
+                      <Icon as={PencilLineIcon} />
+                    </Link>
+                  </IconButton>
+                </Tooltip>
+
+                <Tooltip content="Abrir painel" showArrow>
+                  <IconButton
+                    asChild
+                    variant="ghost"
+                    size="xs"
+                    rounded="lg"
+                    aria-label={`Abrir painel de ${establishment.name}`}
+                  >
+                    <Link
+                      to="/dashboard/$slug/overview"
+                      params={{ slug: establishment.slug }}
+                    >
+                      <Icon as={ExternalLinkIcon} />
+                    </Link>
+                  </IconButton>
+                </Tooltip>
+
+                <Tooltip content="Copiar link" showArrow>
+                  <IconButton
+                    variant="ghost"
+                    size="xs"
+                    rounded="lg"
+                    aria-label="Copiar link"
+                    onClick={handleCopyCustomerAreaUrlEstablishment}
+                  >
+                    <Icon as={CopyIcon} boxSize="4" />
+                  </IconButton>
+                </Tooltip>
               </HStack>
             </Stack>
           </Card.Body>

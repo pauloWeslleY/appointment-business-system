@@ -1,4 +1,4 @@
-import { Badge, Box, Flex, For, HStack, Text, VStack } from '@chakra-ui/react'
+import { Badge, Box, Flex, For, HStack, Stack, Text } from '@chakra-ui/react'
 
 import { getBadgeAppointmentColor } from '@/features/appointment/constants/get-badge-appointment-color'
 import {
@@ -29,7 +29,10 @@ const AppointmentDemoBannerAuth = () => {
             fontSize="sm"
             lineHeight="short"
             letterSpacing="wider"
-            color={{ _light: 'gray.500', _dark: 'gray.400' }}
+            color={{
+              _light: 'gray.500',
+              _dark: 'gray.400',
+            }}
           >
             Hoje • quinta, 19 nov
           </Text>
@@ -38,7 +41,10 @@ const AppointmentDemoBannerAuth = () => {
             fontSize="lg"
             lineHeight="short"
             letterSpacing="wider"
-            color={{ _light: 'slate.800', _dark: 'slate.200' }}
+            color={{
+              _light: 'slate.800',
+              _dark: 'slate.200',
+            }}
           >
             Próximos atendimentos
           </Text>
@@ -49,7 +55,14 @@ const AppointmentDemoBannerAuth = () => {
         </Badge>
       </HStack>
 
-      <VStack align="flex-start" w="full">
+      <Stack
+        direction={{
+          base: 'column',
+          md: 'row',
+        }}
+        align="flex-start"
+        w="full"
+      >
         <For
           each={[
             {
@@ -87,18 +100,29 @@ const AppointmentDemoBannerAuth = () => {
                 _dark: 'primary.700/20',
               }}
             >
-              <Flex align="center" gap="4">
+              <Flex flexDir="column" align="flex-start">
                 <Text
                   fontWeight="medium"
                   fontSize="lg"
                   lineHeight="short"
                   letterSpacing="wider"
-                  color={{ _light: 'gray.800', _dark: 'gray.400' }}
+                  color={{
+                    _light: 'gray.800',
+                    _dark: 'gray.400',
+                  }}
                   w="20"
                 >
                   {item.appointmentTime}
                 </Text>
-                <Text color={{ _light: 'sea.600', _dark: 'sea.300' }}>
+                <Text
+                  color={{
+                    _light: 'sea.600',
+                    _dark: 'sea.300',
+                  }}
+                  fontSize={{
+                    base: 'sm',
+                  }}
+                >
                   {item.service}
                 </Text>
               </Flex>
@@ -107,6 +131,7 @@ const AppointmentDemoBannerAuth = () => {
                 size="sm"
                 variant="subtle"
                 rounded="full"
+                alignSelf="flex-start"
                 colorPalette={getBadgeAppointmentColor[item.status]}
               >
                 {appointmentStatusLabel[item.status]}
@@ -114,7 +139,7 @@ const AppointmentDemoBannerAuth = () => {
             </HStack>
           )}
         </For>
-      </VStack>
+      </Stack>
     </Box>
   )
 }

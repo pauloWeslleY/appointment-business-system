@@ -14,7 +14,7 @@ const GeometricBackground = (props: BoxProps) => {
     >
       <For each={SHAPES}>
         {({ name, ...shapeProps }) => (
-          <Box key={name} position="absolute" {...shapeProps} />
+          <Box key={name} pos="absolute" {...shapeProps} />
         )}
       </For>
     </Box>

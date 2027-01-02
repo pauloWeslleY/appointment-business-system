@@ -80,7 +80,11 @@ const CardsAppointmentsViewMode = ({
       {isPendingPagination && <Loader h="28" message="Carregando dados..." />}
 
       {!isPendingPagination && (
-        <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} gap="4" w="full">
+        <SimpleGrid
+          columns={{ base: 1, md: 2, xl: 3, '2xl': 4 }}
+          gap="4"
+          w="full"
+        >
           {visibleAppointments.map((appointment) => (
             <CardAppointment key={appointment.id} appointment={appointment} />
           ))}

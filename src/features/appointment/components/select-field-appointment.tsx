@@ -41,6 +41,7 @@ const SelectFieldAppointment = ({
       label={label}
       required={required}
       invalid={Boolean(errorText)}
+      disabled={disabled || loading || undefined}
       errorText={errorText}
       helperText={helperText}
     >
@@ -50,7 +51,6 @@ const SelectFieldAppointment = ({
         variant="subtle"
         collection={collection}
         value={value}
-        disabled={disabled || loading}
         onValueChange={(e) => onValueChange(e.value)}
       >
         <Select.HiddenSelect />

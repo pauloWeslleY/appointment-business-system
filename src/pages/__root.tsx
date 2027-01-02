@@ -34,7 +34,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     }
 
     if (hostname === ADMIN_HOSTNAME && location.pathname === '/') {
-      throw redirect({ to: '/login', replace: true })
+      throw redirect({
+        to: '/login',
+        replace: true,
+      })
     }
   },
   component: RootComponent,

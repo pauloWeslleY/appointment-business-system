@@ -39,6 +39,7 @@ const PendingAppointmentsAlert = ({
       variant="surface"
       rounded="xl"
       alignItems="center"
+      flexWrap="wrap"
     >
       <Alert.Indicator>
         <Clock />
@@ -56,6 +57,7 @@ const PendingAppointmentsAlert = ({
           variant="outline"
           colorPalette="orange"
           rounded="lg"
+          w={{ base: 'full', sm: 'auto' }}
           onClick={showPendingAppointments}
         >
           Ver pendentes

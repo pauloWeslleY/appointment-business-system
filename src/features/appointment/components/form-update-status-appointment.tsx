@@ -33,28 +33,40 @@ const FormUpdateStatusAppointment = ({
 
   return (
     <Flex
-      align={{ base: 'stretch', md: 'center' }}
-      flexDir={{ base: 'column', md: 'row' }}
+      align={{
+        base: 'stretch',
+        md: 'center',
+      }}
+      flexDir={{
+        base: 'column',
+        md: 'row',
+      }}
       flexWrap="wrap"
       gap="4"
       css={cardCss}
       shadow="none"
       borderWidth="1px"
       bg="transparent"
+      w="full"
     >
       <RadioCard.Root
         value={statusAppointmentValue[0]}
         colorPalette={getBadgeAppointmentColor[statusAppointmentValue[0]]}
         onValueChange={(e) => onChangeSelectStatusAppointment(e.value)}
+        variant="surface"
+        w="full"
       >
         <RadioCard.Label>Selecione o status</RadioCard.Label>
-        <HStack align="stretch" flexWrap="wrap">
+        <HStack align="stretch" flexWrap="wrap" w="full">
           {loadRadioOptionsStatusAppointment.map((appointmentStatus, index) => (
             <RadioCard.Item
               key={index}
               value={appointmentStatus.value}
-              borderColor={{ base: 'gray.200', _dark: 'secondary.500/20' }}
               rounded="lg"
+              borderColor={{
+                base: 'gray.200',
+                _dark: 'secondary.500/20',
+              }}
             >
               <RadioCard.ItemHiddenInput />
               <RadioCard.ItemControl>

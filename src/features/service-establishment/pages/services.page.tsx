@@ -66,7 +66,7 @@ const ServicesListPage = ({
           columns={{
             base: 1,
             md: 2,
-            xl: 3,
+            xl: 4,
             '2xl': 4,
           }}
           gap="2"

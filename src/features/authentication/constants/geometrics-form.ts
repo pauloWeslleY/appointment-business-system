@@ -7,6 +7,10 @@ interface GeometricShape extends BoxProps {
 export const SHAPES: GeometricShape[] = [
   {
     name: 'top-circle',
+    display: {
+      base: 'none',
+      '2xl': 'block',
+    },
     top: '-240px',
     left: '46%',
     w: '420px',
@@ -66,7 +70,10 @@ export const SHAPES: GeometricShape[] = [
     borderRadius: 'full',
     borderWidth: '14px',
     borderColor: 'brand.mint',
-    display: { base: 'none', md: 'block' },
+    display: {
+      base: 'none',
+      md: 'block',
+    },
   },
 
   // Triângulo
@@ -85,6 +92,10 @@ export const SHAPES: GeometricShape[] = [
   // Losango
   {
     name: 'bottom-center-diamond',
+    display: {
+      base: 'none',
+      '2xl': 'block',
+    },
     bottom: '48%',
     left: '54%',
     w: '70px',

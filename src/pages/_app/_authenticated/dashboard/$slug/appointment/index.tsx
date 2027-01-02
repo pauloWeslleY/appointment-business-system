@@ -77,9 +77,19 @@ function AppointmentPage() {
   } = useAppointmentViewMode()
 
   return (
-    <Box key={appointmentsScopeKey} spaceY={{ base: '4', lg: '6' }} pb="4">
-      <Header.Root justify="space-between" align="center">
-        <HStack align="center">
+    <Box
+      key={appointmentsScopeKey}
+      minW="0"
+      spaceY={{ base: '4', lg: '6' }}
+      pb="4"
+    >
+      <Header.Root
+        direction={{ base: 'column', sm: 'row' }}
+        justify="space-between"
+        align={{ base: 'stretch', sm: 'center' }}
+        gap="3"
+      >
+        <HStack align="center" minW="0">
           <Header.Icon icon={CalendarIcon} />
           <Header.Title>Agendamentos</Header.Title>
         </HStack>
@@ -89,29 +99,15 @@ function AppointmentPage() {
 
       <Box spaceY="4">
         <Card.Root variant="outline" css={cardSectionCss}>
-          <Stack
-            gap="4"
-            direction={{
-              base: 'column',
-              md: 'row',
-            }}
-          >
-            <Flex align="center" gap="2" flexWrap="wrap">
-              <SearchPage
-                resetPagination
-                w={{
-                  base: 'full',
-                  md: '200px',
-                  xl: '450px',
-                }}
-              />
-
-              <FilterAppointmentsService
-                w={{
-                  base: 'full',
-                  md: '250px',
-                }}
-              />
+          <Stack gap="4">
+            <Flex
+              direction="row"
+              minW="0"
+              align="flex-start"
+              gap={{ base: '2', xl: '4' }}
+            >
+              <SearchPage resetPagination flex="1" maxW={{ xl: '450px' }} />
+              <FilterAppointmentsService flex="1" maxW={{ xl: '250px' }} />
             </Flex>
 
             <AppointmentPeriodFilter
@@ -122,9 +118,9 @@ function AppointmentPage() {
         </Card.Root>
 
         <Flex
-          direction={{ base: 'column', md: 'row' }}
-          gap={{ base: '3', md: '4' }}
-          align={{ base: 'flex-start', md: 'center' }}
+          direction={{ base: 'column', xl: 'row' }}
+          gap={{ base: '2', xl: '4' }}
+          align={{ base: 'stretch', sm: 'flex-start', xl: 'center' }}
           justify="space-between"
         >
           {appointmentsSummaryStatus ? (
@@ -143,10 +139,17 @@ function AppointmentPage() {
         </Flex>
 
         {appointmentsError && (
-          <Alert.Root status="error" rounded="lg">
+          <Alert.Root status="error" rounded="lg" flexWrap="wrap">
             <Alert.Indicator />
-            <Alert.Title>{appointmentsError.message}</Alert.Title>
-            <Button rounded="lg" onClick={retryAppointments} size="sm">
+            <Alert.Title flex="1" overflowWrap="anywhere">
+              {appointmentsError.message}
+            </Alert.Title>
+            <Button
+              rounded="lg"
+              onClick={retryAppointments}
+              size="sm"
+              w={{ base: 'full', sm: 'auto' }}
+            >
               Tentar novamente
             </Button>
           </Alert.Root>

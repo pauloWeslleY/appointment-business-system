@@ -1,13 +1,14 @@
 import {
   Alert,
   Button,
+  chakra,
   CloseButton,
   DatePicker,
   Drawer,
+  Fieldset,
   Icon,
   Portal,
   SimpleGrid,
-  Stack,
   Textarea,
 } from '@chakra-ui/react'
 import { Calendar, CalendarPlusIcon, SaveIcon } from 'lucide-react'
@@ -66,10 +67,15 @@ const SidebarCreateAppointment = () => {
     <Drawer.Root
       open={isCreateAppointmentDrawerOpen}
       onOpenChange={changeCreateAppointmentDrawerOpen}
-      size="md"
+      size={{ base: 'full', md: 'md' }}
     >
       <Drawer.Trigger asChild>
-        <Button rounded="lg" size="xs" colorPalette="brand">
+        <Button
+          rounded="lg"
+          size={{ base: 'sm', sm: 'xs' }}
+          colorPalette="brand"
+          w={{ base: 'full', sm: 'auto' }}
+        >
           <Icon as={CalendarPlusIcon} boxSize="5" />
           Novo Agendamento
         </Button>
@@ -89,13 +95,23 @@ const SidebarCreateAppointment = () => {
                 </Alert.Root>
               )}
 
-              <Stack asChild gap="4" w="full" mt="5">
-                <form
-                  id={createAppointmentFormId}
-                  aria-label="Novo agendamento"
-                  noValidate
-                  onSubmit={handleCreateAppointment}
+              <chakra.form
+                id={createAppointmentFormId}
+                aria-label="Novo agendamento"
+                aria-busy={isPendingCreateNewAppointment}
+                noValidate
+                onSubmit={handleCreateAppointment}
+                w="full"
+                mt="5"
+              >
+                <Fieldset.Root
+                  disabled={isPendingCreateNewAppointment}
+                  minW="0"
+                  gap="4"
+                  spaceY="0"
                 >
+                  <Fieldset.Legend srOnly>Dados do agendamento</Fieldset.Legend>
+
                   <Controller
                     control={formCreateAppointment.control}
                     name="customerId"
@@ -175,6 +191,7 @@ const SidebarCreateAppointment = () => {
                             variant="subtle"
                             locale="pt-BR"
                             min={minimumAppointmentCalendarDate}
+                            disabled={isPendingCreateNewAppointment}
                             invalid={isAppointmentDateInvalid}
                             value={selectedAppointmentCalendarDates}
                             onValueChange={changeAppointmentDate}
@@ -272,8 +289,8 @@ const SidebarCreateAppointment = () => {
                       {...inputFieldCss}
                     />
                   </Field>
-                </form>
-              </Stack>
+                </Fieldset.Root>
+              </chakra.form>
             </Drawer.Body>
             <Drawer.Footer flexWrap="wrap" gap="2">
               <Drawer.ActionTrigger asChild>
@@ -302,7 +319,11 @@ const SidebarCreateAppointment = () => {
               </Button>
             </Drawer.Footer>
             <Drawer.CloseTrigger asChild>
-              <CloseButton size="xs" rounded="full" />
+              <CloseButton
+                size="xs"
+                rounded="full"
+                disabled={isPendingCreateNewAppointment}
+              />
             </Drawer.CloseTrigger>
           </Drawer.Content>
         </Drawer.Positioner>

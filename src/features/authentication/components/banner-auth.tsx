@@ -98,12 +98,13 @@ const BannerAuth = (props: StackProps) => {
             as="h1"
             fontSize={{
               base: '2xl',
-              lg: '5xl',
+              xl: '4xl',
+              ['2xl']: '5xl',
             }}
             fontWeight="extrabold"
             fontFamily="heading"
             lineHeight="shorter"
-            letterSpacing="short"
+            letterSpacing="wider"
             {...colorTextCss}
           >
             Sua agenda, seus clientes e seu negócio{' '}

@@ -1,4 +1,4 @@
-import { Button, For, HStack, Separator, Stack, Text } from '@chakra-ui/react'
+import { Button, Flex, For, Text } from '@chakra-ui/react'
 import { getRouteApi } from '@tanstack/react-router'
 import { parseAsInteger, parseAsString, useQueryStates } from 'nuqs'
 
@@ -37,8 +37,12 @@ const AppointmentPeriodFilter = ({
   }
 
   return (
-    <HStack gap="2" flexWrap="wrap">
+    <Flex direction="row" align="flex-start" gap="2" minW="0">
       <Text
+        display="flex"
+        alignItems="center"
+        minH="8"
+        flexShrink="0"
         fontSize="sm"
         color={{
           _light: 'gray.500',
@@ -48,7 +52,7 @@ const AppointmentPeriodFilter = ({
         Período
       </Text>
 
-      <Stack direction="row" gap="2" flexWrap="wrap">
+      <Flex flex="1" minW="0" align="center" gap="2" flexWrap="wrap">
         <For
           each={[
             {
@@ -85,6 +89,7 @@ const AppointmentPeriodFilter = ({
                 key={appointmentPeriodOption.period}
                 size="xs"
                 rounded="lg"
+                flex={{ base: '1 1 auto', sm: '0 0 auto' }}
                 variant={isPeriodSelected ? 'subtle' : 'surface'}
                 colorPalette={isPeriodSelected ? 'brand' : 'tertiary'}
                 aria-pressed={isPeriodSelected}
@@ -95,31 +100,16 @@ const AppointmentPeriodFilter = ({
             )
           }}
         </For>
-
-        <Separator
-          orientation="vertical"
-          display={{
-            base: 'none',
-            md: 'block',
-          }}
-          h="6"
-          borderColor={{
-            _light: 'gray.200',
-            _dark: 'secondary.500/20',
-          }}
-        />
-
         <FilterDatePicker
           from={initialFrom}
           to={initialTo}
           resetPagination
-          w={{
-            base: 'full',
-            md: 'auto',
-          }}
+          size="xs"
+          minW="0"
+          flex={{ base: '1 1 auto', sm: '0 1 auto' }}
         />
-      </Stack>
-    </HStack>
+      </Flex>
+    </Flex>
   )
 }
 
