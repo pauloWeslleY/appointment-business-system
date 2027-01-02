@@ -12,6 +12,13 @@ export class NotFoundError extends Error {
   }
 }
 
+export class EstablishmentNotFoundError extends NotFoundError {
+  constructor(message?: string) {
+    super(message || 'Estabelecimento não encontrado')
+    this.name = 'EstablishmentNotFoundError'
+  }
+}
+
 export class UnexpectedError extends Error {
   constructor() {
     super('Algo de errado aconteceu. Tente novamente em breve')
